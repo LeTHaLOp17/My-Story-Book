@@ -87,10 +87,11 @@ export default function ScrollGap({
       {/* Centered Epigraph & Chapter Transition Ribbon */}
       <div
         ref={quoteRef}
-        className="relative z-10 max-w-2xl mx-auto text-center bg-[#0f141e]/80 backdrop-blur-md border border-amber-400/30 rounded-2xl px-8 py-9 shadow-2xl"
+        className="relative z-10 max-w-2xl mx-auto text-center bg-[#0f141e]/85 backdrop-blur-md border border-amber-400/35 rounded-2xl px-8 py-9 shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
       >
-        <div className="font-mono-dossier text-[11px] tracking-[0.28em] text-amber-400 uppercase mb-3">
-          {index} • {chapterTitle}
+        <div className="inline-flex items-center gap-2 font-mono-dossier text-[11px] tracking-[0.28em] text-amber-400 uppercase mb-3">
+          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+          <span>{index} • {chapterTitle}</span>
         </div>
         <p className="font-serif-display italic text-2xl sm:text-3xl md:text-4xl text-amber-50 leading-snug">
           “{quote}”

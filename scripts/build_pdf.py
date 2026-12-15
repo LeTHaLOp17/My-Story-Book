@@ -434,9 +434,9 @@ def generate_html(data: dict) -> str:
     page-break-after: always;
   }}
   .chapter-header {{
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     border-bottom: 1.5px solid #cbd5e1;
-    padding-bottom: 10px;
+    padding-bottom: 8px;
   }}
   .chapter-num {{
     font-family: Consolas, monospace;
@@ -446,35 +446,37 @@ def generate_html(data: dict) -> str:
     font-weight: 700;
   }}
   .chapter-header h2 {{
-    font-size: 20pt;
-    margin: 2px 0 6px 0;
+    font-size: 19pt;
+    margin: 2px 0 4px 0;
     color: #0f172a;
   }}
   .epigraph {{
     margin: 0;
     font-style: italic;
-    font-size: 9.8pt;
+    font-size: 9.4pt;
     color: #475569;
   }}
   .chapter-body p {{
-    margin: 0 0 9.5pt 0;
+    margin: 0 0 7.5pt 0;
+    font-size: 10pt;
+    line-height: 1.52;
     text-align: justify;
   }}
   .chapter-body p.first-para::first-letter {{
     float: left;
-    font-size: 32pt;
+    font-size: 30pt;
     line-height: 0.88;
     padding-right: 7px;
-    padding-top: 3px;
+    padding-top: 2px;
     font-weight: 700;
     color: #b45309;
   }}
   .vocab-box {{
-    margin-top: 14px;
+    margin-top: 10px;
     background: #fffbeb;
     border: 1px solid #fcd34d;
     border-radius: 6px;
-    padding: 9px 13px;
+    padding: 8px 12px;
     page-break-inside: avoid;
   }}
   .vocab-title {{

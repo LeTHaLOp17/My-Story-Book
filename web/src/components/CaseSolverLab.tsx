@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, KeyRound, RotateCcw, ShieldAlert } from "lucide-react";
+import { CheckCircle2, KeyRound, Radio, RotateCcw, ShieldAlert } from "lucide-react";
 import CipherWheel2D from "./CipherWheel2D";
+import { suspenseAudio } from "@/lib/suspenseAudio";
 
 interface CaseSolverLabProps {
   nightMode: boolean;
@@ -235,7 +236,12 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
             <div className="flex gap-2.5">
               <button
                 type="button"
-                onClick={() => setChecked(true)}
+                onClick={() => {
+                  setChecked(true);
+                  if (allSolved) {
+                    suspenseAudio.playRevealSting();
+                  }
+                }}
                 className="flex-1 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition cursor-pointer"
               >
                 Verify My Deduction
@@ -268,12 +274,29 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
                 }`}
               >
                 {allSolved ? (
-                  <>
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-                    <span>
-                      CASE CLOSED (4/4) — GENEVA DOCK FOUR unlocked! You spotted both crimes.
-                    </span>
-                  </>
+                  <div className="space-y-2.5 w-full">
+                    <div className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>CASE CLOSED (4/4)</strong> — GENEVA DOCK FOUR unlocked! You saw through both crimes in the dark.
+                      </span>
+                    </div>
+                    <div
+                      className={`rounded-lg border px-3 py-2.5 text-[11px] leading-relaxed ${
+                        nightMode
+                          ? "bg-slate-950/90 border-amber-500/40 text-amber-200"
+                          : "bg-stone-900 border-amber-600/40 text-amber-100"
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5 font-mono-dossier text-[10px] uppercase tracking-wider text-rose-400 mb-1">
+                        <Radio className="w-3 h-3 animate-pulse" />
+                        Post-Credits Signal • Agent Rook
+                      </div>
+                      <p className="italic">
+                        “Keep the Red Drive safe, Julian. Picture abhi baaki hai—the real show has only just begun.”
+                      </p>
+                    </div>
+                  </div>
                 ) : (
                   <>
                     <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />

@@ -13,11 +13,14 @@ import {
   Moon,
   Sparkles,
   Sun,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import ScrollGap from "./ScrollGap";
 import InteractiveBookPlate, { type ClueHotspot } from "./InteractiveBookPlate";
 import CaseSolverLab from "./CaseSolverLab";
 import HandwritingPracticePad from "./HandwritingPracticePad";
+import { suspenseAudio } from "@/lib/suspenseAudio";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -215,9 +218,28 @@ const CHAPTER_PLATES: Record<
 export default function StoryExperience({ data }: { data: StoryData }) {
   const [nightMode, setNightMode] = useState(false);
   const [showSuspectClues, setShowSuspectClues] = useState(false);
+  const [ambienceOn, setAmbienceOn] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeChapterLabel, setActiveChapterLabel] = useState("Hardcover Cover");
   const mainRef = useRef<HTMLDivElement>(null);
+
+  const toggleAmbience = () => {
+    setAmbienceOn((prev) => {
+      const next = !prev;
+      if (next) {
+        suspenseAudio.start();
+      } else {
+        suspenseAudio.stop();
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    return () => {
+      suspenseAudio.stop();
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -314,7 +336,30 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleAmbience}
+              aria-pressed={ambienceOn}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono-dossier border transition cursor-pointer ${
+                ambienceOn
+                  ? "bg-rose-950/80 border-rose-500/60 text-rose-200"
+                  : "bg-slate-900 border-slate-700 text-slate-300 hover:border-amber-400/60"
+              }`}
+            >
+              {ambienceOn ? (
+                <>
+                  <Volume2 className="w-3.5 h-3.5 text-rose-400" />
+                  <span className="hidden sm:inline">Suspense On</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX className="w-3.5 h-3.5 text-slate-400" />
+                  <span className="hidden sm:inline">Ambience</span>
+                </>
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => setNightMode((n) => !n)}
