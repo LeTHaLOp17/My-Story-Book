@@ -181,7 +181,7 @@ const CHAPTER_PLATES: Record<
         xPercent: 56,
         yPercent: 74,
         label: "Waterproof Torpedo Capsule",
-        note: "Flushed through the lake outflow pipe carrying the untouched Red Drive and a note for Kade.",
+        note: "Flushed through the lake outflow pipe carrying the untouched Red Drive and a note for Ayush.",
       },
     ],
   },
@@ -511,12 +511,12 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               <div className="relative rounded-xl overflow-hidden border-2 border-amber-500/40 shadow-2xl max-w-xs w-full">
                 <img
                   src="/images/plate-vault.jpg"
-                  alt="Cover illustration: Julian Kade before the Meridian Vault"
+                  alt="Cover illustration: Ayush Kumar Patel before the Meridian Vault"
                   className="w-full aspect-[3/4] object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent text-center">
                   <span className="font-mono-dossier text-[10px] tracking-widest text-amber-300 uppercase">
-                    Protagonist: Julian Kade
+                    Protagonist: Ayush Kumar Patel
                   </span>
                 </div>
               </div>
@@ -650,7 +650,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                         }`}
                       >
                         <strong className="font-mono-dossier uppercase text-[10px]">
-                          Kade&apos;s Note:
+                          Ayush&apos;s Note:
                         </strong>{" "}
                         {s.clue}
                       </div>

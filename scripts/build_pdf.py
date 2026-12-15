@@ -605,7 +605,7 @@ def generate_html(data: dict) -> str:
         {build_cipher_wheel_svg()}
         <div class="cover-diagram-copy">
           <h4>THE THREE-RING CIPHER CHALLENGE</h4>
-          <p>Inside Safe Box 09, a 14-ton vault never opened, a laser grid never broke, and a detective found twelve coded letters scratched into a lead cylinder. Use the outer and inner rings—and read every clue in the story carefully—to beat Julian Kade to the truth.</p>
+          <p>Inside Safe Box 09, a 14-ton vault never opened, a laser grid never broke, and a detective found twelve coded letters scratched into a lead cylinder. Use the outer and inner rings—and read every clue in the story carefully—to beat Ayush Kumar Patel to the truth.</p>
         </div>
       </div>
     </div>

@@ -8,7 +8,7 @@
 
 Beneath Lake Geneva at the Meridian Sovereign Vault, a 14-ton titanium door never opened and a floor laser grid never broke—yet **$40 million in diamonds** and the classified **Project Chimera Red Drive** vanished from Safe Box 09, replaced with cut glass and an engraved lead cylinder of identical weight (`1,600.0 g`).
 
-Investigator **Julian Kade** must unravel two colliding crimes using physical details, forensic clues, and a three-ring cipher.
+Investigator **Ayush Kumar Patel** must unravel two colliding crimes using physical details, forensic clues, and a three-ring cipher.
 
 ---
 
@@ -17,8 +17,8 @@ Investigator **Julian Kade** must unravel two colliding crimes using physical de
 ### 1. Interactive Web Book Edition (`web/`)
 - **Two-Page Open-Book Spreads**: Responsive editorial layout with **Ivory Pages** and **Noir Pages** reading themes, reading progress ribbon, desktop bookmark bar, compact mobile chapter navigation, and an optional **Ambience** toggle (`web/src/lib/suspenseAudio.ts`) using Web Audio API for Lake Geneva storm-and-suspense atmosphere.
 - **GSAP Scroll Transitions**: Parallax chapter epigraph breaks (`ScrollGap`) and smooth spread entrance animations.
-- **Clickable Illustrated Forensic Plates (`InteractiveBookPlate`)**: Five custom 2D plates (`plate-vault.jpg`, `plate-library.jpg`, `plate-shaft.jpg`, `plate-dock.jpg`, `plate-evidence.jpg`) with numbered interactive pins revealing Julian Kade's forensic notes.
-- **Spoiler-Guarded Suspect Dossier**: View suspect alibis in the Prologue and optionally toggle Kade's forensic clues.
+- **Clickable Illustrated Forensic Plates (`InteractiveBookPlate`)**: Five custom 2D plates (`plate-vault.jpg`, `plate-library.jpg`, `plate-shaft.jpg`, `plate-dock.jpg`, `plate-evidence.jpg`) with numbered interactive pins revealing Ayush Kumar Patel's forensic notes.
+- **Spoiler-Guarded Suspect Dossier**: View suspect alibis in the Prologue and optionally toggle Ayush's forensic clues.
 - **Easy English Vocabulary Helper**: Contextual definitions on every chapter spread.
 - **Three-Ring Cipher & Deduction Lab (`CaseSolverLab` + `CipherWheel2D`)**: Rotate the interactive SVG brass-and-titanium cipher wheel (`+3 East`) to decode `JHQHYD GRFN IRXU`, answer the three case questions, get targeted detective feedback, and unlock the dramatic post-credits signal reveal.
 - **Literature Craft & Penmanship Studio (`HandwritingPracticePad`)**:

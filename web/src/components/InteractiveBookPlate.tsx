@@ -120,7 +120,7 @@ export default function InteractiveBookPlate({
           </div>
         ) : (
           <p className="text-xs opacity-75 italic">
-            Tap any numbered brass pin on the illustration above to read Julian Kade’s forensic note.
+            Tap any numbered brass pin on the illustration above to read Ayush Kumar Patel’s forensic note.
           </p>
         )}
       </div>
