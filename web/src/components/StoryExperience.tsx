@@ -1,0 +1,775 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  BookOpen,
+  Compass,
+  Download,
+  Eye,
+  EyeOff,
+  FileText,
+  Moon,
+  Sparkles,
+  Sun,
+} from "lucide-react";
+import ScrollGap from "./ScrollGap";
+import InteractiveBookPlate, { type ClueHotspot } from "./InteractiveBookPlate";
+import CaseSolverLab from "./CaseSolverLab";
+import HandwritingPracticePad from "./HandwritingPracticePad";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export interface StoryData {
+  meta: {
+    title: string;
+    subtitle: string;
+    author: string;
+    protagonist: string;
+    readingLevel: string;
+    inspiredBy: string[];
+  };
+  caseBrief: {
+    location: string;
+    timeOfCrime: string;
+    impossibleFacts: string[];
+    cipherChallenge: {
+      etchedText: string;
+      hint: string;
+      solution: string;
+    };
+  };
+  suspects: {
+    id: string;
+    name: string;
+    role: string;
+    alibi: string;
+    clue: string;
+  }[];
+  chapters: {
+    number: number;
+    title: string;
+    scene3d: string;
+    gapQuote: string;
+    paragraphs: string[];
+    vocab: { word: string; meaning: string }[];
+  }[];
+  craftLessons: {
+    title: string;
+    badExample: string;
+    goodExample: string;
+    rule: string;
+  }[];
+  handwritingSheets: {
+    sheetTitle: string;
+    instruction: string;
+    lines: string[];
+  }[];
+}
+
+const CHAPTER_PLATES: Record<
+  number,
+  {
+    imageSrc: string;
+    plateTitle: string;
+    caption: string;
+    hotspots: ClueHotspot[];
+  }
+> = {
+  1: {
+    imageSrc: "/images/plate-vault.jpg",
+    plateTitle: "Plate I • Sub-Level Vault",
+    caption: "The 14-ton titanium door remained sealed while Box 09 stood empty.",
+    hotspots: [
+      {
+        id: "door",
+        xPercent: 52,
+        yPercent: 38,
+        label: "14-Ton Titanium Door",
+        note: "Zero biometric openings recorded between 9:00 PM and 12:15 AM.",
+      },
+      {
+        id: "lasers",
+        xPercent: 72,
+        yPercent: 55,
+        label: "Crimson Laser Matrix",
+        note: "Every floor beam stayed unbroken—proving nobody walked through the doorway.",
+      },
+      {
+        id: "pedestal",
+        xPercent: 50,
+        yPercent: 84,
+        label: "Box 09 Scale (1,600.0 g)",
+        note: "The total weight stayed locked at 1,600 grams using cut glass + 400g lead.",
+      },
+    ],
+  },
+  2: {
+    imageSrc: "/images/plate-library.jpg",
+    plateTitle: "Plate II • The Mansion Library",
+    caption: "Four suspects wait beside the fireplace while Camera 4 betrays a dry fountain.",
+    hotspots: [
+      {
+        id: "monitor",
+        xPercent: 48,
+        yPercent: 46,
+        label: "Camera 4 Courtyard Feed",
+        note: "The stone fountain behind Elena is OFF—proving the footage was looped from 10:25 PM.",
+      },
+      {
+        id: "violinist",
+        xPercent: 72,
+        yPercent: 52,
+        label: "Elena Rostova",
+        note: "Former cyber-operative posing as tonight’s concert violinist.",
+      },
+      {
+        id: "chief",
+        xPercent: 84,
+        yPercent: 60,
+        label: "Chief Marcus Sterling",
+        note: "Fine white gypsum ceiling dust hides in his left sleeve cuff and shoe tread.",
+      },
+    ],
+  },
+  3: {
+    imageSrc: "/images/plate-shaft.jpg",
+    plateTitle: "Plate III • 18cm Cryo Shaft",
+    caption: "No human could fit inside 18 centimeters—so Rook sent a silent machine.",
+    hotspots: [
+      {
+        id: "cable",
+        xPercent: 50,
+        yPercent: 22,
+        label: "Carbon-Fiber Winch Line",
+        note: "Fresh micro-scratches on the upper rim match a thin tether lowered during fireworks.",
+      },
+      {
+        id: "crawler",
+        xPercent: 50,
+        yPercent: 52,
+        label: "Magnetic Micro-Crawler",
+        note: "Guided down the freezing pipe straight into Box 09’s roof service chute.",
+      },
+      {
+        id: "drive",
+        xPercent: 50,
+        yPercent: 72,
+        label: "Project Chimera Red Drive",
+        note: "400 grams—swapped smoothly for a 400-gram lead counterweight cylinder.",
+      },
+    ],
+  },
+  4: {
+    imageSrc: "/images/plate-dock.jpg",
+    plateTitle: "Plate IV • Geneva Dock Four",
+    caption: "Where the underground lake cooling outflow pipe meets the midnight rain.",
+    hotspots: [
+      {
+        id: "lantern",
+        xPercent: 68,
+        yPercent: 24,
+        label: "Dock Four Lantern",
+        note: "Decoded from JHQHYD GRFN IRXU using the +3 East cipher ring.",
+      },
+      {
+        id: "capsule",
+        xPercent: 56,
+        yPercent: 74,
+        label: "Waterproof Torpedo Capsule",
+        note: "Flushed through the lake outflow pipe carrying the untouched Red Drive and a note for Kade.",
+      },
+    ],
+  },
+  5: {
+    imageSrc: "/images/plate-evidence.jpg",
+    plateTitle: "Plate V • Evidence on Mahogany",
+    caption: "Two separate crimes solved by coffee heat and a half-turned watch date.",
+    hotspots: [
+      {
+        id: "watch",
+        xPercent: 32,
+        yPercent: 56,
+        label: "Swiss Watch (11:39 PM)",
+        note: "Hands wound back to 11:39, but the date wheel is halfway between 14 and 15 (11:55–12:05 AM!).",
+      },
+      {
+        id: "espresso",
+        xPercent: 68,
+        yPercent: 44,
+        label: "68°C Porcelain Espresso",
+        note: "Still piping hot at 12:15 AM—brewed minutes before midnight, not at 11:35 PM.",
+      },
+      {
+        id: "gems",
+        xPercent: 45,
+        yPercent: 74,
+        label: "Cloudy Cut-Glass Stones",
+        note: "Real diamonds shine crisply under water. Vance replaced them with glass 6 months ago.",
+      },
+    ],
+  },
+};
+
+export default function StoryExperience({ data }: { data: StoryData }) {
+  const [nightMode, setNightMode] = useState(false);
+  const [showSuspectClues, setShowSuspectClues] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeChapterLabel, setActiveChapterLabel] = useState("Hardcover Cover");
+  const mainRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const p = docHeight > 0 ? window.scrollY / docHeight : 0;
+      setScrollProgress(Math.min(1, Math.max(0, p)));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // GSAP ScrollTrigger page-spread entrance animations
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const spreads = gsap.utils.toArray<HTMLElement>(".book-spread");
+      spreads.forEach((spread) => {
+        gsap.fromTo(
+          spread,
+          { opacity: 0.25, y: 42 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: spread,
+              start: "top 82%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        const label = spread.dataset.bookLabel;
+        if (label) {
+          ScrollTrigger.create({
+            trigger: spread,
+            start: "top 55%",
+            end: "bottom 45%",
+            onEnter: () => setActiveChapterLabel(label),
+            onEnterBack: () => setActiveChapterLabel(label),
+          });
+        }
+      });
+    }, mainRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={mainRef} className="min-h-screen desk-cloth-bg text-slate-100">
+      {/* Sticky Book Ribbon Bookmark Header */}
+      <header className="fixed top-0 inset-x-0 z-50 px-4 md:px-8 py-2.5 bg-[#0e121b]/90 backdrop-blur-xl border-b border-amber-500/25">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <BookOpen className="w-4 h-4 text-amber-400" />
+            <span className="font-serif-display text-lg tracking-wide text-amber-100">
+              The Zero-Second Vault
+            </span>
+            <span className="hidden md:inline-block font-mono-dossier text-[11px] text-amber-400/80 border-l border-slate-700 pl-3">
+              {activeChapterLabel}
+            </span>
+          </div>
+
+          {/* Chapter Quick Bookmark Links */}
+          <nav className="hidden lg:flex items-center gap-1 text-[11px] font-mono-dossier">
+            <a
+              href="#brief"
+              className="px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 hover:bg-slate-800/70 transition"
+            >
+              Brief
+            </a>
+            {data.chapters.map((ch) => (
+              <a
+                key={ch.number}
+                href={`#chapter-${ch.number}`}
+                className="px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 hover:bg-slate-800/70 transition"
+              >
+                Ch.{ch.number}
+              </a>
+            ))}
+            <a
+              href="#solver"
+              className="px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 hover:bg-slate-800/70 transition"
+            >
+              Cipher
+            </a>
+            <a
+              href="#workbook"
+              className="px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 hover:bg-slate-800/70 transition"
+            >
+              Workbook
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setNightMode((n) => !n)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono-dossier bg-slate-900 border border-slate-700 text-amber-200 hover:border-amber-400/60 transition cursor-pointer"
+            >
+              {nightMode ? (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-amber-400" />
+                  Ivory Pages
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-sky-300" />
+                  Noir Pages
+                </>
+              )}
+            </button>
+
+            <a
+              href="/The_Zero_Second_Vault_Story_and_Workbook.pdf"
+              download
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              PDF Workbook
+            </a>
+          </div>
+        </div>
+
+        {/* Reading Progress Ribbon */}
+        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-slate-800">
+          <div
+            className="h-full bg-gradient-to-r from-amber-500 via-amber-300 to-amber-500"
+            style={{ width: `${Math.round(scrollProgress * 100)}%` }}
+          />
+        </div>
+
+        {/* Compact Mobile Bookmark Bar */}
+        <nav className="lg:hidden max-w-6xl mx-auto mt-2 pt-2 border-t border-slate-800/80 flex items-center gap-1.5 overflow-x-auto text-[11px] font-mono-dossier pb-0.5">
+          <a
+            href="#brief"
+            className="shrink-0 px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 bg-slate-900/60 border border-slate-800"
+          >
+            Brief
+          </a>
+          {data.chapters.map((ch) => (
+            <a
+              key={ch.number}
+              href={`#chapter-${ch.number}`}
+              className="shrink-0 px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 bg-slate-900/60 border border-slate-800"
+            >
+              Ch.{ch.number}
+            </a>
+          ))}
+          <a
+            href="#solver"
+            className="shrink-0 px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 bg-slate-900/60 border border-slate-800"
+          >
+            Cipher
+          </a>
+          <a
+            href="#workbook"
+            className="shrink-0 px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 bg-slate-900/60 border border-slate-800"
+          >
+            Workbook
+          </a>
+        </nav>
+      </header>
+
+      <main className="pt-28 lg:pt-20 pb-12">
+        {/* HARDCOVER BOOK COVER HERO */}
+        <section
+          data-book-label="Hardcover Edition"
+          className="book-spread max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-14"
+        >
+          <div className="relative rounded-2xl overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.65)] border border-amber-500/35 bg-gradient-to-br from-[#161c2a] via-[#0e131e] to-[#080b12] grid grid-cols-1 md:grid-cols-12">
+            {/* Gold-embossed spine edge */}
+            <div className="hidden md:block md:col-span-1 bg-gradient-to-r from-[#090c12] via-[#1b2232] to-[#0d111a] border-r border-amber-500/30 relative">
+              <div className="h-full flex items-center justify-center">
+                <span className="-rotate-90 whitespace-nowrap font-mono-dossier text-[10px] tracking-[0.35em] text-amber-400/75 uppercase">
+                  CASE FILE 007-M • GENEVA EDITION
+                </span>
+              </div>
+            </div>
+
+            {/* Cover Copy */}
+            <div className="md:col-span-6 p-8 sm:p-11 flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-mono-dossier mb-5">
+                  ILLUSTRATED DETECTIVE NOVEL &amp; WORKBOOK
+                </div>
+
+                <h1 className="font-serif-display text-5xl sm:text-6xl text-amber-50 leading-[1.03]">
+                  {data.meta.title}
+                </h1>
+                <p className="font-serif-display italic text-xl text-amber-300/90 mt-3">
+                  {data.meta.subtitle}
+                </p>
+
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed mt-5">
+                  A 14-ton titanium vault never opened. A laser grid never broke.
+                  Yet <strong className="text-white">$40 million in diamonds</strong>{" "}
+                  and a classified Red Drive vanished at{" "}
+                  <strong className="text-amber-300">11:42 PM</strong> beneath
+                  Lake Geneva. Written in <strong>clear, easy English</strong>{" "}
+                  with an intricate detective mystery, clickable 2D plates, and
+                  handwriting practice pages.
+                </p>
+
+                <div className="flex flex-wrap gap-2 mt-5">
+                  {data.meta.inspiredBy.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded bg-slate-900/90 border border-slate-700 text-[11px] font-mono-dossier text-slate-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-amber-500/20">
+                <a
+                  href="#brief"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  Open Book
+                </a>
+                <a
+                  href="#solver"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-sm transition"
+                >
+                  <Compass className="w-4 h-4 text-amber-400" />
+                  Cipher Wheel
+                </a>
+                <a
+                  href="#workbook"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-sm transition"
+                >
+                  <FileText className="w-4 h-4 text-sky-300" />
+                  Penmanship
+                </a>
+              </div>
+            </div>
+
+            {/* Cover Frontispiece 2D Illustration */}
+            <div className="md:col-span-5 p-6 sm:p-8 flex items-center justify-center bg-[#0b0f17]/70">
+              <div className="relative rounded-xl overflow-hidden border-2 border-amber-500/40 shadow-2xl max-w-xs w-full">
+                <img
+                  src="/images/plate-vault.jpg"
+                  alt="Cover illustration: Julian Kade before the Meridian Vault"
+                  className="w-full aspect-[3/4] object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent text-center">
+                  <span className="font-mono-dossier text-[10px] tracking-widest text-amber-300 uppercase">
+                    Protagonist: Julian Kade
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PRE-READING CASE BRIEF SPREAD (OPEN BOOK) */}
+        <section
+          id="brief"
+          data-book-label="Prologue • Case Brief"
+          className="book-spread max-w-6xl mx-auto px-4 sm:px-6 my-12"
+        >
+          <div
+            className={`grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border ${
+              nightMode
+                ? "border-amber-500/25 book-page-paper-dark text-slate-100"
+                : "border-stone-800/20 book-page-paper text-stone-900"
+            }`}
+          >
+            {/* Left Page: The Impossible Crime Facts */}
+            <div
+              className={`p-7 sm:p-10 border-b lg:border-b-0 lg:border-r ${
+                nightMode
+                  ? "border-slate-800 book-spine-left-dark"
+                  : "border-stone-300/80 book-spine-left"
+              }`}
+            >
+              <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-65 mb-4">
+                <span>Prologue • Intelligence Brief</span>
+                <span>Page 01</span>
+              </div>
+              <h2 className="font-serif-display text-3xl sm:text-4xl mb-4">
+                Four Impossible Facts
+              </h2>
+              <p className="text-sm opacity-80 mb-5 leading-relaxed">
+                Before turning to Chapter 1, study the crime scene at{" "}
+                <strong>{data.caseBrief.location}</strong> (
+                {data.caseBrief.timeOfCrime}). Every clue you need to beat the
+                detective is hidden inside these chapters.
+              </p>
+
+              <ul className="space-y-3 text-sm leading-relaxed">
+                {data.caseBrief.impossibleFacts.map((fact, idx) => (
+                  <li
+                    key={idx}
+                    className={`flex items-start gap-3 p-3.5 rounded-xl border ${
+                      nightMode
+                        ? "bg-slate-900/75 border-slate-800"
+                        : "bg-white/75 border-stone-300/70"
+                    }`}
+                  >
+                    <span
+                      className={`font-mono-dossier text-xs font-bold mt-0.5 ${
+                        nightMode ? "text-amber-400" : "text-amber-700"
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span>{fact}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Right Page: The Four Suspects */}
+            <div
+              className={`p-7 sm:p-10 ${
+                nightMode ? "book-spine-right-dark" : "book-spine-right"
+              }`}
+            >
+              <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-65 mb-4">
+                <span>Dossier • Suspect Alibis</span>
+                <span>Page 02</span>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <h2 className="font-serif-display text-3xl sm:text-4xl">
+                  Four Suspects in the Library
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setShowSuspectClues((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono-dossier border transition cursor-pointer ${
+                    nightMode
+                      ? "bg-slate-900 border-slate-700 text-amber-300 hover:border-amber-400/60"
+                      : "bg-white border-stone-300 text-amber-800 hover:border-amber-600/50"
+                  }`}
+                >
+                  {showSuspectClues ? (
+                    <>
+                      <EyeOff className="w-3.5 h-3.5" />
+                      Hide Clues
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="w-3.5 h-3.5" />
+                      Forensic Clues (Spoiler)
+                    </>
+                  )}
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {data.suspects.map((s) => (
+                  <div
+                    key={s.id}
+                    className={`rounded-xl border p-4 ${
+                      nightMode
+                        ? "bg-slate-900/75 border-slate-800"
+                        : "bg-white/80 border-stone-300/75"
+                    }`}
+                  >
+                    <div className="font-serif-display text-xl font-bold">
+                      {s.name}
+                    </div>
+                    <div
+                      className={`font-mono-dossier text-[10px] tracking-wider uppercase mb-2 ${
+                        nightMode ? "text-amber-400" : "text-amber-700"
+                      }`}
+                    >
+                      {s.role}
+                    </div>
+                    <p className="text-xs leading-relaxed opacity-85">
+                      {s.alibi}
+                    </p>
+                    {showSuspectClues && (
+                      <div
+                        className={`mt-3 pt-2.5 border-t text-[11px] leading-relaxed ${
+                          nightMode
+                            ? "border-slate-800 text-amber-200/90"
+                            : "border-stone-200 text-amber-900"
+                        }`}
+                      >
+                        <strong className="font-mono-dossier uppercase text-[10px]">
+                          Kade&apos;s Note:
+                        </strong>{" "}
+                        {s.clue}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CHAPTERS 1–5 AS ILLUSTRATED TWO-PAGE BOOK SPREADS WITH SCROLL GAPS */}
+        {data.chapters.map((ch) => {
+          const plate = CHAPTER_PLATES[ch.number];
+          const leftPageNum = ch.number * 2 + 1;
+          const rightPageNum = ch.number * 2 + 2;
+
+          return (
+            <React.Fragment key={ch.number}>
+              {/* Dramatic Parallax Scroll Gap Between Chapters */}
+              <ScrollGap
+                index={`Chapter 0${ch.number}`}
+                chapterTitle={ch.title}
+                quote={ch.gapQuote}
+                imageSrc={plate.imageSrc}
+              />
+
+              {/* Two-Page Open Book Spread */}
+              <section
+                id={`chapter-${ch.number}`}
+                data-book-label={`Chapter 0${ch.number} • ${ch.title}`}
+                className="book-spread max-w-6xl mx-auto px-4 sm:px-6 my-10"
+              >
+                <div
+                  className={`grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden shadow-2xl border ${
+                    nightMode
+                      ? "border-amber-500/25 book-page-paper-dark text-slate-100"
+                      : "border-stone-800/20 book-page-paper text-stone-900"
+                  }`}
+                >
+                  {/* LEFT PAGE: 2D Illustrated Book Plate with Clickable Clue Pins */}
+                  <div
+                    className={`lg:col-span-5 p-6 sm:p-9 border-b lg:border-b-0 lg:border-r ${
+                      nightMode
+                        ? "border-slate-800 book-spine-left-dark"
+                        : "border-stone-300/80 book-spine-left"
+                    }`}
+                  >
+                    <InteractiveBookPlate
+                      imageSrc={plate.imageSrc}
+                      plateNumber={`${plate.plateTitle} • Page ${String(
+                        leftPageNum
+                      ).padStart(2, "0")}`}
+                      caption={plate.caption}
+                      hotspots={plate.hotspots}
+                      nightMode={nightMode}
+                    />
+                  </div>
+
+                  {/* RIGHT PAGE: Typeset Literary Text + Drop Cap + Vocab Helper */}
+                  <article
+                    className={`lg:col-span-7 p-7 sm:p-11 flex flex-col justify-between ${
+                      nightMode ? "book-spine-right-dark" : "book-spine-right"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-65 mb-4">
+                        <span>Chapter 0{ch.number}</span>
+                        <span>Page {String(rightPageNum).padStart(2, "0")}</span>
+                      </div>
+
+                      <h2 className="font-serif-display text-3xl sm:text-4xl mb-6 pb-3 border-b border-current/15">
+                        {ch.title}
+                      </h2>
+
+                      <div className="space-y-4 font-serif-display text-[17.5px] sm:text-[18.5px] leading-[1.72] tracking-[0.005em]">
+                        {ch.paragraphs.map((p, idx) => (
+                          <p
+                            key={idx}
+                            className={
+                              idx === 0
+                                ? `first-letter:float-left first-letter:text-5xl first-letter:font-bold ${
+                                    nightMode
+                                      ? "first-letter:text-amber-400"
+                                      : "first-letter:text-amber-700"
+                                  } first-letter:pr-3 first-letter:leading-[0.86]`
+                                : ""
+                            }
+                          >
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Vocabulary Margin Note */}
+                    <div
+                      className={`mt-8 rounded-xl border p-4 ${
+                        nightMode
+                          ? "bg-amber-500/10 border-amber-500/25"
+                          : "bg-amber-900/[0.06] border-amber-900/20"
+                      }`}
+                    >
+                      <div
+                        className={`flex items-center gap-1.5 font-mono-dossier text-[10px] font-bold tracking-widest uppercase mb-2 ${
+                          nightMode ? "text-amber-400" : "text-amber-800"
+                        }`}
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        Easy English Vocabulary Helper
+                      </div>
+                      <ul className="space-y-1 text-xs leading-relaxed">
+                        {ch.vocab.map((v, i) => (
+                          <li key={i}>
+                            <strong>{v.word}:</strong> {v.meaning}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </React.Fragment>
+          );
+        })}
+
+        {/* INTERACTIVE CIPHER & CASE SOLVER APPENDIX */}
+        <ScrollGap
+          index="Appendix A"
+          chapterTitle="The Three-Ring Cipher"
+          quote="Turn the Ring Three Steps East. Read the Mirror of the Hour."
+          imageSrc="/images/plate-evidence.jpg"
+        />
+
+        <div data-book-label="Appendix A • Cipher Solver" className="book-spread">
+          <CaseSolverLab nightMode={nightMode} />
+        </div>
+
+        {/* LITERATURE CRAFT & HANDWRITING WORKBOOK */}
+        <div
+          data-book-label="Part II • Craft & Handwriting"
+          className="book-spread"
+        >
+          <HandwritingPracticePad
+            lessons={data.craftLessons}
+            sheets={data.handwritingSheets}
+          />
+        </div>
+
+        {/* BOOK COLOPHON / FOOTER */}
+        <footer className="max-w-5xl mx-auto px-6 pt-8 pb-6 text-center text-xs text-slate-400 font-mono-dossier">
+          <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>THE ZERO-SECOND VAULT • ILLUSTRATED INTERACTIVE EDITION</span>
+            <a
+              href="/The_Zero_Second_Vault_Story_and_Workbook.pdf"
+              download
+              className="text-amber-400 hover:underline inline-flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Download 14-Page Printable PDF Workbook
+            </a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}

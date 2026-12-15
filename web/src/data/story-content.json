@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "title": "THE ZERO-SECOND VAULT",
+    "subtitle": "Case File 007-M: The Geneva Cipher",
+    "author": "An Original Detective, Heist & Espionage Thriller",
+    "protagonist": "Julian Kade — Independent Case Solver",
+    "readingLevel": "Clear, Easy English • Intricate Hard Mystery",
+    "inspiredBy": ["Sherlock Holmes", "007", "Mission: Impossible", "Money Heist"]
+  },
+  "caseBrief": {
+    "location": "Meridian Sovereign Vault, 120m Beneath Lake Geneva",
+    "timeOfCrime": "11:42 PM — During the Winter Charity Gala",
+    "impossibleFacts": [
+      "The 14-ton titanium vault door never opened. Its security log shows ZERO entries.",
+      "The exterior laser grid never broke once.",
+      "Safe Box 09 sits on a precision scale. The weight never changed from 1,600 grams.",
+      "Inside Box 09, $40 million in diamonds and the classified Project Chimera Red Drive are gone. In their place sit cheap cut glass (1,200g) and a smooth lead cylinder (400g)."
+    ],
+    "cipherChallenge": {
+      "etchedText": "J H Q H Y D   G R F N   I R X U",
+      "hint": "Turn the 3-Ring Cipher Disc THREE steps East (shift each letter back 3 places: D -> A).",
+      "solution": "GENEVA DOCK FOUR"
+    }
+  },
+  "suspects": [
+    {
+      "id": "vance",
+      "name": "Victor Vance",
+      "role": "Vault Director",
+      "alibi": "Found unconscious in the sealed control booth. Claims he was attacked at 11:39 PM while drinking espresso.",
+      "clue": "Watch crystal smashed at 11:39, yet the date wheel is half-turned (only happens after 11:55 PM). Espresso is still 68°C at 12:15 AM."
+    },
+    {
+      "id": "sterling",
+      "name": "Marcus Sterling",
+      "role": "Chief of Security",
+      "alibi": "Claims he patrolled the main lobby all night and someone cloned his digital keycard.",
+      "clue": "Fine white ceiling gypsum dust on his left cuff and shoe tread—from the sealed hatch above the cooling shaft."
+    },
+    {
+      "id": "rostova",
+      "name": "Elena Rostova",
+      "role": "Concert Violinist (Former Cyber-Operative)",
+      "alibi": "Seen on the gala security camera by the tall window at 11:42 PM holding champagne.",
+      "clue": "In the 11:42 PM camera frame, the garden fountain outside is OFF—even though city timers turned it ON at 11:00 PM."
+    },
+    {
+      "id": "thorne",
+      "name": "Dr. Aris Thorne",
+      "role": "Vault Architect & Cryptographer",
+      "alibi": "Walked outside by the lakeside garden at 11:35 PM after an argument with Vance.",
+      "clue": "Red lakeside clay on his boots matches witnesses. He warned Kade that Vance's books did not add up."
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Smoke on the Water",
+      "scene3d": "vault",
+      "gapQuote": "A locked door does not stop a ghost. It only slows down the police.",
+      "paragraphs": [
+        "Rain tapped softly against the black glass of the boat as it crossed Lake Geneva. Inside the cabin, Julian Kade adjusted his midnight-blue tuxedo tie and checked his silver pocket watch. It was 12:08 AM. Twelve minutes ago, his encrypted phone had buzzed with a single line from Dr. Aris Thorne: Box 09 is empty. The door never opened. Come now.",
+        "Julian Kade was not a regular policeman. Ten years ago, he had broken enemy codes for British Intelligence. Now, banks and governments called him when an impossible crime happened—the kind where every camera lied and every lock stayed shut.",
+        "Twenty meters below the grand Winter Gala ballroom, the Meridian Sovereign Vault looked like a silver submarine buried in stone. A 14-ton titanium door sealed the main hall. Red laser lines crossed the floor like a spider web. Yet twenty armed guards stood outside, staring at an empty safe.",
+        "Kade stepped into the glass control booth beside the vault. Victor Vance, the Vault Director, lay slumped over his desk, groaning softly. A white porcelain cup sat beside his elbow. On the floor lay his luxury Swiss watch, its glass face cracked into a spiderweb.",
+        "Kade did not ask Vance a single question yet. First, he looked. He dipped a slim steel thermometer into the espresso cup. The digital screen read 68 degrees Celsius. Next, he picked up Vance's cracked watch with a gloved finger. The hands had stopped at 11:39 PM. Kade tilted the watch toward the light, smiled faintly, and slid it into an evidence bag.",
+        "Inside the vault itself, Safe Box 09 sat open on its brass tray. Beneath it, a digital pressure scale glowed green: 1,600.0 grams. Inside the box lay two objects: a velvet pouch filled with shiny white stones, and a heavy, palm-sized lead cylinder. Resting on top of the cylinder was a small brass-and-titanium disc with three rotating rings.",
+        "Kade picked up one white stone and dropped it into a glass of plain water from his pocket kit. It stayed cloudy and faint. Real diamonds bend light sharply and remain crystal clear under water. These were cheap cut glass. Then he turned the lead cylinder under his penlight. Fresh scratches spelled out twelve capital letters: J H Q H Y D   G R F N   I R X U."
+      ],
+      "vocab": [
+        { "word": "Encrypted", "meaning": "Turned into secret code so outsiders cannot read it." },
+        { "word": "Thermometer", "meaning": "A tool used to measure how hot or cold something is." },
+        { "word": "Counterweight", "meaning": "An equal weight used to balance something else so a scale does not change." }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "The Ghost in the Wire",
+      "scene3d": "desk",
+      "gapQuote": "Every lie leaves a shadow. You only need to look behind the light.",
+      "paragraphs": [
+        "Upstairs in the private library, four people waited beside a crackling fireplace. Nobody was allowed to leave the gala. Outside, fireworks had ended at 11:45 PM, leaving dark smoke drifting over the lake.",
+        "Victor Vance held an ice pack to his forehead. 'I told you,' he said, his voice shaking. 'I poured my coffee at 11:35. Four minutes later, the lights flickered. Someone hit me from behind. My watch smashed when I fell at 11:39. They must have stolen the diamonds and my Project Chimera drive.'",
+        "Kade nodded politely without taking his eyes off the security monitor. Chief of Security Marcus Sterling stood by the wall, arms crossed tightly. 'My keycard never left my pocket,' Sterling said sharply. 'And the main door log is clean. Nobody walked past my lobby post.'",
+        "Across the room, world-famous violinist Elena Rostova sat calmly in an emerald dress, her violin case resting beside her boots. 'I was by the north window at 11:42,' she said smoothly. 'Check camera four. You will see me clearly.'",
+        "Kade tapped the keyboard and pulled up Camera Four at 11:42 PM. There stood Elena, smiling, holding a glass by the tall glass window. Behind her, the marble garden lay in shadow. Kade froze the video frame and leaned close.",
+        "'Look behind her shoulder,' Kade said quietly to Dr. Thorne. 'See the stone fountain in the courtyard? The water jets are completely dry and off. Yet the city water system turns that fountain on every night from 11:00 PM until midnight. That camera was not showing 11:42 PM. Someone played a saved video loop from 10:25 PM—during rehearsal.'",
+        "Before Elena could speak, Kade walked slowly past Marcus Sterling. He knelt down as if tying his shoelace. On the dark wool of Sterling's left cuff, and stuck deep inside the rubber tread of his left shoe, sat fine white gypsum dust—the exact white powder used in the fireproof ceiling tiles far away from the marble lobby."
+      ],
+      "vocab": [
+        { "word": "Alibi", "meaning": "Proof that a person was somewhere else when a crime happened." },
+        { "word": "Video loop", "meaning": "A short recorded video played again and again to trick viewers." },
+        { "word": "Gypsum", "meaning": "A soft white mineral powder often used inside wall and ceiling boards." }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Eighteen Centimeters of Ice",
+      "scene3d": "shaft",
+      "gapQuote": "When the front door is impossible, look for the pipe too small for a man.",
+      "paragraphs": [
+        "Kade returned to the vault level alone, leaving two trusted guards at the library door. He pushed a rolling steel ladder under the ceiling tiles above the vault corridor. One tile sat slightly crooked. When he lifted it, cold air rushed down like winter wind.",
+        "Above the titanium vault ran a narrow stainless-steel pipe, only eighteen centimeters wide. It carried freezing liquid-nitrogen cooling lines from the lake station straight past the roof of Safe Box 09. No human could ever climb inside eighteen centimeters of steel. Wait—a human did not need to.",
+        "Kade shone his blue UV light down the pipe's maintenance port. Tiny fresh scratches marked the inner lip—made by a thin carbon-fiber cable. Beneath the pipe, a magnetic hatch sat directly above Box 09's service chute. Someone had lowered a slim, silent robotic crawler down the pipe, timed to the loud 11:40 PM fireworks upstairs so the vibration sensors would mistake the hum for thunder.",
+        "Suddenly, a red warning light flashed across the ceiling. A cold metallic voice echoed: 'UNAUTHORIZED SHAFT ACCESS. OXYGEN PURGE IN FORTY-FIVE SECONDS.'",
+        "Heavy steel blast doors began sliding shut at both ends of the vault hallway. Whoever had hacked the system was watching Kade on an auxiliary feed—and trying to lock him inside a freezing tomb.",
+        "Kade did not run for the closing doors; he would never make it in time. Instead, he pulled the brass Cipher Disc from his pocket and glanced at the manual override keypad beside the nitrogen valve. The twelve letters on the lead cylinder flashed in his mind: J H Q H Y D   G R F N   I R X U.",
+        "Thirty seconds left. He turned the outer ring of the disc three steps East, aligning D to A. Letter by letter, the code snapped into clear English: G-E-N-E-V-A   D-O-C-K   F-O-U-R. Not a door password—a pickup address! With twelve seconds on the clock, Kade ripped the thermal sensor wire from the cooling valve, fooling the computer into thinking the pipe was overheating. Emergency safety protocols forced the blast doors straight back open."
+      ],
+      "vocab": [
+        { "word": "Auxiliary", "meaning": "Extra or backup equipment used when the main system fails." },
+        { "word": "Purge", "meaning": "To empty out air or gas quickly from a closed room." },
+        { "word": "Override", "meaning": "A manual switch that takes control away from an automatic computer." }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The Double Cross",
+      "scene3d": "cipher",
+      "gapQuote": "Two thieves entered the same room tonight. Only one knew the other was a pawn.",
+      "paragraphs": [
+        "Cold rain whipped across Geneva Dock Four as Julian Kade jumped out of the speed launch at 12:38 AM. Behind the wooden boathouse, an underwater cooling outflow pipe emptied into the dark lake. Bobbing quietly against the pilings was a sleek black waterproof torpedo capsule, no larger than a thermos.",
+        "A figure in a soaked trench coat knelt by the dock, unlocking the capsule with a slim silver key. Kade stepped out from behind a stack of crates, his wet tuxedo coat hiding a calm, steady hand.",
+        "'Put the capsule down, Elena,' Kade called out over the rain. 'Or should I call you Agent Rook?'",
+        "Elena Rostova did not reach for a weapon. Slowly, she stood up and smiled under the yellow dock lamp. 'You solved the three-step ring faster than my old instructors at Langley, Julian. Sixty-three seconds from the vault to the pier. Not bad.'",
+        "'You played a rehearsal video on Camera Four,' Kade said, stepping closer. 'You paid Chief Sterling to lift the ceiling tile above the cooling shaft. Your micro-crawler swapped the four-hundred-gram Project Chimera Red Drive for a four-hundred-gram lead cylinder so Box 09's scale stayed at sixteen hundred grams. Then you flushed the capsule out through the lake pipe to Dock Four.'",
+        "'Clean,' Elena agreed softly. 'Like a good violin solo. Now look inside the capsule before you arrest me.'",
+        "Kade flicked open the titanium latch. Inside lay the glowing crimson Red Drive—safe, dry, and untouched. Beside it sat a small folded paper note addressed to Julian Kade himself: 'Check the glass stones in Box 09. Ask why Vance broke his own watch.'",
+        "Footsteps splashed behind them. Two police cruisers pulled onto the pier with blue lights spinning. Elena raised her hands willingly, still smiling. 'I did not steal a single diamond tonight, detective. Someone else emptied that box six months ago—and tried to use my heist to hide his crime.'"
+      ],
+      "vocab": [
+        { "word": "Pawn", "meaning": "A person used by someone smarter to do part of a plan without knowing the whole truth." },
+        { "word": "Outflow", "meaning": "A pipe where water or liquid leaves a building into a river or lake." },
+        { "word": "Operative", "meaning": "A trained secret agent who carries out special missions." }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "The Zero-Second Solution",
+      "scene3d": "vault",
+      "gapQuote": "The hardest puzzle is not how a lock was broken—it is why the victim lied.",
+      "paragraphs": [
+        "At 1:15 AM, every eye in the Meridian library turned toward Julian Kade as he placed four items onto the mahogany table: a chipped porcelain cup, a smashed Swiss watch, a handful of glass stones, and a heavy lead cylinder.",
+        "'We had two separate crimes tonight,' Kade began in a clear, calm voice. 'The first was an espionage extraction. Agent Rook—known here as Elena Rostova—used Marcus Sterling to open the ceiling shaft and steal the Project Chimera drive. That drive holds names of corrupt officials who sold secret weapons data. She left the lead cylinder with a cipher pointing to Dock Four because she wanted the truth exposed without starting a public war.'",
+        "Marcus Sterling went pale as two officers stepped behind his chair. 'She told me it was just an insurance test!' he stammered.",
+        "'Then came the second crime,' Kade continued, turning sharply toward Victor Vance. 'Victor, you claimed someone knocked you out at 11:39 PM and stole forty million dollars in diamonds. Yet look at two simple facts.'",
+        "Kade held up the porcelain cup. 'At 12:15 AM, your espresso was sixty-eight degrees Celsius. A small espresso cools to room temperature in thirty minutes. You brewed that coffee just before midnight—not at 11:35. You were wide awake.'",
+        "Next, Kade held the cracked watch under the table lamp. 'You smashed the glass and turned the hands back to 11:39 PM to match the fireworks. But you forgot one detail of fine Swiss watchmaking. Look at the small date window next to the three. The number 14 is halfway down, sliding into 15. On this caliber, the date wheel only begins to turn between 11:55 PM and 12:05 AM.'",
+        "Vance sank into his leather chair, silent. 'At 12:02 AM, you checked your monitor, saw the Red Drive was missing, and panicked,' Kade finished softly. 'You knew investigators would open Box 09 and find the fake glass stones you planted six months ago after selling the real diamonds to pay your debts. So you staged your own robbery—at zero seconds past midnight.'",
+        "Outside, the rain stopped over Lake Geneva. Dr. Thorne let out a long breath and shook Kade's hand. 'Simple clues,' Thorne whispered in awe. 'Yet nobody else saw them.' Kade slipped his pocket watch back into his tuxedo vest. 'The hardest mysteries,' he said, 'are always built out of very small, simple truths.'"
+      ],
+      "vocab": [
+        { "word": "Espionage", "meaning": "Spying or using secret agents to steal hidden information." },
+        { "word": "Caliber", "meaning": "The specific mechanical design inside a watch." },
+        { "word": "Investigator", "meaning": "A detective or specialist who studies clues to solve a crime." }
+      ]
+    }
+  ],
+  "craftLessons": [
+    {
+      "title": "Lesson 1: Show, Don't Tell (Use Physical Clues)",
+      "badExample": "Victor Vance was lying about when he was attacked and was very nervous.",
+      "goodExample": "The espresso read 68 degrees Celsius, and the watch's date wheel sat halfway between 14 and 15.",
+      "rule": "Never just tell the reader someone is lying. Show a small physical detail (heat, dust, a watch hand) that proves the lie."
+    },
+    {
+      "title": "Lesson 2: Short Sentences Build Action Speed",
+      "badExample": "Because there were only thirty seconds remaining before the air went away, Julian quickly looked at the disc and solved the letters.",
+      "goodExample": "Thirty seconds left. He turned the outer ring three steps East. Letter by letter, the code snapped into English.",
+      "rule": "Use longer sentences when a character is calm and observing. Use short, punchy sentences (4 to 8 words) when danger is close!"
+    },
+    {
+      "title": "Lesson 3: Plant Clues Fairly in Plain Sight",
+      "badExample": "At the end, Kade pulled out a secret tape nobody heard about earlier.",
+      "goodExample": "In Chapter 1, Kade checks the coffee temperature and the watch—without explaining why until Chapter 5.",
+      "rule": "Great mysteries (like Sherlock Holmes) let the reader see every clue early, before revealing what the clue means."
+    },
+    {
+      "title": "Lesson 4: Dialogue With Secrets",
+      "badExample": "Elena said, 'I am Agent Rook and I looped the camera from 10:25 PM.'",
+      "goodExample": "'I was by the north window at 11:42,' she said smoothly. 'Check camera four.'",
+      "rule": "Clever villains rarely tell total lies. They tell half-truths that sound confident until one tiny background detail breaks them."
+    },
+    {
+      "title": "Lesson 5: Double Twists (The Decoy Rule)",
+      "badExample": "One thief stole the money and ran away.",
+      "goodExample": "Everyone chases the missing diamonds, while the real target was a tiny drive—and the victim himself stole the diamonds months ago.",
+      "rule": "In heist stories like Money Heist, make the loudest crime a distraction from the real, quieter goal."
+    }
+  ],
+  "handwritingSheets": [
+    {
+      "sheetTitle": "Sheet 1: Crisp Detective Words & Vocabulary",
+      "instruction": "Trace the light gray model line carefully, keeping tall letters (t, l, h, k, d) touching the top line and round letters (a, e, o, c) touching the dashed midline. Then copy twice below.",
+      "lines": [
+        "evidence  alibi  cipher  diamond  suspense",
+        "titanium  shadow  deduce  velvet  mystery"
+      ]
+    },
+    {
+      "sheetTitle": "Sheet 2: Atmospheric Openings (Slow Pacing)",
+      "instruction": "Focus on smooth spacing between words and clean vertical stems.",
+      "lines": [
+        "Rain tapped softly against the black glass of the boat.",
+        "A locked door does not stop a ghost."
+      ]
+    },
+    {
+      "sheetTitle": "Sheet 3: Sharp Sherlock Observations",
+      "instruction": "Notice how clear, simple English makes a sharp scientific clue easy to picture.",
+      "lines": [
+        "Real diamonds stay crystal clear under plain water.",
+        "Every lie leaves a small physical shadow behind."
+      ]
+    },
+    {
+      "sheetTitle": "Sheet 4: High-Tension Action (Short Sentences)",
+      "instruction": "Keep punctuation crisp—periods and colons should sit cleanly on the baseline.",
+      "lines": [
+        "Thirty seconds left. Turn the ring three steps East.",
+        "Two thieves entered the same room at midnight."
+      ]
+    },
+    {
+      "sheetTitle": "Sheet 5: The Final Deduction (Mastermind Reveal)",
+      "instruction": "Write smoothly at a steady slant. Check that 'g', 'y', and 'p' drop cleanly to the bottom guide.",
+      "lines": [
+        "Your espresso was sixty-eight degrees at midnight.",
+        "Hard mysteries are built from small, simple truths."
+      ]
+    }
+  ]
+}

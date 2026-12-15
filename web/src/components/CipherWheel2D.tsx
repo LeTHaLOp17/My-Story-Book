@@ -1,0 +1,179 @@
+"use client";
+
+import React from "react";
+
+interface CipherWheel2DProps {
+  shift: number;
+  onShiftChange: (next: number) => void;
+}
+
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+export default function CipherWheel2D({
+  shift,
+  onShiftChange,
+}: CipherWheel2DProps) {
+  const solved = shift === 3;
+  const cx = 190;
+  const cy = 190;
+  const rotationDeg = -(shift * 360) / 26;
+
+  return (
+    <div className="flex flex-col items-center">
+      <div className="relative select-none">
+        <svg
+          viewBox="0 0 380 380"
+          className="w-64 h-64 sm:w-72 sm:h-72 drop-shadow-xl"
+          role="img"
+          aria-label="Interactive 2D Three-Ring Cipher Wheel"
+        >
+          {/* Outer Titanium Ring (Fixed) */}
+          <circle
+            cx={cx}
+            cy={cy}
+            r="176"
+            fill="#141a26"
+            stroke="#c89d54"
+            strokeWidth="3"
+          />
+          <circle
+            cx={cx}
+            cy={cy}
+            r="134"
+            fill="#1f293d"
+            stroke="#94743c"
+            strokeWidth="1.5"
+          />
+
+          {ALPHABET.map((ch, i) => {
+            const rad = ((i * (360 / 26) - 90) * Math.PI) / 180;
+            const x = cx + 155 * Math.cos(rad);
+            const y = cy + 155 * Math.sin(rad);
+            const isTop = i === 0;
+            return (
+              <g key={`out-${ch}`}>
+                {isTop && (
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r="13"
+                    fill={solved ? "rgba(16, 185, 129, 0.25)" : "rgba(212, 166, 86, 0.22)"}
+                  />
+                )}
+                <text
+                  x={x}
+                  y={y + 4.5}
+                  textAnchor="middle"
+                  fontSize="13.5"
+                  fontWeight="700"
+                  fontFamily="var(--font-mono), monospace"
+                  fill={isTop ? (solved ? "#34d399" : "#fbbf24") : "#f8fafc"}
+                >
+                  {ch}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Rotating Brass Middle Ring */}
+          <g
+            style={{
+              transform: `rotate(${rotationDeg}deg)`,
+              transformOrigin: `${cx}px ${cy}px`,
+              transition: "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          >
+            <circle
+              cx={cx}
+              cy={cy}
+              r="129"
+              fill={solved ? "#15362c" : "#2e2414"}
+              stroke={solved ? "#10b981" : "#eab308"}
+              strokeWidth="2.5"
+            />
+            <circle
+              cx={cx}
+              cy={cy}
+              r="84"
+              fill="#111622"
+              stroke="#c89d54"
+              strokeWidth="2"
+            />
+            {ALPHABET.map((ch, i) => {
+              const rad = ((i * (360 / 26) - 90) * Math.PI) / 180;
+              const x = cx + 107 * Math.cos(rad);
+              const y = cy + 107 * Math.sin(rad);
+              const isKeyD = i === 3;
+              return (
+                <g
+                  key={`in-${ch}`}
+                  className="cursor-pointer"
+                  onClick={() => onShiftChange(i)}
+                >
+                  <circle cx={x} cy={y} r="12" fill="transparent" />
+                  <text
+                    x={x}
+                    y={y + 4}
+                    textAnchor="middle"
+                    fontSize="12"
+                    fontWeight="700"
+                    fontFamily="var(--font-mono), monospace"
+                    fill={
+                      isKeyD && solved
+                        ? "#34d399"
+                        : isKeyD
+                        ? "#fbbf24"
+                        : "#fde68a"
+                    }
+                  >
+                    {ch}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+
+          {/* Center Brass Medallion */}
+          <circle
+            cx={cx}
+            cy={cy}
+            r="64"
+            fill="#171e2e"
+            stroke={solved ? "#10b981" : "#c89d54"}
+            strokeWidth="2.5"
+          />
+          <text
+            x={cx}
+            y={cy - 6}
+            textAnchor="middle"
+            fontSize="12"
+            fontWeight="700"
+            fontFamily="var(--font-mono), monospace"
+            fill={solved ? "#34d399" : "#fbbf24"}
+          >
+            KEY +{shift}
+          </text>
+          <text
+            x={cx}
+            y={cy + 14}
+            textAnchor="middle"
+            fontSize="10"
+            fontFamily="var(--font-mono), monospace"
+            fill="#cbd5e1"
+          >
+            {solved ? "ALIGNED: D → A" : "CLICK LETTER"}
+          </text>
+
+          {/* Top 12-o'clock Brass Pointer */}
+          <polygon
+            points={`${cx - 8},6 ${cx + 8},6 ${cx},22`}
+            fill={solved ? "#10b981" : "#ef4444"}
+          />
+        </svg>
+      </div>
+      <p className="text-[11px] font-mono-dossier opacity-75 mt-2 text-center">
+        Click any brass letter or use the step buttons to turn the wheel
+      </p>
+    </div>
+  );
+}

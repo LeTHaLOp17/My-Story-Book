@@ -1,0 +1,22 @@
+# Dependencies & build artifacts
+node_modules/
+web/node_modules/
+web/.next/
+web/out/
+web/tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+scripts/_pdf_source.html
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env*.local

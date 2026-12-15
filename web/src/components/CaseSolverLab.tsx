@@ -1,0 +1,292 @@
+"use client";
+
+import React, { useState } from "react";
+import { CheckCircle2, KeyRound, RotateCcw, ShieldAlert } from "lucide-react";
+import CipherWheel2D from "./CipherWheel2D";
+
+interface CaseSolverLabProps {
+  nightMode: boolean;
+}
+
+const CIPHER_WORDS = "JHQHYD GRFN IRXU";
+
+function decodeCaesar(text: string, shift: number): string {
+  return text
+    .split("")
+    .map((ch) => {
+      if (ch < "A" || ch > "Z") return ch;
+      const code = ch.charCodeAt(0) - 65;
+      const decoded = (code - shift + 26) % 26;
+      return String.fromCharCode(65 + decoded);
+    })
+    .join("");
+}
+
+export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
+  const [cipherShift, setCipherShift] = useState(0);
+  const [redDriveThief, setRedDriveThief] = useState("");
+  const [stagedRobbery, setStagedRobbery] = useState("");
+  const [cameraFlaw, setCameraFlaw] = useState("");
+  const [checked, setChecked] = useState(false);
+
+  const decodedText = decodeCaesar(CIPHER_WORDS, cipherShift);
+  const cipherSolved = cipherShift === 3;
+  const score =
+    (cipherSolved ? 1 : 0) +
+    (redDriveThief === "rostova" ? 1 : 0) +
+    (stagedRobbery === "vance" ? 1 : 0) +
+    (cameraFlaw === "fountain" ? 1 : 0);
+  const allSolved = score === 4;
+
+  const getHintMessage = () => {
+    if (!cipherSolved) {
+      return "Step 1: Spin the brass cipher wheel to +3 East (D aligns to A) to reveal the pickup address.";
+    }
+    if (redDriveThief !== "rostova") {
+      return "Check who unlocked the torpedo capsule at Geneva Dock Four and posed as the concert violinist.";
+    }
+    if (stagedRobbery !== "vance") {
+      return "Think about whose espresso was still 68°C and whose watch date wheel was halfway between 14 and 15.";
+    }
+    return "Inspect Camera Four's courtyard background behind Elena at 11:42 PM.";
+  };
+
+  const handleReset = () => {
+    setCipherShift(0);
+    setRedDriveThief("");
+    setStagedRobbery("");
+    setCameraFlaw("");
+    setChecked(false);
+  };
+
+  return (
+    <section id="solver" className="max-w-6xl mx-auto px-4 sm:px-6 my-16">
+      {/* Open Book Two-Page Spread for Interactive Case Solving */}
+      <div
+        className={`grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border ${
+          nightMode
+            ? "border-amber-500/25 book-page-paper-dark text-slate-100"
+            : "border-stone-800/20 book-page-paper text-stone-900"
+        }`}
+      >
+        {/* LEFT PAGE: Interactive 2D Brass & Titanium Cipher Wheel */}
+        <div
+          className={`p-7 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r ${
+            nightMode
+              ? "border-slate-800 book-spine-left-dark"
+              : "border-stone-300/70 book-spine-left"
+          }`}
+        >
+          <div>
+            <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-70 mb-4">
+              <span>Interactive Appendix A</span>
+              <span>Page 12</span>
+            </div>
+            <h2 className="font-serif-display text-3xl sm:text-4xl mb-2">
+              The Three-Ring Cipher Disc
+            </h2>
+            <p className="text-sm opacity-80 leading-relaxed mb-6">
+              Rotate the inner brass ring <strong>three steps East</strong> so
+              that <strong>D</strong> aligns beneath <strong>A</strong>, or click
+              any letter on the brass wheel to decode Box 09’s engraving.
+            </p>
+          </div>
+
+          <CipherWheel2D shift={cipherShift} onShiftChange={setCipherShift} />
+
+          <div className="flex items-center justify-center gap-3 mt-5">
+            <button
+              type="button"
+              onClick={() => setCipherShift((s) => (s - 1 + 26) % 26)}
+              className={`px-4 py-2 rounded-lg font-mono-dossier text-xs border transition cursor-pointer ${
+                nightMode
+                  ? "bg-slate-900 border-slate-700 hover:bg-slate-800 text-slate-100"
+                  : "bg-white border-stone-300 hover:bg-stone-100 text-stone-800"
+              }`}
+            >
+              -1 Step
+            </button>
+            <span
+              className={`font-mono-dossier text-base font-bold min-w-[3rem] text-center ${
+                nightMode ? "text-amber-400" : "text-amber-700"
+              }`}
+            >
+              +{cipherShift}
+            </span>
+            <button
+              type="button"
+              onClick={() => setCipherShift((s) => (s + 1) % 26)}
+              className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-mono-dossier font-semibold text-xs transition cursor-pointer"
+            >
+              +1 East
+            </button>
+          </div>
+        </div>
+
+        {/* RIGHT PAGE: Deduction Console & Final Verification */}
+        <div
+          className={`p-7 sm:p-10 flex flex-col justify-between ${
+            nightMode ? "book-spine-right-dark" : "book-spine-right"
+          }`}
+        >
+          <div>
+            <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-70 mb-4">
+              <span>Detective’s Deduction Sheet</span>
+              <span>Page 13</span>
+            </div>
+
+            {/* Live Decoded Output Box */}
+            <div
+              className={`rounded-xl border p-5 mb-6 ${
+                nightMode
+                  ? "bg-slate-950/75 border-slate-800"
+                  : "bg-stone-900 text-stone-100 border-stone-800"
+              }`}
+            >
+              <div className="flex items-center gap-2 text-[11px] font-mono-dossier text-amber-400 uppercase mb-1.5">
+                <KeyRound className="w-3.5 h-3.5" />
+                Lead Cylinder Engraving
+              </div>
+              <div className="font-mono-dossier text-base tracking-[0.22em] text-slate-400">
+                {CIPHER_WORDS}
+              </div>
+              <div className="mt-3 text-[11px] font-mono-dossier text-slate-400">
+                Decoded Output (Shift {cipherShift} East):
+              </div>
+              <div
+                className={`font-mono-dossier text-2xl font-bold tracking-[0.18em] mt-1 ${
+                  cipherSolved ? "text-emerald-400" : "text-amber-300"
+                }`}
+              >
+                {decodedText}
+              </div>
+            </div>
+
+            {/* 3 Deduction Questions */}
+            <h3 className="font-serif-display text-2xl mb-4">
+              Solve the Two Colliding Crimes
+            </h3>
+            <div className="space-y-3.5 mb-6">
+              <div>
+                <label className="block text-xs font-mono-dossier uppercase tracking-wider opacity-80 mb-1.5">
+                  1. Who is “Agent Rook”?
+                </label>
+                <select
+                  value={redDriveThief}
+                  onChange={(e) => setRedDriveThief(e.target.value)}
+                  className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:border-amber-500 ${
+                    nightMode
+                      ? "bg-slate-900 border-slate-700 text-slate-100"
+                      : "bg-white border-stone-300 text-stone-900"
+                  }`}
+                >
+                  <option value="">Select suspect...</option>
+                  <option value="vance">Victor Vance</option>
+                  <option value="sterling">Marcus Sterling</option>
+                  <option value="rostova">Elena Rostova</option>
+                  <option value="thorne">Dr. Aris Thorne</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono-dossier uppercase tracking-wider opacity-80 mb-1.5">
+                  2. Who staged the fake diamond robbery?
+                </label>
+                <select
+                  value={stagedRobbery}
+                  onChange={(e) => setStagedRobbery(e.target.value)}
+                  className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:border-amber-500 ${
+                    nightMode
+                      ? "bg-slate-900 border-slate-700 text-slate-100"
+                      : "bg-white border-stone-300 text-stone-900"
+                  }`}
+                >
+                  <option value="">Select suspect...</option>
+                  <option value="vance">Victor Vance</option>
+                  <option value="sterling">Marcus Sterling</option>
+                  <option value="rostova">Elena Rostova</option>
+                  <option value="thorne">Dr. Aris Thorne</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono-dossier uppercase tracking-wider opacity-80 mb-1.5">
+                  3. What detail broke Camera Four’s alibi?
+                </label>
+                <select
+                  value={cameraFlaw}
+                  onChange={(e) => setCameraFlaw(e.target.value)}
+                  className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:border-amber-500 ${
+                    nightMode
+                      ? "bg-slate-900 border-slate-700 text-slate-100"
+                      : "bg-white border-stone-300 text-stone-900"
+                  }`}
+                >
+                  <option value="">Select clue...</option>
+                  <option value="watch">Watch date wheel at 11:39</option>
+                  <option value="fountain">Dry garden fountain (off)</option>
+                  <option value="dust">White gypsum dust on cuff</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                onClick={() => setChecked(true)}
+                className="flex-1 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition cursor-pointer"
+              >
+                Verify My Deduction
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                aria-label="Reset deduction console"
+                className={`px-3.5 py-3 rounded-xl border text-xs font-mono-dossier inline-flex items-center gap-1.5 transition cursor-pointer ${
+                  nightMode
+                    ? "bg-slate-900 border-slate-700 hover:bg-slate-800 text-slate-200"
+                    : "bg-white border-stone-300 hover:bg-stone-100 text-stone-700"
+                }`}
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Reset
+              </button>
+            </div>
+
+            {checked && (
+              <div
+                className={`flex items-start gap-2.5 px-4 py-3 rounded-xl border text-xs ${
+                  allSolved
+                    ? nightMode
+                      ? "bg-emerald-600/15 border-emerald-500/40 text-emerald-300"
+                      : "bg-emerald-600/10 border-emerald-600/40 text-emerald-800"
+                    : nightMode
+                    ? "bg-rose-600/15 border-rose-500/40 text-rose-300"
+                    : "bg-rose-600/10 border-rose-600/40 text-rose-800"
+                }`}
+              >
+                {allSolved ? (
+                  <>
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>
+                      CASE CLOSED (4/4) — GENEVA DOCK FOUR unlocked! You spotted both crimes.
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>{score}/4 verified.</strong> {getHintMessage()}
+                    </span>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
