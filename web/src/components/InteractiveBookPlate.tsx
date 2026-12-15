@@ -46,7 +46,7 @@ export default function InteractiveBookPlate({
         {/* Framed 2D Book Illustration with Interactive Clue Pins */}
         <div
           className={`relative rounded-xl overflow-hidden border-2 shadow-lg group ${
-            nightMode ? "border-amber-500/30 bg-slate-950" : "border-stone-800/20 bg-stone-900"
+            nightMode ? "border-red-500/35 bg-[#07090f]" : "border-stone-800/25 bg-stone-900"
           }`}
         >
           <img
@@ -56,7 +56,7 @@ export default function InteractiveBookPlate({
           />
 
           {/* Subtle vignette for pin readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
 
           {/* Interactive Clue Hotspot Pins */}
           {hotspots.map((spot, idx) => {
@@ -73,8 +73,8 @@ export default function InteractiveBookPlate({
                 aria-label={`Inspect clue: ${spot.label}`}
                 className={`absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-mono-dossier text-xs font-bold shadow-xl transition-all cursor-pointer ${
                   isActive
-                    ? "bg-amber-400 text-slate-950 scale-110 ring-4 ring-amber-400/35"
-                    : "bg-slate-950/85 text-amber-300 border border-amber-400/70 hover:scale-110"
+                    ? "bg-red-600 text-white scale-110 ring-4 ring-red-500/40"
+                    : "bg-slate-950/90 text-amber-300 border border-red-500/70 hover:scale-110"
                 }`}
               >
                 {idx + 1}
@@ -83,7 +83,7 @@ export default function InteractiveBookPlate({
           })}
 
           {/* Plate Caption Overlay */}
-          <div className="absolute bottom-3 left-3 right-3 text-xs font-serif-display italic text-amber-100 drop-shadow">
+          <div className="absolute bottom-3 left-3 right-3 text-xs font-serif-display italic text-slate-100 drop-shadow">
             {caption}
           </div>
         </div>
@@ -93,8 +93,8 @@ export default function InteractiveBookPlate({
       <div
         className={`mt-4 rounded-xl border p-3.5 transition-all ${
           nightMode
-            ? "bg-slate-900/90 border-amber-500/30 text-slate-200"
-            : "bg-amber-950/[0.05] border-amber-900/20 text-stone-800"
+            ? "bg-[#0d121d] border-red-500/30 text-slate-200"
+            : "bg-red-950/[0.04] border-red-900/20 text-stone-800"
         }`}
       >
         {activeSpot ? (
@@ -102,10 +102,10 @@ export default function InteractiveBookPlate({
             <div>
               <div
                 className={`font-mono-dossier text-[10px] font-bold tracking-widest uppercase mb-0.5 ${
-                  nightMode ? "text-amber-400" : "text-amber-700"
+                  nightMode ? "text-red-400" : "text-red-700"
                 }`}
               >
-                Forensic Pin • {activeSpot.label}
+                Forensic Marker #{hotspots.findIndex((h) => h.id === activeSpot.id) + 1} • {activeSpot.label}
               </div>
               <p className="text-xs leading-relaxed">{activeSpot.note}</p>
             </div>

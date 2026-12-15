@@ -66,8 +66,8 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
       <div
         className={`grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border ${
           nightMode
-            ? "border-amber-500/25 book-page-paper-dark text-slate-100"
-            : "border-stone-800/20 book-page-paper text-stone-900"
+            ? "border-red-500/25 book-page-paper-dark text-slate-100"
+            : "border-stone-800/25 book-page-paper text-stone-900"
         }`}
       >
         {/* LEFT PAGE: Interactive 2D Brass & Titanium Cipher Wheel */}
@@ -109,7 +109,7 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
             </button>
             <span
               className={`font-mono-dossier text-base font-bold min-w-[3rem] text-center ${
-                nightMode ? "text-amber-400" : "text-amber-700"
+                nightMode ? "text-red-400" : "text-red-700"
               }`}
             >
               +{cipherShift}
@@ -117,7 +117,7 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
             <button
               type="button"
               onClick={() => setCipherShift((s) => (s + 1) % 26)}
-              className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-mono-dossier font-semibold text-xs transition cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-mono-dossier font-semibold text-xs transition cursor-pointer"
             >
               +1 East
             </button>
@@ -144,7 +144,7 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
                   : "bg-stone-900 text-stone-100 border-stone-800"
               }`}
             >
-              <div className="flex items-center gap-2 text-[11px] font-mono-dossier text-amber-400 uppercase mb-1.5">
+              <div className="flex items-center gap-2 text-[11px] font-mono-dossier text-red-400 uppercase mb-1.5">
                 <KeyRound className="w-3.5 h-3.5 shrink-0" />
                 Lead Cylinder Engraving
               </div>
@@ -242,7 +242,7 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
                     suspenseAudio.playRevealSting();
                   }
                 }}
-                className="flex-1 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition cursor-pointer"
+                className="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition cursor-pointer shadow-lg shadow-red-950/40"
               >
                 Verify My Deduction
               </button>

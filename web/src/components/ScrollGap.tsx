@@ -69,37 +69,37 @@ export default function ScrollGap({
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[48vh] sm:min-h-[62vh] lg:min-h-[72vh] my-6 sm:my-10 overflow-hidden flex items-center justify-center px-4 sm:px-6 py-12 sm:py-20 border-y border-amber-500/20"
+      className="relative min-h-[48vh] sm:min-h-[62vh] lg:min-h-[72vh] my-6 sm:my-10 overflow-hidden flex items-center justify-center px-4 sm:px-6 py-12 sm:py-20 border-y border-red-500/25"
     >
       {/* Parallax 2D Book Plate Backdrop */}
       <div
         ref={bgRef}
-        className="absolute inset-0 pointer-events-none opacity-40"
+        className="absolute inset-0 pointer-events-none opacity-35"
         style={{
           backgroundImage: `url(${imageSrc})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          filter: "saturate(0.85) contrast(1.08)",
+          filter: "saturate(0.68) contrast(1.18)",
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#12151e] via-[#12151e]/55 to-[#12151e]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#06080d] via-[#0a0d16]/65 to-[#06080d]" />
 
       {/* Centered Epigraph & Chapter Transition Ribbon */}
       <div
         ref={quoteRef}
-        className="relative z-10 max-w-2xl w-full mx-auto text-center bg-[#0f141e]/85 backdrop-blur-md border border-amber-400/35 rounded-2xl px-5 py-6 sm:px-8 sm:py-9 shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+        className="relative z-10 max-w-2xl w-full mx-auto text-center bg-[#090c14]/90 backdrop-blur-md border border-red-500/35 rounded-2xl px-5 py-6 sm:px-8 sm:py-9 shadow-[0_24px_70px_rgba(0,0,0,0.8)]"
       >
-        <div className="inline-flex items-center gap-2 font-mono-dossier text-[10px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.28em] text-amber-400 uppercase mb-3">
-          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+        <div className="inline-flex items-center gap-2 font-mono-dossier text-[10px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.28em] text-red-400 uppercase mb-3">
+          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
           <span>{index} • {chapterTitle}</span>
         </div>
-        <p className="font-serif-display italic text-xl sm:text-3xl md:text-4xl text-amber-50 leading-snug">
+        <p className="font-serif-display italic text-xl sm:text-3xl md:text-4xl text-slate-100 leading-snug">
           “{quote}”
         </p>
-        <div className="mt-5 flex items-center justify-center gap-3 text-[10px] font-mono-dossier tracking-[0.25em] text-amber-300/75 uppercase">
-          <span className="w-8 h-[1px] bg-amber-400/40" />
-          <span>Turn Page Below</span>
-          <span className="w-8 h-[1px] bg-amber-400/40" />
+        <div className="mt-5 flex items-center justify-center gap-3 text-[10px] font-mono-dossier tracking-[0.25em] text-amber-400/80 uppercase">
+          <span className="w-8 h-[1px] bg-red-500/50" />
+          <span>Evidence Below</span>
+          <span className="w-8 h-[1px] bg-red-500/50" />
         </div>
       </div>
     </section>

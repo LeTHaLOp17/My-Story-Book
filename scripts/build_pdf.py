@@ -266,7 +266,7 @@ def generate_html(data: dict) -> str:
   .cover-page {{
     width: 210mm;
     height: 297mm;
-    background: radial-gradient(circle at 75% 22%, #1d293e 0%, #0b0f17 65%, #07090e 100%);
+    background: radial-gradient(circle at 75% 22%, #2b1017 0%, #090c14 62%, #05060a 100%);
     color: #f8fafc;
     padding: 24mm 22mm;
     display: flex;
@@ -279,12 +279,12 @@ def generate_html(data: dict) -> str:
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(200, 157, 84, 0.35);
+    border-bottom: 1px solid rgba(220, 38, 38, 0.45);
     padding-bottom: 10px;
     font-family: Consolas, monospace;
     font-size: 8.5pt;
     letter-spacing: 1.8px;
-    color: #c89d54;
+    color: #f87171;
   }}
   .stamp {{
     border: 1.5px solid #ef4444;
@@ -365,7 +365,7 @@ def generate_html(data: dict) -> str:
     font-family: Consolas, monospace;
     font-size: 8.5pt;
     letter-spacing: 2px;
-    color: #b45309;
+    color: #b91c1c;
     font-weight: 700;
     text-transform: uppercase;
   }}
@@ -373,12 +373,12 @@ def generate_html(data: dict) -> str:
     font-size: 21pt;
     margin: 4px 0 12px 0;
     color: #0f172a;
-    border-bottom: 2px solid #0f172a;
+    border-bottom: 2px solid #991b1b;
     padding-bottom: 6px;
   }}
   .brief-box {{
     background: #f8fafc;
-    border-left: 4px solid #b45309;
+    border-left: 4px solid #b91c1c;
     padding: 11px 14px;
     margin-bottom: 14px;
     border-radius: 0 6px 6px 0;
@@ -442,7 +442,7 @@ def generate_html(data: dict) -> str:
     font-family: Consolas, monospace;
     font-size: 8.5pt;
     letter-spacing: 2.2px;
-    color: #b45309;
+    color: #b91c1c;
     font-weight: 700;
   }}
   .chapter-header h2 {{
@@ -469,12 +469,12 @@ def generate_html(data: dict) -> str:
     padding-right: 7px;
     padding-top: 2px;
     font-weight: 700;
-    color: #b45309;
+    color: #b91c1c;
   }}
   .vocab-box {{
     margin-top: 10px;
-    background: #fffbeb;
-    border: 1px solid #fcd34d;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
     border-radius: 6px;
     padding: 8px 12px;
     page-break-inside: avoid;

@@ -2,9 +2,9 @@
   "meta": {
     "title": "MIDNIGHT AT MERIDIAN",
     "subtitle": "Case File 007-M: The Geneva Cipher",
-    "author": "An Original Detective, Heist & Espionage Thriller",
+    "author": "An Action-Packed Crime, Detective & Espionage Thriller",
     "protagonist": "Ayush Kumar Patel — Independent Case Solver",
-    "readingLevel": "Clear, Easy English • High-Drama Mystery",
+    "readingLevel": "Clear, Easy English • Fast-Paced Mystery",
     "inspiredBy": ["Sherlock Holmes", "007", "Mission: Impossible", "Money Heist", "Bollywood Thrillers"]
   },
   "caseBrief": {
@@ -12,7 +12,7 @@
     "timeOfCrime": "11:42 PM — During the Winter Charity Gala",
     "impossibleFacts": [
       "The 14-ton titanium vault door never opened. Its security log shows ZERO entries.",
-      "The exterior laser grid never broke once.",
+      "The exterior crimson laser grid never broke once.",
       "Safe Box 09 sits on a precision scale. The weight never changed from 1,600 grams.",
       "Inside Box 09, $40 million in diamonds and the classified Project Chimera Red Drive are gone. In their place sit cheap cut glass (1,200g) and a smooth lead cylinder (400g)."
     ],
@@ -27,7 +27,7 @@
       "id": "ashish",
       "name": "Ashish Patel",
       "role": "Vault Director — Charismatic High-Roller",
-      "alibi": "Found slumped in the sealed control booth gripping his chest. Claims a masked attacker knocked him out at 11:39 PM while he drank espresso.",
+      "alibi": "Found slumped in the sealed control booth clutching his chest. Claims a masked attacker knocked him out at 11:39 PM while he drank espresso.",
       "clue": "Watch crystal smashed at 11:39, yet the date wheel is half-turned (only happens after 11:55 PM). Espresso is still 68°C at 12:15 AM."
     },
     {
@@ -55,17 +55,17 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Smoke on the Water",
+      "title": "Breach at Midnight",
       "scene3d": "vault",
-      "gapQuote": "A locked door does not stop a ghost. It only slows down the truth.",
+      "gapQuote": "Every locked room hides a second door—and every crime scene is a ticking clock.",
       "paragraphs": [
-        "Thunder cracked across Lake Geneva like a rifle shot as the black speedboat sliced through the storm. Inside the cabin, Ayush Kumar Patel straightened his midnight-blue tuxedo tie and opened his father's brass pocket watch. It was 12:08 AM. Twelve minutes ago, his encrypted phone had buzzed with a desperate plea from Dr. Ankita Verma: Box 09 is empty. The door never opened. Ayush, come before they bury the truth.",
-        "Ayush Kumar Patel was no ordinary investigator. Raised above his father Ramesh Patel's tiny watch-repair shop in Ahmedabad, he had learned early that every broken machine still tells the truth to someone who listens. Later, he cracked high-stakes codes from London to Mumbai—until a bitter betrayal made him resign and work alone. Now, banks and governments called Ayush only when an impossible crime struck.",
-        "Twenty meters below the glittering Winter Gala ballroom, the Meridian Sovereign Vault gleamed like a silver submarine trapped in stone. A 14-ton titanium door sealed the main hall. Crimson laser beams crisscrossed the marble floor like a deadly web. Twenty armed guards stood helpless under Inspector Monica Rao's perimeter watch—while a faint trace of jasmine perfume lingered in the freezing air.",
-        "Ayush stepped quietly into the glass control booth beside the vault. Ashish Patel, the proud Vault Director, lay slumped over his mahogany desk, clutching an ice pack and groaning softly. A white porcelain espresso cup sat beside his elbow; on the floor lay his luxury Swiss watch, its glass shattered into a spiderweb. Ashish's eyes fluttered open and his hand grabbed Ayush's wrist. 'She didn't come for the diamonds, Ayush,' he rasped before falling back.",
-        "Ayush did not ask a single question yet. First, he observed. He dipped a slim steel thermometer into the espresso—68 degrees Celsius. Next, he lifted Ashish's cracked watch with a gloved hand. The hands had stopped at 11:39 PM. Guided by his watchmaker father's instinct, Ayush tilted the dial under his penlight, spotted a tiny shift near the number window, smiled faintly, and sealed it in an evidence bag.",
-        "Inside the vault, Safe Box 09 stood open on its brass tray. Beneath it, a digital pressure scale glowed green: 1,600.0 grams. Inside lay a velvet pouch of shining white stones and a heavy, palm-sized lead cylinder. Resting atop the cylinder was a small brass-and-titanium disc with three rotating rings.",
-        "Ayush dropped one white stone into a glass of plain water from his field kit. It turned cloudy and dull. Real diamonds bend light sharply and remain crystal clear under water—these were cheap cut glass. Then he turned the lead cylinder slowly under his beam. Freshly scratched letters stared back like an open dare: J H Q H Y D   G R F N   I R X U."
+        "Lightning split the black sky over Lake Geneva as Ayush Kumar Patel's black speedboat slammed against the Meridian pier. He leapt onto the stone dock in a rain-soaked midnight suit, checking his father's brass pocket watch: 12:08 AM. Minutes earlier, Dr. Ankita Verma had sent an emergency SOS: Box 09 is wiped clean. Forty million gone. Door never opened. Move fast, Ayush!",
+        "Raised above Ramesh Patel's Ahmedabad watch shop, Ayush had learned to read broken gears before he could read maps. Later, he hunted international syndicates from London to Mumbai—solving impossible heists where alarms stayed silent and locks stayed shut. Now, sirens wailed upstairs while Inspector Monica Rao locked down every exit of the underground vault.",
+        "Ayush ducked under the crimson crime-scene tape twenty meters below the ballroom. The 14-ton titanium vault stood sealed like a submarine, lasers humming across the marble floor. Yet twenty armed guards stared in shock at Safe Box 09—empty—while a sharp scent of jasmine and ozone hung in the cold air.",
+        "Inside the shattered glass control booth, Vault Director Ashish Patel lay slumped over his desk, groaning behind an ice pack. A porcelain espresso cup steamed faintly beside his elbow; a cracked Swiss watch gleamed near his shoe. Suddenly, Ashish lunged up and gripped Ayush's collar. 'They hit me in the dark!' he gasped. 'Find the Red Drive before they vanish across the border!'",
+        "Ayush pried Ashish's fingers loose and went straight to work with his forensic kit. Step one: he plunged a steel thermometer into the espresso—68 degrees Celsius. Step two: he bagged the smashed watch, frozen at 11:39 PM. Tilt the dial. Look at the date wheel. Ayush's eyes narrowed—a tiny mechanical detail gave the lie away instantly.",
+        "At Safe Box 09, the pressure scale flashed green: 1,600.0 grams—not one gram missing. Inside sat a velvet bag of glittering white stones and a heavy lead cylinder topped with a three-ring brass Cipher Disc. As Ayush stepped closer, a shadow bolted across the upper catwalk and slammed an iron stairwell door shut!",
+        "Ayush ignored the decoy runner for now and tested one white stone in a vial of plain water. It turned cloudy and dull—cheap cut glass, not real diamond. He flipped on his UV penlight and swept the beam across the lead cylinder. Twelve freshly carved letters glowed back like a taunt: J H Q H Y D   G R F N   I R X U."
       ],
       "vocab": [
         { "word": "Encrypted", "meaning": "Turned into secret code so outsiders cannot read it." },
@@ -75,17 +75,17 @@
     },
     {
       "number": 2,
-      "title": "The Ghost in the Wire",
+      "title": "Four Suspects, One Trap",
       "scene3d": "desk",
-      "gapQuote": "Every lie leaves a shadow. Look behind the brightest light to see it.",
+      "gapQuote": "Corner a suspect with a question and they lie. Corner them with evidence and they break.",
       "paragraphs": [
-        "Upstairs in the oak-paneled library, thunder rattled the tall windows while the suspects waited beside a roaring hearth under Inspector Monica Rao's watchful eye. Nobody was allowed to leave the mansion. Outside, the gala fireworks had ended at 11:45 PM, leaving gunmetal smoke drifting over the black water. Every glance across the room felt like a drawn blade.",
-        "Ashish Patel dabbed sweat from his brow, his voice trembling with practiced emotion. 'I swear to you, Ayush,' he cried. 'I poured my coffee at 11:35. Four minutes later, the lights died! Someone struck me from behind. My watch smashed when I hit the floor at 11:39. They stole forty million in diamonds and my Project Chimera drive!'",
-        "Ayush watched Ashish's shaking hands without speaking, then shifted his gaze to the security monitor. Chief of Security Mayank Patel stood stiffly against the wall, medals gleaming on his chest. 'My digital keycard never left my pocket,' Mayank barked, chin raised high. 'The main door log is spotless. No thief walked past my lobby post!'",
-        "Across the fire, world-famous violinist Mahek Kapoor sat with poised, royal calm in an emerald silk dress, her violin case resting beside her boots. She locked eyes with Ayush—and drew two graceful fingers across the air like a bow over strings. Three years earlier in a monsoon-drenched Mumbai safehouse, she had vanished right through his fingers, leaving only jasmine behind. 'I stood by the north window at 11:42,' she murmured smoothly. 'Check Camera Four, Ayush. See for yourself.'",
-        "Ayush tapped the keyboard and pulled up Camera Four at 11:42 PM. There stood Mahek, smiling softly with champagne beside the glass terrace doors. Lightning flashed outside as Ayush froze the frame and leaned close to the monitor. Even the crackling fire seemed to hold its breath.",
-        "'Look past her shoulder,' Ayush said to Dr. Ankita Verma, his voice calm yet sharp as tempered steel. 'See the marble fountain in the courtyard? The water jets are bone-dry and off. Yet the city timer turns that fountain ON every night from 11:00 PM until midnight. That camera is lying. Someone fed a saved rehearsal video from 10:25 PM into the security loop.'",
-        "Mahek's eyes flashed with sudden respect, her smile turning razor-thin. Before she could speak, Ayush walked slowly past Chief Mayank Patel and knelt as if tying his shoelace. Trapped inside the rubber tread of Mayank's left boot, and dusting the dark wool of his left sleeve, sat fine white gypsum powder—from the fireproof ceiling tiles above the vault corridor, far from his marble lobby."
+        "Upstairs in the locked library, thunder shook the oak walls while Inspector Monica Rao blocked the double doors with armed officers. Outside, the gala fireworks smoke still drifted over the dark lake. Inside, four suspects stood inches apart—each watching the others like coiled cobras waiting to strike.",
+        "Ayush slammed the evidence bag onto the table, cutting off the shouting. 'Nobody leaves until I reconstruct every second between 11:35 and midnight,' he snapped. Ashish Patel clutched his forehead, sweating hard. 'I told you—lights died at 11:39! Someone struck me and emptied Box 09!'",
+        "'Wrong,' Ayush shot back, spinning toward Chief of Security Mayank Patel. 'Your badge log shows zero entries, Mayank. Either a ghost walked through fourteen tons of titanium—or someone inside this mansion helped them bypass the walls.' Mayank stepped forward aggressively, hand hovering near his holster. 'Watch your tongue, investigator! My lobby post was airtight!'",
+        "Across the room, violinist Mahek Kapoor rose calmly in her emerald silk dress, tapping her bow lightly against her boot. Three years ago in a Mumbai rainstorm, Ayush had chased her across rooftops only to lose her in the crowd. 'I was on Camera Four by the north window at 11:42,' she purred, challenging him with fearless eyes. 'Run the tape, Ayush. Try to break my alibi.'",
+        "Ayush vaulted behind the security console and threw Camera Four onto the main screen—11:42 PM. Mahek stood smiling with champagne by the glass doors. Everyone in the room exhaled—until Ayush slammed the freeze-frame key and zoomed 400 percent into the dark glass behind her shoulder.",
+        "'Look at the courtyard fountain!' Ayush barked, pointing at the screen. 'Bone dry! Yet Geneva's city timer blasts that fountain ON every night from 11:00 PM to midnight! That feed isn't live—you hacked the server and looped old rehearsal footage from 10:25 PM!'",
+        "Before Mahek could move, Ayush spun and dove low beside Chief Mayank Patel, gripping the man's ankle before he could pull back. Stuck deep inside the boot tread—and smeared across his left wool cuff—gleamed fine white gypsum ceiling dust. 'You didn't guard the lobby, Mayank,' Ayush growled as Monica's officers drew weapons. 'You climbed above the vault roof!'"
       ],
       "vocab": [
         { "word": "Alibi", "meaning": "Proof that a person was somewhere else when a crime happened." },
@@ -95,17 +95,17 @@
     },
     {
       "number": 3,
-      "title": "Eighteen Centimeters of Ice",
+      "title": "Forty-Five Seconds to Freeze",
       "scene3d": "shaft",
-      "gapQuote": "When the front door is a trap, the real thief crawls through the frost.",
+      "gapQuote": "When the vault locks you inside, only speed and cold logic keep you breathing.",
       "paragraphs": [
-        "Leaving Inspector Monica Rao and two trusted officers watching the library doors, Ayush slipped back down into the silent vault corridor alone. He rolled a steel ladder beneath the high ceiling tiles above the chamber. One panel sat half a millimeter crooked. When he pushed it aside, freezing mist spilled down like winter breath.",
-        "Above the titanium vault ran a narrow stainless-steel pipe, barely eighteen centimeters wide. It carried liquid-nitrogen cooling lines from Lake Geneva straight past the roof of Safe Box 09. No human could ever squeeze inside eighteen centimeters of steel. Ayush's eyes narrowed—a human did not need to.",
-        "He aimed his blue UV torch into the maintenance port. Fresh silver scratches lined the inner lip—carved by a whisper-thin carbon-fiber winch cable. Directly below, a magnetic hatch opened onto Box 09's upper service chute. Someone had lowered a silent robotic crawler down the freezing pipe, timed precisely to the 11:40 PM fireworks so blast sensors upstairs mistook its hum for thunder.",
-        "Suddenly, every ceiling lamp slammed pitch-black. Crimson emergency strobes flooded the wet steel walls as a cold metallic voice boomed over the speakers: 'UNAUTHORIZED SHAFT ACCESS. OXYGEN PURGE IN FORTY-FIVE SECONDS.'",
-        "Two massive steel blast doors thundered down at both ends of the hallway, sealing Ayush inside. Whoever controlled the hidden feed upstairs was watching him—and turning the vault into a freezing tomb.",
-        "Ayush did not panic or sprint for the closing steel. Instead, he pulled the brass Cipher Disc from his tuxedo pocket as the siren counted down: thirty seconds. He remembered Ramesh Patel's rule over the watch bench: A frantic hand breaks the gear; a steady hand hears the click. His eyes locked onto the twelve etched letters: J H Q H Y D   G R F N   I R X U.",
-        "Twenty seconds left. His pocket watch ticked steadily against his chest. Turning the inner brass ring three steps East—aligning D beneath A—Ayush watched the scrambled letters snap into clear English: G-E-N-E-V-A   D-O-C-K   F-O-U-R. Not a door password—a secret pickup point! With ten seconds left and frost stinging his fingers, Ayush ripped the thermal sensor wire clean from the nitrogen valve, fooling the computer into detecting overheating. Safety protocols slammed the blast doors straight back open."
+        "Leaving Monica Rao holding the suspects in the library, Ayush sprinted back down the spiral stairs to the vault corridor. He shoved a rolling steel ladder under the ceiling grid and jammed his crowbar beneath a crooked tile. Freezing white vapor blasted down into his face.",
+        "Above the ceiling ran an eighteen-centimeter stainless-steel cooling pipe carrying liquid nitrogen straight over Safe Box 09. No human could crawl inside eighteen centimeters of frost—so Ayush shone his UV torch inside. Fresh silver gouges scarred the rim where a high-speed carbon-fiber winch cable had lowered a magnetic micro-crawler right during the 11:40 PM fireworks shockwaves.",
+        "Suddenly, a hidden relay clicked—and every hallway light slammed dead! Blood-red emergency strobes flared across the steel walls as sirens shrieked: 'BREACH DETECTED. BLAST DOORS SEALING. OXYGEN PURGE IN FORTY-FIVE SECONDS!'",
+        "Two four-ton steel blast doors thundered downward at both ends of the corridor. Ayush sprinted hard and dived for the gap—missing it by inches as steel slammed into concrete, shaking the floor. Whoever was watching him on the auxiliary feed had just turned the vault into a freezing death trap.",
+        "Frost crept across the glass booth. Thirty seconds left! Ayush tore the brass Cipher Disc from his coat and slapped the lead cylinder beside the override keypad: J H Q H Y D   G R F N   I R X U. His father's voice echoed in his head: A frantic hand snaps the spring. Steady now!",
+        "Twenty seconds! Liquid nitrogen hissed from a ruptured valve, stinging his knuckles as he spun the inner brass ring three steps East—aligning D beneath A. Letter by letter, the code locked into English: G-E-N-E-V-A   D-O-C-K   F-O-U-R. Not a door code—the getaway drop point!",
+        "Ten seconds left, oxygen thinning fast! Ayush hurled his heavy steel flashlight at the nitrogen valve's thermal sensor—shattering the casing—and yanked the live sensor wire clean out with his gloved teeth and hands! Fooled into reading a lethal fire overload, emergency safety overrides blasted the massive steel doors straight back open as Ayush rolled out into the stairwell."
       ],
       "vocab": [
         { "word": "Auxiliary", "meaning": "Extra or backup equipment used when the main system fails." },
@@ -115,18 +115,18 @@
     },
     {
       "number": 4,
-      "title": "The Double Cross",
+      "title": "Showdown at Dock Four",
       "scene3d": "cipher",
-      "gapQuote": "Two thieves stepped into the dark tonight. Only one knew the other was a pawn.",
+      "gapQuote": "A chase in the rain separates the thief who steals for greed from the one who steals for war.",
       "paragraphs": [
-        "Sheets of cold rain whipped across Geneva Dock Four as Ayush Kumar Patel leapt from the speed launch onto the slick timber pier at 12:38 AM. Behind the wooden boathouse, an underground cooling outflow pipe roared into the churning lake. Bobbing beside the dark pilings floated a sleek black waterproof torpedo capsule, no larger than a thermos.",
-        "A figure in a soaked trench coat knelt beneath the flickering yellow dock lamp, turning a slim silver key in the capsule latch. Ayush stepped out of the wall of rain, water streaming from his coat, his voice cutting cleanly through the wind.",
-        "'Step back from the capsule, Mahek,' Ayush called out. 'Or should I call you Agent Rook—just like in Mumbai?'",
-        "Mahek Kapoor did not reach for a weapon. Slowly, she rose to her full height, rain glistening on her face, and smiled with fierce warmth. 'Three years, Ayush, and you still crack a three-step ring faster than anyone in the agency. Sixty-three seconds from the vault to the pier. I knew you were the only man worth leaving a trail for.'",
-        "'You looped your rehearsal footage on Camera Four,' Ayush said, stepping closer as thunder rolled overhead. 'You paid Chief Mayank Patel to lift the ceiling hatch above the shaft. Your micro-crawler swapped the four-hundred-gram Project Chimera Red Drive for a four-hundred-gram lead cylinder so Box 09's scale stayed locked at sixteen hundred grams—and then you flushed it down the lake pipe to Dock Four.'",
-        "'Clean as a violin solo in the dark,' Mahek agreed softly, tilting her chin up against the rain. 'In Mumbai, you swore the law protects the innocent. Look inside the capsule before you arrest me, Ayush. Look at who we are really fighting tonight.'",
-        "Ayush flicked open the titanium latch. Inside glowed the crimson Red Drive—dry, untouched, and packed with encrypted files naming the corrupt arms brokers who had framed Dr. Ankita Verma's late brother years ago. Tucked beside it rested a folded note addressed to Ayush himself: 'Test the glass stones in Box 09. Ask why a beaten man brews hot coffee at midnight.'",
-        "Blue police sirens flared down the pier as Inspector Monica Rao's cruisers skidded to a stop. Mahek raised her hands willingly, her eyes burning with quiet defiance. 'I took that drive to destroy monsters, Detective—not for gold. I did not touch a single diamond tonight. Someone emptied that box six months ago... and used my storm to hide his own sin!'"
+        "Ayush vaulted onto his speedboat, slammed the throttle forward, and tore across the storm-whipped waves toward Geneva Dock Four. At 12:38 AM, he cut the engine and leapt onto the slick wooden pier. Beside the boathouse, an underground cooling outflow pipe roared into the churning black lake—and a black waterproof torpedo capsule bobbed against the pilings.",
+        "Under the swinging yellow dock lamp, a figure in a soaked trench coat knelt beside a waiting getaway skiff, snapping open the capsule latch with a silver key. Ayush dashed between stacked timber crates and blocked the pier exit, rain pouring down his face.",
+        "'Freeze right there, Mahek!' Ayush shouted over the howling wind. 'Drop the capsule—or Agent Rook's run ends tonight!'",
+        "Mahek Kapoor slowly stood up, kicking the skiff rope loose so the boat drifted into the fog. She smiled through the storm with fierce spark in her eyes. 'Sixty-three seconds from a locked nitrogen tomb to my pier, Ayush! Even in Mumbai you never quit. I left that cipher on purpose—I needed the sharpest hunter alive to catch up.'",
+        "'You looped Camera Four at 10:25,' Ayush fired back, closing the distance step by step. 'You bribed Mayank Patel to open the ceiling shaft, sent your micro-crawler during the fireworks to swap the 400-gram Red Drive for 400 grams of lead, and flushed it through the lake pipe straight to Dock Four!'",
+        "'Precision heist, zero casualties,' Mahek replied, tossing the capsule across the wet planks straight to Ayush's boots. 'Before you slap handcuffs on me, crack the latch open! See what your precious vault was hiding!'",
+        "Keeping one eye on her, Ayush popped the titanium seal. Inside glowed the crimson Red Drive—loaded with decrypted files exposing the arms cartel that framed Dr. Ankita Verma's late brother. Beside it lay a sharp-inked note: 'Test the stones in Box 09. Ask why a beaten man brews hot coffee at midnight.'",
+        "Twin police cruisers screeched onto the pier, floodlights blinding the rain as Inspector Monica Rao jumped out with weapons raised. Mahek raised both hands without flinching. 'I stole secret blood-money files, Ayush—not one single diamond! Someone robbed that safe months ago and used my heist as cover!'"
       ],
       "vocab": [
         { "word": "Pawn", "meaning": "A person used by someone smarter to do part of a plan without knowing the whole truth." },
@@ -136,18 +136,18 @@
     },
     {
       "number": 5,
-      "title": "The Zero-Second Solution",
+      "title": "The Zero-Second Takedown",
       "scene3d": "vault",
-      "gapQuote": "The loudest lie collapses the moment a single quiet truth steps into the light.",
+      "gapQuote": "Every second counts—especially the one zero seconds past midnight.",
       "paragraphs": [
-        "At 1:15 AM, breathless silence fell over the Meridian library. Every eye—including Inspector Monica Rao's—followed Ayush Kumar Patel as he placed four items slowly onto the polished mahogany table under the golden firelight: a porcelain espresso cup, a smashed Swiss watch, a handful of white stones, and a heavy lead cylinder.",
-        "'Tonight, two separate crimes collided in the dark,' Ayush began, his voice calm yet commanding every corner of the room. 'First came an espionage mission. Agent Rook—whom you know as Mahek Kapoor—paid Mayank Patel to open the ceiling shaft and extract the Project Chimera drive. That drive exposes the corrupt officials who ruined Dr. Ankita's brother. She left the cipher pointing to Dock Four because she wanted the truth exposed.'",
-        "Chief Mayank Patel drained of color, his proud shoulders collapsing as Monica's officers stepped behind his chair. 'She told me it was just a silent insurance test!' he stammered.",
-        "'And then came the second crime—pure theater,' Ayush continued, turning sharply toward Ashish Patel. 'Ashish, you swore someone knocked you out at 11:39 PM and stole forty million dollars in diamonds. Yet two small truths shatter your stage act.'",
-        "Ayush lifted the porcelain cup into the firelight. 'At 12:15 AM, your espresso was still sixty-eight degrees Celsius. A tiny espresso cools to room temperature in thirty minutes. You brewed that coffee just before midnight—not at 11:35. You were wide awake when the fireworks ended.'",
-        "Next, Ayush held the cracked Swiss watch beneath the brass lamp. 'My father, Ramesh Patel, spent forty years repairing watches like this. You smashed the crystal and wound the hands back to 11:39 PM. Look closely at the small date window beside the three. The number 14 is halfway down, sliding into 15. On this caliber, the date wheel only begins to turn between 11:55 PM and 12:05 AM.'",
-        "Ashish Patel sank deep into his leather chair, speechless. 'At 12:02 AM, you checked your monitor, saw the Red Drive missing, and panicked,' Ayush said softly. 'You knew Monica's team would open Box 09 and find the cheap glass stones you planted six months ago after selling the real diamonds to pay your gambling debts. So you staged your own robbery—at zero seconds past midnight.'",
-        "Outside, the rain finally stopped over Lake Geneva. Dr. Ankita Verma exhaled with tears in her eyes and clasped Ayush's hand. 'Simple clues,' Ankita whispered, 'yet only your heart and eyes saw the whole story.' Suddenly, Ayush's encrypted phone buzzed once on the table. Outside the window, a police cruiser door swung wide open—empty, except for a single white jasmine flower. On Ayush's screen glowed one final line from Mahek: 'Keep the Red Drive safe, Ayush. Picture abhi baaki hai—the real show has only just begun.'"
+        "At 1:15 AM, the Meridian library crackled with tension as Inspector Monica Rao locked the doors behind the last suspect. Ayush Kumar Patel slammed four pieces of physical evidence onto the mahogany table: the porcelain espresso cup, the cracked Swiss watch, the cloudy glass stones, and the heavy lead cylinder.",
+        "'Case reconstructed!' Ayush announced, pacing the floor like a prosecutor closing a trap. 'Crime one was covert espionage. Agent Rook—Mahek Kapoor—bribed Mayank Patel to crack the ceiling shaft and extract the Chimera Red Drive, exposing the traitors who ruined Dr. Ankita's brother. She left the Dock Four cipher so we would find the truth.'",
+        "Chief Mayank Patel staggered backward, his face gray as ash as Monica's officers snapped steel handcuffs around his wrists. 'She swore it was just a penetration drill!' he shouted in panic.",
+        "'And crime two was pure desperation,' Ayush continued, spinning sharply on Ashish Patel. 'You claimed someone knocked you out at 11:39 PM and stole forty million in diamonds. Two forensic facts blow your story apart!'",
+        "Ayush held up the white porcelain cup. 'At 12:15 AM, your espresso was still sixty-eight degrees Celsius. A small espresso cools to room temperature in thirty minutes. You brewed that coffee right before midnight—awake and sweating!'",
+        "Next, Ayush raised the shattered Swiss watch under the lamp. 'My father, Ramesh Patel, taught me Swiss movements for twenty years. You smashed the glass and wound the hands back to 11:39 PM—but look at the date window beside the three. The number 14 is halfway down, sliding into 15. On this caliber, the date wheel only turns between 11:55 PM and 12:05 AM!'",
+        "Ashish Patel bolted suddenly toward the French terrace doors—only for Ayush to sweep a chair across his path while Monica's officers tackled him to the carpet! 'At 12:02 AM, you saw the Red Drive missing and panicked,' Ayush said coldly over him. 'You sold the real diamonds six months ago for gambling debts and planted cheap glass inside Box 09—so you staged your own robbery at zero seconds past midnight!'",
+        "Dr. Ankita Verma gripped Ayush's hand in breathless relief as thunder rolled one final time over the lake. Suddenly, Monica's radio crackled—cruiser three outside was empty, its door wide open with a single white jasmine flower on the seat. Ayush's phone buzzed with one final encrypted ping from Mahek: 'Keep the Red Drive safe, Ayush. Picture abhi baaki hai—the real chase begins tonight!'"
       ],
       "vocab": [
         { "word": "Espionage", "meaning": "Spying or using secret agents to steal hidden information." },
@@ -166,7 +166,7 @@
     {
       "title": "Lesson 2: Short Sentences Build Action Speed",
       "badExample": "Because there were only thirty seconds remaining before the air went away, Ayush quickly looked at the disc and solved the letters.",
-      "goodExample": "Twenty seconds left. His pocket watch ticked steadily against his chest. Letter by letter, the code snapped into English.",
+      "goodExample": "Twenty seconds! Frost crept across the glass. Letter by letter, the code snapped into English.",
       "rule": "Use longer sentences when a character is calm and observing. Use short, punchy sentences (4 to 8 words) when danger is close!"
     },
     {
@@ -178,13 +178,13 @@
     {
       "title": "Lesson 4: Dialogue With Secrets & Emotion",
       "badExample": "Mahek said, 'I am Agent Rook and I looped the camera from 10:25 PM.'",
-      "goodExample": "'I stood by the north window at 11:42,' she murmured smoothly. 'Check Camera Four, Ayush.'",
+      "goodExample": "'I was on Camera Four at 11:42,' she purred. 'Run the tape, Ayush. Try to break my alibi.'",
       "rule": "Unforgettable rivals rarely tell total lies. They speak in calm half-truths packed with history until one tiny background detail breaks them."
     },
     {
       "title": "Lesson 5: Double Twists (The Decoy & Cliffhanger Rule)",
       "badExample": "One thief stole the money and ran away.",
-      "goodExample": "Everyone chases the missing diamonds, while the real target is a tiny drive—the victim himself staged the theft, and the anti-hero leaves one last challenge.",
+      "goodExample": "Everyone chases the missing diamonds, while the real target is a tiny drive—the victim himself staged the theft, and the anti-hero escapes with one last challenge.",
       "rule": "In heist and Bollywood-style thrillers, make the loudest crime a distraction from the real goal—and end with a twist that keeps the audience breathless."
     }
   ],
@@ -201,8 +201,8 @@
       "sheetTitle": "Sheet 2: Atmospheric Openings (Slow Pacing)",
       "instruction": "Focus on smooth spacing between words and clean vertical stems.",
       "lines": [
-        "Thunder cracked across Lake Geneva like a rifle shot.",
-        "A locked door does not stop the truth."
+        "Lightning split the black sky over Lake Geneva.",
+        "Every locked room hides a second door."
       ]
     },
     {
@@ -226,7 +226,7 @@
       "instruction": "Write smoothly at a steady slant. Check that 'g', 'y', and 'p' drop cleanly to the bottom guide.",
       "lines": [
         "Your espresso was sixty-eight degrees at midnight.",
-        "The real show has only just begun."
+        "The real chase begins tonight."
       ]
     }
   ]

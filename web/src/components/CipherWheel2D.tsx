@@ -32,16 +32,16 @@ export default function CipherWheel2D({
             cx={cx}
             cy={cy}
             r="176"
-            fill="#141a26"
-            stroke="#c89d54"
+            fill="#0a0d16"
+            stroke="#dc2626"
             strokeWidth="3"
           />
           <circle
             cx={cx}
             cy={cy}
             r="134"
-            fill="#1f293d"
-            stroke="#94743c"
+            fill="#141926"
+            stroke="#991b1b"
             strokeWidth="1.5"
           />
 
@@ -57,7 +57,7 @@ export default function CipherWheel2D({
                     cx={x}
                     cy={y}
                     r="13"
-                    fill={solved ? "rgba(16, 185, 129, 0.25)" : "rgba(212, 166, 86, 0.22)"}
+                    fill={solved ? "rgba(16, 185, 129, 0.25)" : "rgba(220, 38, 38, 0.28)"}
                   />
                 )}
                 <text
@@ -67,7 +67,7 @@ export default function CipherWheel2D({
                   fontSize="13.5"
                   fontWeight="700"
                   fontFamily="var(--font-mono), monospace"
-                  fill={isTop ? (solved ? "#34d399" : "#fbbf24") : "#f8fafc"}
+                  fill={isTop ? (solved ? "#34d399" : "#f87171") : "#f8fafc"}
                 >
                   {ch}
                 </text>
@@ -75,7 +75,7 @@ export default function CipherWheel2D({
             );
           })}
 
-          {/* Rotating Brass Middle Ring */}
+          {/* Rotating Crimson-Bronze Middle Ring */}
           <g
             style={{
               transform: `rotate(${rotationDeg}deg)`,
@@ -87,16 +87,16 @@ export default function CipherWheel2D({
               cx={cx}
               cy={cy}
               r="129"
-              fill={solved ? "#15362c" : "#2e2414"}
-              stroke={solved ? "#10b981" : "#eab308"}
+              fill={solved ? "#0e2e24" : "#221015"}
+              stroke={solved ? "#10b981" : "#ef4444"}
               strokeWidth="2.5"
             />
             <circle
               cx={cx}
               cy={cy}
               r="84"
-              fill="#111622"
-              stroke="#c89d54"
+              fill="#0b0f18"
+              stroke="#b91c1c"
               strokeWidth="2"
             />
             {ALPHABET.map((ch, i) => {
@@ -123,7 +123,7 @@ export default function CipherWheel2D({
                         ? "#34d399"
                         : isKeyD
                         ? "#fbbf24"
-                        : "#fde68a"
+                        : "#fca5a5"
                     }
                   >
                     {ch}
@@ -133,13 +133,13 @@ export default function CipherWheel2D({
             })}
           </g>
 
-          {/* Center Brass Medallion */}
+          {/* Center Obsidian Medallion */}
           <circle
             cx={cx}
             cy={cy}
             r="64"
-            fill="#171e2e"
-            stroke={solved ? "#10b981" : "#c89d54"}
+            fill="#0d121d"
+            stroke={solved ? "#10b981" : "#dc2626"}
             strokeWidth="2.5"
           />
           <text
@@ -149,7 +149,7 @@ export default function CipherWheel2D({
             fontSize="12"
             fontWeight="700"
             fontFamily="var(--font-mono), monospace"
-            fill={solved ? "#34d399" : "#fbbf24"}
+            fill={solved ? "#34d399" : "#f87171"}
           >
             KEY +{shift}
           </text>

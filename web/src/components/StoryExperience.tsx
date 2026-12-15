@@ -216,7 +216,7 @@ const CHAPTER_PLATES: Record<
 };
 
 export default function StoryExperience({ data }: { data: StoryData }) {
-  const [nightMode, setNightMode] = useState(false);
+  const [nightMode, setNightMode] = useState(true);
   const [showSuspectClues, setShowSuspectClues] = useState(false);
   const [ambienceOn, setAmbienceOn] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -293,17 +293,17 @@ export default function StoryExperience({ data }: { data: StoryData }) {
   return (
     <div ref={mainRef} className="min-h-screen desk-cloth-bg text-slate-100">
       {/* Sticky Book Ribbon Bookmark Header */}
-      <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 md:px-8 py-2.5 bg-[#0e121b]/90 backdrop-blur-xl border-b border-amber-500/25">
+      <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 md:px-8 py-2.5 bg-[#07090f]/92 backdrop-blur-xl border-b border-red-500/30">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
-            <span className="font-serif-display text-base sm:text-lg tracking-wide text-amber-100 truncate">
+            <BookOpen className="w-4 h-4 text-red-500 shrink-0" />
+            <span className="font-serif-display text-base sm:text-lg tracking-wide text-slate-100 truncate">
               Midnight at Meridian
             </span>
-            <span className="hidden sm:inline-block shrink-0 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 font-mono-dossier text-[10px] text-amber-300 uppercase">
+            <span className="hidden sm:inline-block shrink-0 px-2 py-0.5 rounded bg-red-600/20 border border-red-500/40 font-mono-dossier text-[10px] text-red-300 uppercase">
               Working Title
             </span>
-            <span className="hidden md:inline-block font-mono-dossier text-[11px] text-amber-400/80 border-l border-slate-700 pl-3 truncate">
+            <span className="hidden md:inline-block font-mono-dossier text-[11px] text-amber-400/85 border-l border-slate-800 pl-3 truncate">
               {activeChapterLabel}
             </span>
           </div>
@@ -312,7 +312,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           <nav className="hidden lg:flex items-center gap-1 text-[11px] font-mono-dossier">
             <a
               href="#brief"
-              className="px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 hover:bg-slate-800/70 transition"
+              className="px-2.5 py-1 rounded-md text-slate-300 hover:text-red-300 hover:bg-slate-900/90 transition"
             >
               Brief
             </a>
@@ -320,20 +320,20 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               <a
                 key={ch.number}
                 href={`#chapter-${ch.number}`}
-                className="px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 hover:bg-slate-800/70 transition"
+                className="px-2.5 py-1 rounded-md text-slate-300 hover:text-red-300 hover:bg-slate-900/90 transition"
               >
                 Ch.{ch.number}
               </a>
             ))}
             <a
               href="#solver"
-              className="px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 hover:bg-slate-800/70 transition"
+              className="px-2.5 py-1 rounded-md text-slate-300 hover:text-red-300 hover:bg-slate-900/90 transition"
             >
               Cipher
             </a>
             <a
               href="#workbook"
-              className="px-2.5 py-1 rounded-md text-slate-300 hover:text-amber-300 hover:bg-slate-800/70 transition"
+              className="px-2.5 py-1 rounded-md text-slate-300 hover:text-red-300 hover:bg-slate-900/90 transition"
             >
               Workbook
             </a>
@@ -367,17 +367,17 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             <button
               type="button"
               onClick={() => setNightMode((n) => !n)}
-              aria-label={nightMode ? "Switch to Ivory Pages" : "Switch to Noir Pages"}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-mono-dossier bg-slate-900 border border-slate-700 text-amber-200 hover:border-amber-400/60 transition cursor-pointer"
+              aria-label={nightMode ? "Switch to Dossier Paper" : "Switch to Noir Pages"}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-mono-dossier bg-slate-900 border border-slate-700 text-slate-200 hover:border-red-500/60 transition cursor-pointer"
             >
               {nightMode ? (
                 <>
                   <Sun className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="hidden sm:inline">Ivory Pages</span>
+                  <span className="hidden sm:inline">Dossier Paper</span>
                 </>
               ) : (
                 <>
-                  <Moon className="w-3.5 h-3.5 text-sky-300" />
+                  <Moon className="w-3.5 h-3.5 text-red-400" />
                   <span className="hidden sm:inline">Noir Pages</span>
                 </>
               )}
@@ -387,7 +387,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
               download
               aria-label="Download PDF Workbook"
-              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold bg-red-600 hover:bg-red-500 text-white transition shadow-lg shadow-red-950/50"
             >
               <Download className="w-3.5 h-3.5" />
               <span>PDF</span>
@@ -397,9 +397,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         </div>
 
         {/* Reading Progress Ribbon */}
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-slate-800">
+        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-slate-900">
           <div
-            className="h-full bg-gradient-to-r from-amber-500 via-amber-300 to-amber-500"
+            className="h-full bg-gradient-to-r from-red-600 via-amber-400 to-red-600"
             style={{ width: `${Math.round(scrollProgress * 100)}%` }}
           />
         </div>
@@ -442,12 +442,12 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           data-book-label="Hardcover Edition"
           className="book-spread max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 md:py-14"
         >
-          <div className="relative rounded-2xl overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.65)] border border-amber-500/35 bg-gradient-to-br from-[#161c2a] via-[#0e131e] to-[#080b12] grid grid-cols-1 md:grid-cols-12">
-            {/* Gold-embossed spine edge */}
-            <div className="hidden md:block md:col-span-1 bg-gradient-to-r from-[#090c12] via-[#1b2232] to-[#0d111a] border-r border-amber-500/30 relative">
+          <div className="relative rounded-2xl overflow-hidden shadow-[0_28px_90px_rgba(0,0,0,0.85)] border border-red-500/35 bg-gradient-to-br from-[#160d12] via-[#0a0d16] to-[#05060a] grid grid-cols-1 md:grid-cols-12">
+            {/* Crimson-embossed spine edge */}
+            <div className="hidden md:block md:col-span-1 bg-gradient-to-r from-[#05060a] via-[#1c1015] to-[#090b12] border-r border-red-500/30 relative">
               <div className="h-full flex items-center justify-center">
-                <span className="-rotate-90 whitespace-nowrap font-mono-dossier text-[10px] tracking-[0.35em] text-amber-400/75 uppercase">
-                  CASE FILE 007-M • GENEVA EDITION
+                <span className="-rotate-90 whitespace-nowrap font-mono-dossier text-[10px] tracking-[0.35em] text-red-400/80 uppercase">
+                  CASE FILE 007-M • CLASSIFIED CRIME DOSSIER
                 </span>
               </div>
             </div>
@@ -455,32 +455,33 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             {/* Cover Copy */}
             <div className="md:col-span-6 p-5 sm:p-8 md:p-11 flex flex-col justify-between">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[10px] sm:text-[11px] font-mono-dossier mb-4 sm:mb-5">
-                  WORKING TITLE • ILLUSTRATED DETECTIVE NOVEL &amp; WORKBOOK
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/45 text-red-300 text-[10px] sm:text-[11px] font-mono-dossier mb-4 sm:mb-5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                  CRIME &amp; MYSTERY THRILLER • WORKING TITLE
                 </div>
 
-                <h1 className="font-serif-display text-4xl sm:text-5xl md:text-6xl text-amber-50 leading-[1.03]">
+                <h1 className="font-serif-display text-4xl sm:text-5xl md:text-6xl text-slate-50 leading-[1.03]">
                   {data.meta.title}
                 </h1>
-                <p className="font-serif-display italic text-xl text-amber-300/90 mt-3">
+                <p className="font-serif-display italic text-xl text-red-400/95 mt-3">
                   {data.meta.subtitle}
                 </p>
 
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed mt-5">
-                  A 14-ton titanium vault never opened. A laser grid never broke.
+                  A 14-ton titanium vault never opened. A crimson laser grid never broke.
                   Yet <strong className="text-white">$40 million in diamonds</strong>{" "}
                   and a classified Red Drive vanished at{" "}
-                  <strong className="text-amber-300">11:42 PM</strong> beneath
-                  Lake Geneva. Written in <strong>clear, easy English</strong>{" "}
-                  with an intricate detective mystery, clickable 2D plates, and
-                  handwriting practice pages.
+                  <strong className="text-red-400">11:42 PM</strong> beneath
+                  Lake Geneva. Written in <strong>clear, action-packed English</strong>{" "}
+                  with forensic crime-scene plates, an interactive cipher lab, and
+                  penmanship workbook.
                 </p>
 
                 <div className="flex flex-wrap gap-2 mt-5">
                   {data.meta.inspiredBy.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 rounded bg-slate-900/90 border border-slate-700 text-[11px] font-mono-dossier text-slate-300"
+                      className="px-2.5 py-1 rounded bg-[#0b0f19] border border-slate-800 text-[11px] font-mono-dossier text-slate-300"
                     >
                       {tag}
                     </span>
@@ -488,13 +489,13 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-amber-500/20">
+              <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-red-500/25">
                 <a
                   href="#brief"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition shadow-lg shadow-red-950/50"
                 >
                   <BookOpen className="w-4 h-4" />
-                  Open Book
+                  Open Case File
                 </a>
                 <a
                   href="#solver"
@@ -507,22 +508,22 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                   href="#workbook"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-sm transition"
                 >
-                  <FileText className="w-4 h-4 text-sky-300" />
+                  <FileText className="w-4 h-4 text-cyan-400" />
                   Penmanship
                 </a>
               </div>
             </div>
 
             {/* Cover Frontispiece 2D Illustration */}
-            <div className="md:col-span-5 p-6 sm:p-8 flex items-center justify-center bg-[#0b0f17]/70">
-              <div className="relative rounded-xl overflow-hidden border-2 border-amber-500/40 shadow-2xl max-w-xs w-full">
+            <div className="md:col-span-5 p-6 sm:p-8 flex items-center justify-center bg-[#06080e]/85">
+              <div className="relative rounded-xl overflow-hidden border-2 border-red-500/45 shadow-2xl max-w-xs w-full">
                 <img
                   src="/images/plate-vault.jpg"
                   alt="Cover illustration: Ayush Kumar Patel before the Meridian Vault"
                   className="w-full aspect-[3/4] object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent text-center">
-                  <span className="font-mono-dossier text-[10px] tracking-widest text-amber-300 uppercase">
+                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 to-transparent text-center">
+                  <span className="font-mono-dossier text-[10px] tracking-widest text-red-300 uppercase">
                     Protagonist: Ayush Kumar Patel
                   </span>
                 </div>
@@ -540,20 +541,20 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           <div
             className={`grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border ${
               nightMode
-                ? "border-amber-500/25 book-page-paper-dark text-slate-100"
-                : "border-stone-800/20 book-page-paper text-stone-900"
+                ? "border-red-500/25 book-page-paper-dark text-slate-100"
+                : "border-stone-800/25 book-page-paper text-stone-900"
             }`}
           >
             {/* Left Page: The Impossible Crime Facts */}
             <div
               className={`p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r ${
                 nightMode
-                  ? "border-slate-800 book-spine-left-dark"
+                  ? "border-slate-800/90 book-spine-left-dark"
                   : "border-stone-300/80 book-spine-left"
               }`}
             >
               <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-65 mb-4">
-                <span>Prologue • Intelligence Brief</span>
+                <span>Prologue • Crime Scene Brief</span>
                 <span>Page 01</span>
               </div>
               <h2 className="font-serif-display text-2xl sm:text-4xl mb-4">
@@ -563,7 +564,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 Before turning to Chapter 1, study the crime scene at{" "}
                 <strong>{data.caseBrief.location}</strong> (
                 {data.caseBrief.timeOfCrime}). Every clue you need to beat the
-                detective is hidden inside these chapters.
+                investigator is hidden inside these chapters.
               </p>
 
               <ul className="space-y-3 text-sm leading-relaxed">
@@ -572,13 +573,13 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                     key={idx}
                     className={`flex items-start gap-3 p-3.5 rounded-xl border ${
                       nightMode
-                        ? "bg-slate-900/75 border-slate-800"
+                        ? "bg-[#0e1422] border-slate-800"
                         : "bg-white/75 border-stone-300/70"
                     }`}
                   >
                     <span
                       className={`font-mono-dossier text-xs font-bold mt-0.5 ${
-                        nightMode ? "text-amber-400" : "text-amber-700"
+                        nightMode ? "text-red-400" : "text-red-700"
                       }`}
                     >
                       0{idx + 1}
@@ -608,8 +609,8 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                   onClick={() => setShowSuspectClues((v) => !v)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono-dossier border transition cursor-pointer ${
                     nightMode
-                      ? "bg-slate-900 border-slate-700 text-amber-300 hover:border-amber-400/60"
-                      : "bg-white border-stone-300 text-amber-800 hover:border-amber-600/50"
+                      ? "bg-[#0e1422] border-red-500/35 text-red-300 hover:border-red-400"
+                      : "bg-white border-stone-300 text-red-800 hover:border-red-600/60"
                   }`}
                 >
                   {showSuspectClues ? (
@@ -631,7 +632,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                     key={s.id}
                     className={`rounded-xl border p-4 ${
                       nightMode
-                        ? "bg-slate-900/75 border-slate-800"
+                        ? "bg-[#0e1422] border-slate-800"
                         : "bg-white/80 border-stone-300/75"
                     }`}
                   >
@@ -640,7 +641,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                     </div>
                     <div
                       className={`font-mono-dossier text-[10px] tracking-wider uppercase mb-2 ${
-                        nightMode ? "text-amber-400" : "text-amber-700"
+                        nightMode ? "text-red-400" : "text-red-700"
                       }`}
                     >
                       {s.role}
@@ -652,8 +653,8 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                       <div
                         className={`mt-3 pt-2.5 border-t text-[11px] leading-relaxed ${
                           nightMode
-                            ? "border-slate-800 text-amber-200/90"
-                            : "border-stone-200 text-amber-900"
+                            ? "border-slate-800 text-cyan-200/90"
+                            : "border-stone-200 text-red-900"
                         }`}
                       >
                         <strong className="font-mono-dossier uppercase text-[10px]">
@@ -694,8 +695,8 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 <div
                   className={`grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden shadow-2xl border ${
                     nightMode
-                      ? "border-amber-500/25 book-page-paper-dark text-slate-100"
-                      : "border-stone-800/20 book-page-paper text-stone-900"
+                      ? "border-red-500/25 book-page-paper-dark text-slate-100"
+                      : "border-stone-800/25 book-page-paper text-stone-900"
                   }`}
                 >
                   {/* LEFT PAGE: 2D Illustrated Book Plate with Clickable Clue Pins */}
@@ -741,8 +742,8 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                               idx === 0
                                 ? `first-letter:float-left first-letter:text-4xl sm:first-letter:text-5xl first-letter:font-bold ${
                                     nightMode
-                                      ? "first-letter:text-amber-400"
-                                      : "first-letter:text-amber-700"
+                                      ? "first-letter:text-red-500"
+                                      : "first-letter:text-red-700"
                                   } first-letter:pr-2.5 sm:first-letter:pr-3 first-letter:leading-[0.86]`
                                 : ""
                             }
@@ -757,13 +758,13 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                     <div
                       className={`mt-8 rounded-xl border p-4 ${
                         nightMode
-                          ? "bg-amber-500/10 border-amber-500/25"
-                          : "bg-amber-900/[0.06] border-amber-900/20"
+                          ? "bg-red-950/25 border-red-500/25"
+                          : "bg-red-900/[0.05] border-red-900/20"
                       }`}
                     >
                       <div
                         className={`flex items-center gap-1.5 font-mono-dossier text-[10px] font-bold tracking-widest uppercase mb-2 ${
-                          nightMode ? "text-amber-400" : "text-amber-800"
+                          nightMode ? "text-red-400" : "text-red-800"
                         }`}
                       >
                         <Sparkles className="w-3.5 h-3.5" />
@@ -810,11 +811,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         {/* BOOK COLOPHON / FOOTER */}
         <footer className="max-w-5xl mx-auto px-6 pt-8 pb-6 text-center text-xs text-slate-400 font-mono-dossier">
           <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span>MIDNIGHT AT MERIDIAN (WORKING TITLE) • ILLUSTRATED INTERACTIVE EDITION</span>
+            <span>MIDNIGHT AT MERIDIAN (WORKING TITLE) • CRIME &amp; MYSTERY EDITION</span>
             <a
               href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
               download
-              className="text-amber-400 hover:underline inline-flex items-center gap-1.5"
+              className="text-red-400 hover:underline inline-flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
               Download 14-Page Printable PDF Workbook
