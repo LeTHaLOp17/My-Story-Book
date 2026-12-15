@@ -293,17 +293,17 @@ export default function StoryExperience({ data }: { data: StoryData }) {
   return (
     <div ref={mainRef} className="min-h-screen desk-cloth-bg text-slate-100">
       {/* Sticky Book Ribbon Bookmark Header */}
-      <header className="fixed top-0 inset-x-0 z-50 px-4 md:px-8 py-2.5 bg-[#0e121b]/90 backdrop-blur-xl border-b border-amber-500/25">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <BookOpen className="w-4 h-4 text-amber-400" />
-            <span className="font-serif-display text-lg tracking-wide text-amber-100">
+      <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 md:px-8 py-2.5 bg-[#0e121b]/90 backdrop-blur-xl border-b border-amber-500/25">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
+            <span className="font-serif-display text-base sm:text-lg tracking-wide text-amber-100 truncate">
               Midnight at Meridian
             </span>
-            <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 font-mono-dossier text-[10px] text-amber-300 uppercase">
+            <span className="hidden sm:inline-block shrink-0 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 font-mono-dossier text-[10px] text-amber-300 uppercase">
               Working Title
             </span>
-            <span className="hidden md:inline-block font-mono-dossier text-[11px] text-amber-400/80 border-l border-slate-700 pl-3">
+            <span className="hidden md:inline-block font-mono-dossier text-[11px] text-amber-400/80 border-l border-slate-700 pl-3 truncate">
               {activeChapterLabel}
             </span>
           </div>
@@ -339,12 +339,13 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleAmbience}
               aria-pressed={ambienceOn}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono-dossier border transition cursor-pointer ${
+              aria-label={ambienceOn ? "Disable suspense audio" : "Enable suspense audio"}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-mono-dossier border transition cursor-pointer ${
                 ambienceOn
                   ? "bg-rose-950/80 border-rose-500/60 text-rose-200"
                   : "bg-slate-900 border-slate-700 text-slate-300 hover:border-amber-400/60"
@@ -366,17 +367,18 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             <button
               type="button"
               onClick={() => setNightMode((n) => !n)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono-dossier bg-slate-900 border border-slate-700 text-amber-200 hover:border-amber-400/60 transition cursor-pointer"
+              aria-label={nightMode ? "Switch to Ivory Pages" : "Switch to Noir Pages"}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-mono-dossier bg-slate-900 border border-slate-700 text-amber-200 hover:border-amber-400/60 transition cursor-pointer"
             >
               {nightMode ? (
                 <>
                   <Sun className="w-3.5 h-3.5 text-amber-400" />
-                  Ivory Pages
+                  <span className="hidden sm:inline">Ivory Pages</span>
                 </>
               ) : (
                 <>
                   <Moon className="w-3.5 h-3.5 text-sky-300" />
-                  Noir Pages
+                  <span className="hidden sm:inline">Noir Pages</span>
                 </>
               )}
             </button>
@@ -384,10 +386,12 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             <a
               href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
               download
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition"
+              aria-label="Download PDF Workbook"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition"
             >
               <Download className="w-3.5 h-3.5" />
-              PDF Workbook
+              <span>PDF</span>
+              <span className="hidden md:inline">Workbook</span>
             </a>
           </div>
         </div>
@@ -432,11 +436,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         </nav>
       </header>
 
-      <main className="pt-28 lg:pt-20 pb-12">
+      <main className="pt-24 sm:pt-28 lg:pt-20 pb-12">
         {/* HARDCOVER BOOK COVER HERO */}
         <section
           data-book-label="Hardcover Edition"
-          className="book-spread max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-14"
+          className="book-spread max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 md:py-14"
         >
           <div className="relative rounded-2xl overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.65)] border border-amber-500/35 bg-gradient-to-br from-[#161c2a] via-[#0e131e] to-[#080b12] grid grid-cols-1 md:grid-cols-12">
             {/* Gold-embossed spine edge */}
@@ -449,13 +453,13 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             </div>
 
             {/* Cover Copy */}
-            <div className="md:col-span-6 p-8 sm:p-11 flex flex-col justify-between">
+            <div className="md:col-span-6 p-5 sm:p-8 md:p-11 flex flex-col justify-between">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-mono-dossier mb-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[10px] sm:text-[11px] font-mono-dossier mb-4 sm:mb-5">
                   WORKING TITLE • ILLUSTRATED DETECTIVE NOVEL &amp; WORKBOOK
                 </div>
 
-                <h1 className="font-serif-display text-5xl sm:text-6xl text-amber-50 leading-[1.03]">
+                <h1 className="font-serif-display text-4xl sm:text-5xl md:text-6xl text-amber-50 leading-[1.03]">
                   {data.meta.title}
                 </h1>
                 <p className="font-serif-display italic text-xl text-amber-300/90 mt-3">
@@ -531,7 +535,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         <section
           id="brief"
           data-book-label="Prologue • Case Brief"
-          className="book-spread max-w-6xl mx-auto px-4 sm:px-6 my-12"
+          className="scroll-mt-28 lg:scroll-mt-20 book-spread max-w-6xl mx-auto px-3 sm:px-6 my-8 sm:my-12"
         >
           <div
             className={`grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border ${
@@ -542,7 +546,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           >
             {/* Left Page: The Impossible Crime Facts */}
             <div
-              className={`p-7 sm:p-10 border-b lg:border-b-0 lg:border-r ${
+              className={`p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r ${
                 nightMode
                   ? "border-slate-800 book-spine-left-dark"
                   : "border-stone-300/80 book-spine-left"
@@ -552,7 +556,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 <span>Prologue • Intelligence Brief</span>
                 <span>Page 01</span>
               </div>
-              <h2 className="font-serif-display text-3xl sm:text-4xl mb-4">
+              <h2 className="font-serif-display text-2xl sm:text-4xl mb-4">
                 Four Impossible Facts
               </h2>
               <p className="text-sm opacity-80 mb-5 leading-relaxed">
@@ -587,7 +591,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
             {/* Right Page: The Four Suspects */}
             <div
-              className={`p-7 sm:p-10 ${
+              className={`p-5 sm:p-8 lg:p-10 ${
                 nightMode ? "book-spine-right-dark" : "book-spine-right"
               }`}
             >
@@ -596,7 +600,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 <span>Page 02</span>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <h2 className="font-serif-display text-3xl sm:text-4xl">
+                <h2 className="font-serif-display text-2xl sm:text-4xl">
                   Four Suspects in the Library
                 </h2>
                 <button
@@ -685,7 +689,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               <section
                 id={`chapter-${ch.number}`}
                 data-book-label={`Chapter 0${ch.number} • ${ch.title}`}
-                className="book-spread max-w-6xl mx-auto px-4 sm:px-6 my-10"
+                className="scroll-mt-28 lg:scroll-mt-20 book-spread max-w-6xl mx-auto px-3 sm:px-6 my-6 sm:my-10"
               >
                 <div
                   className={`grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden shadow-2xl border ${
@@ -696,7 +700,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 >
                   {/* LEFT PAGE: 2D Illustrated Book Plate with Clickable Clue Pins */}
                   <div
-                    className={`lg:col-span-5 p-6 sm:p-9 border-b lg:border-b-0 lg:border-r ${
+                    className={`lg:col-span-5 p-5 sm:p-8 lg:p-9 border-b lg:border-b-0 lg:border-r ${
                       nightMode
                         ? "border-slate-800 book-spine-left-dark"
                         : "border-stone-300/80 book-spine-left"
@@ -715,7 +719,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
                   {/* RIGHT PAGE: Typeset Literary Text + Drop Cap + Vocab Helper */}
                   <article
-                    className={`lg:col-span-7 p-7 sm:p-11 flex flex-col justify-between ${
+                    className={`lg:col-span-7 p-5 sm:p-8 lg:p-11 flex flex-col justify-between ${
                       nightMode ? "book-spine-right-dark" : "book-spine-right"
                     }`}
                   >
@@ -725,21 +729,21 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                         <span>Page {String(rightPageNum).padStart(2, "0")}</span>
                       </div>
 
-                      <h2 className="font-serif-display text-3xl sm:text-4xl mb-6 pb-3 border-b border-current/15">
+                      <h2 className="font-serif-display text-2xl sm:text-4xl mb-5 sm:mb-6 pb-3 border-b border-current/15">
                         {ch.title}
                       </h2>
 
-                      <div className="space-y-4 font-serif-display text-[17.5px] sm:text-[18.5px] leading-[1.72] tracking-[0.005em]">
+                      <div className="space-y-4 font-serif-display text-base sm:text-[17.5px] lg:text-[18.5px] leading-[1.7] tracking-[0.005em]">
                         {ch.paragraphs.map((p, idx) => (
                           <p
                             key={idx}
                             className={
                               idx === 0
-                                ? `first-letter:float-left first-letter:text-5xl first-letter:font-bold ${
+                                ? `first-letter:float-left first-letter:text-4xl sm:first-letter:text-5xl first-letter:font-bold ${
                                     nightMode
                                       ? "first-letter:text-amber-400"
                                       : "first-letter:text-amber-700"
-                                  } first-letter:pr-3 first-letter:leading-[0.86]`
+                                  } first-letter:pr-2.5 sm:first-letter:pr-3 first-letter:leading-[0.86]`
                                 : ""
                             }
                           >

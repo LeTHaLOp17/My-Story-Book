@@ -19,11 +19,11 @@ export default function CipherWheel2D({
   const rotationDeg = -(shift * 360) / 26;
 
   return (
-    <div className="flex flex-col items-center">
-      <div className="relative select-none">
+    <div className="flex flex-col items-center w-full">
+      <div className="relative select-none w-full max-w-[260px] sm:max-w-[290px]">
         <svg
           viewBox="0 0 380 380"
-          className="w-64 h-64 sm:w-72 sm:h-72 drop-shadow-xl"
+          className="w-full h-auto aspect-square drop-shadow-xl"
           role="img"
           aria-label="Interactive 2D Three-Ring Cipher Wheel"
         >

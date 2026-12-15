@@ -82,12 +82,12 @@ export default function HandwritingPracticePad({
     ctx.fillRect(0, 0, w, h);
 
     // 2 practice tracks (each with 4 lines: ascender, midline dashed, baseline, descender)
-    const tracks = [46, 152];
+    const tracks = [52, 182];
     tracks.forEach((y0, idx) => {
       const yTop = y0;
-      const yMid = y0 + 22;
-      const yBase = y0 + 46;
-      const yDesc = y0 + 64;
+      const yMid = y0 + 26;
+      const yBase = y0 + 54;
+      const yDesc = y0 + 76;
 
       // Top line
       ctx.strokeStyle = "#cbd5e1";
@@ -123,11 +123,11 @@ export default function HandwritingPracticePad({
       ctx.lineTo(w - 20, yDesc);
       ctx.stroke();
 
-      // Traceable light model text on the first track
+      // Traceable light model text on the first track (auto-scaled so long lines never clip)
       if (idx === 0 && activeItem?.text) {
         ctx.fillStyle = "rgba(100, 116, 139, 0.28)";
         ctx.font = "italic 25px Georgia, serif";
-        ctx.fillText(activeItem.text, 28, yBase - 2);
+        ctx.fillText(activeItem.text, 28, yBase - 2, w - 56);
       }
     });
 
@@ -215,16 +215,16 @@ export default function HandwritingPracticePad({
   return (
     <section
       id="workbook"
-      className="relative z-10 max-w-5xl mx-auto px-6 py-20"
+      className="scroll-mt-28 lg:scroll-mt-20 relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-12 sm:py-20"
     >
       {/* Part A: Literature Writing Craft */}
-      <div className="bg-slate-950/85 backdrop-blur-xl border border-slate-800 rounded-3xl p-7 md:p-10 mb-10 shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div className="bg-slate-950/85 backdrop-blur-xl border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 mb-8 sm:mb-10 shadow-2xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <span className="font-mono-dossier text-xs tracking-widest text-amber-400 uppercase">
               Part II • Literature Craft Lab
             </span>
-            <h2 className="font-serif-display text-3xl md:text-4xl text-white mt-1">
+            <h2 className="font-serif-display text-2xl sm:text-3xl md:text-4xl text-white mt-1">
               5 Secrets of Gripping Thriller Writing
             </h2>
             <p className="text-sm text-slate-300 mt-1">
@@ -234,7 +234,7 @@ export default function HandwritingPracticePad({
           <a
             href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
             download
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition"
+            className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm transition shrink-0 w-full sm:w-auto"
           >
             <Download className="w-4 h-4" />
             Download 14-Page PDF Workbook
@@ -276,14 +276,14 @@ export default function HandwritingPracticePad({
       </div>
 
       {/* Part B: Interactive Penmanship Copybook Pad */}
-      <div className="bg-slate-950/85 backdrop-blur-xl border border-amber-500/30 rounded-3xl p-7 md:p-10 shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div className="bg-slate-950/85 backdrop-blur-xl border border-amber-500/30 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 shadow-2xl">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
           <div>
             <span className="font-mono-dossier text-xs tracking-widest text-amber-400 uppercase flex items-center gap-1.5">
               <PenTool className="w-3.5 h-3.5" />
               Interactive Penmanship Studio
             </span>
-            <h2 className="font-serif-display text-3xl text-white mt-1">
+            <h2 className="font-serif-display text-2xl sm:text-3xl text-white mt-1">
               Practice Handwriting Directly On Screen
             </h2>
             <p className="text-sm text-slate-300 mt-1">
@@ -375,11 +375,11 @@ export default function HandwritingPracticePad({
           </div>
         )}
 
-        <div className="rounded-2xl overflow-hidden border-2 border-amber-500/30 shadow-inner">
+        <div className="rounded-xl sm:rounded-2xl overflow-hidden border-2 border-amber-500/30 shadow-inner">
           <canvas
             ref={canvasRef}
             width={880}
-            height={250}
+            height={300}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}

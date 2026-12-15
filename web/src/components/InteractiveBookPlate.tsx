@@ -35,11 +35,11 @@ export default function InteractiveBookPlate({
   return (
     <div className="flex flex-col h-full justify-between">
       <div>
-        <div className="flex items-center justify-between text-[11px] font-mono-dossier tracking-widest uppercase mb-3 opacity-75">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-mono-dossier tracking-wider sm:tracking-widest uppercase mb-3 opacity-75">
           <span>{plateNumber}</span>
           <span className="inline-flex items-center gap-1">
-            <Search className="w-3 h-3" />
-            Click pins to inspect clues
+            <Search className="w-3 h-3 shrink-0" />
+            Tap pins for clues
           </span>
         </div>
 
@@ -71,7 +71,7 @@ export default function InteractiveBookPlate({
                   top: `${spot.yPercent}%`,
                 }}
                 aria-label={`Inspect clue: ${spot.label}`}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center font-mono-dossier text-xs font-bold shadow-xl transition-all cursor-pointer ${
+                className={`absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-mono-dossier text-xs font-bold shadow-xl transition-all cursor-pointer ${
                   isActive
                     ? "bg-amber-400 text-slate-950 scale-110 ring-4 ring-amber-400/35"
                     : "bg-slate-950/85 text-amber-300 border border-amber-400/70 hover:scale-110"

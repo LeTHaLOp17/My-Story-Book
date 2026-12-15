@@ -10,6 +10,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
   background-color: #141720;
   color: var(--ink-charcoal);
 }

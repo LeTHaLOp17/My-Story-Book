@@ -61,7 +61,7 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
   };
 
   return (
-    <section id="solver" className="max-w-6xl mx-auto px-4 sm:px-6 my-16">
+    <section id="solver" className="scroll-mt-28 lg:scroll-mt-20 max-w-6xl mx-auto px-3 sm:px-6 my-10 sm:my-16">
       {/* Open Book Two-Page Spread for Interactive Case Solving */}
       <div
         className={`grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border ${
@@ -72,18 +72,18 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
       >
         {/* LEFT PAGE: Interactive 2D Brass & Titanium Cipher Wheel */}
         <div
-          className={`p-7 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r ${
+          className={`p-5 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r ${
             nightMode
               ? "border-slate-800 book-spine-left-dark"
               : "border-stone-300/70 book-spine-left"
           }`}
         >
           <div>
-            <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-70 mb-4">
+            <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-70 mb-3 sm:mb-4">
               <span>Interactive Appendix A</span>
               <span>Page 12</span>
             </div>
-            <h2 className="font-serif-display text-3xl sm:text-4xl mb-2">
+            <h2 className="font-serif-display text-2xl sm:text-4xl mb-2">
               The Three-Ring Cipher Disc
             </h2>
             <p className="text-sm opacity-80 leading-relaxed mb-6">
@@ -126,36 +126,36 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
 
         {/* RIGHT PAGE: Deduction Console & Final Verification */}
         <div
-          className={`p-7 sm:p-10 flex flex-col justify-between ${
+          className={`p-5 sm:p-8 lg:p-10 flex flex-col justify-between ${
             nightMode ? "book-spine-right-dark" : "book-spine-right"
           }`}
         >
           <div>
-            <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-70 mb-4">
+            <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-70 mb-3 sm:mb-4">
               <span>Detective’s Deduction Sheet</span>
               <span>Page 13</span>
             </div>
 
             {/* Live Decoded Output Box */}
             <div
-              className={`rounded-xl border p-5 mb-6 ${
+              className={`rounded-xl border p-4 sm:p-5 mb-5 sm:mb-6 ${
                 nightMode
                   ? "bg-slate-950/75 border-slate-800"
                   : "bg-stone-900 text-stone-100 border-stone-800"
               }`}
             >
               <div className="flex items-center gap-2 text-[11px] font-mono-dossier text-amber-400 uppercase mb-1.5">
-                <KeyRound className="w-3.5 h-3.5" />
+                <KeyRound className="w-3.5 h-3.5 shrink-0" />
                 Lead Cylinder Engraving
               </div>
-              <div className="font-mono-dossier text-base tracking-[0.22em] text-slate-400">
+              <div className="font-mono-dossier text-sm sm:text-base tracking-[0.14em] sm:tracking-[0.22em] text-slate-400 break-words">
                 {CIPHER_WORDS}
               </div>
               <div className="mt-3 text-[11px] font-mono-dossier text-slate-400">
                 Decoded Output (Shift {cipherShift} East):
               </div>
               <div
-                className={`font-mono-dossier text-2xl font-bold tracking-[0.18em] mt-1 ${
+                className={`font-mono-dossier text-lg sm:text-2xl font-bold tracking-[0.12em] sm:tracking-[0.18em] mt-1 break-words ${
                   cipherSolved ? "text-emerald-400" : "text-amber-300"
                 }`}
               >
