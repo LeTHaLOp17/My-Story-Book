@@ -76,7 +76,7 @@ def build_vault_blueprint_svg() -> str:
   <!-- Control Booth -->
   <rect x="28" y="64" width="105" height="106" rx="3" fill="#141b27" stroke="#c89d54" stroke-width="1.4"/>
   <text x="80" y="82" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#f5e6c8">CONTROL BOOTH</text>
-  <text x="80" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#b7c3d6">Vance Slumped</text>
+  <text x="80" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#b7c3d6">Ashish Slumped</text>
   <text x="80" y="117" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" fill="#ff9f68">Espresso: 68°C</text>
   <text x="80" y="131" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" fill="#ff9f68">Watch: 11:39 PM</text>
   <text x="80" y="145" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#9fb0c7">(Date half-turned)</text>

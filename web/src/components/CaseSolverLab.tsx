@@ -34,8 +34,8 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
   const cipherSolved = cipherShift === 3;
   const score =
     (cipherSolved ? 1 : 0) +
-    (redDriveThief === "rostova" ? 1 : 0) +
-    (stagedRobbery === "vance" ? 1 : 0) +
+    (redDriveThief === "mahek" ? 1 : 0) +
+    (stagedRobbery === "ashish" ? 1 : 0) +
     (cameraFlaw === "fountain" ? 1 : 0);
   const allSolved = score === 4;
 
@@ -43,13 +43,13 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
     if (!cipherSolved) {
       return "Step 1: Spin the brass cipher wheel to +3 East (D aligns to A) to reveal the pickup address.";
     }
-    if (redDriveThief !== "rostova") {
+    if (redDriveThief !== "mahek") {
       return "Check who unlocked the torpedo capsule at Geneva Dock Four and posed as the concert violinist.";
     }
-    if (stagedRobbery !== "vance") {
+    if (stagedRobbery !== "ashish") {
       return "Think about whose espresso was still 68°C and whose watch date wheel was halfway between 14 and 15.";
     }
-    return "Inspect Camera Four's courtyard background behind Elena at 11:42 PM.";
+    return "Inspect Camera Four's courtyard background behind Mahek at 11:42 PM.";
   };
 
   const handleReset = () => {
@@ -182,10 +182,10 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
                   }`}
                 >
                   <option value="">Select suspect...</option>
-                  <option value="vance">Victor Vance</option>
-                  <option value="sterling">Marcus Sterling</option>
-                  <option value="rostova">Elena Rostova</option>
-                  <option value="thorne">Dr. Aris Thorne</option>
+                  <option value="ashish">Ashish Patel</option>
+                  <option value="mayank">Mayank Patel</option>
+                  <option value="mahek">Mahek Kapoor</option>
+                  <option value="ankita">Dr. Ankita Verma</option>
                 </select>
               </div>
 
@@ -203,10 +203,10 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
                   }`}
                 >
                   <option value="">Select suspect...</option>
-                  <option value="vance">Victor Vance</option>
-                  <option value="sterling">Marcus Sterling</option>
-                  <option value="rostova">Elena Rostova</option>
-                  <option value="thorne">Dr. Aris Thorne</option>
+                  <option value="ashish">Ashish Patel</option>
+                  <option value="mayank">Mayank Patel</option>
+                  <option value="mahek">Mahek Kapoor</option>
+                  <option value="ankita">Dr. Ankita Verma</option>
                 </select>
               </div>
 
@@ -290,7 +290,7 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
                     >
                       <div className="flex items-center gap-1.5 font-mono-dossier text-[10px] uppercase tracking-wider text-rose-400 mb-1">
                         <Radio className="w-3 h-3 animate-pulse" />
-                        Post-Credits Signal • Agent Rook
+                        Post-Credits Signal • Agent Rook (Mahek)
                       </div>
                       <p className="italic">
                         “Keep the Red Drive safe, Ayush. Picture abhi baaki hai—the real show has only just begun.”
