@@ -298,7 +298,10 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           <div className="flex items-center gap-2.5">
             <BookOpen className="w-4 h-4 text-amber-400" />
             <span className="font-serif-display text-lg tracking-wide text-amber-100">
-              The Zero-Second Vault
+              Midnight at Meridian
+            </span>
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 font-mono-dossier text-[10px] text-amber-300 uppercase">
+              Working Title
             </span>
             <span className="hidden md:inline-block font-mono-dossier text-[11px] text-amber-400/80 border-l border-slate-700 pl-3">
               {activeChapterLabel}
@@ -379,7 +382,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             </button>
 
             <a
-              href="/The_Zero_Second_Vault_Story_and_Workbook.pdf"
+              href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
               download
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition"
             >
@@ -449,7 +452,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             <div className="md:col-span-6 p-8 sm:p-11 flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-mono-dossier mb-5">
-                  ILLUSTRATED DETECTIVE NOVEL &amp; WORKBOOK
+                  WORKING TITLE • ILLUSTRATED DETECTIVE NOVEL &amp; WORKBOOK
                 </div>
 
                 <h1 className="font-serif-display text-5xl sm:text-6xl text-amber-50 leading-[1.03]">
@@ -803,9 +806,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         {/* BOOK COLOPHON / FOOTER */}
         <footer className="max-w-5xl mx-auto px-6 pt-8 pb-6 text-center text-xs text-slate-400 font-mono-dossier">
           <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span>THE ZERO-SECOND VAULT • ILLUSTRATED INTERACTIVE EDITION</span>
+            <span>MIDNIGHT AT MERIDIAN (WORKING TITLE) • ILLUSTRATED INTERACTIVE EDITION</span>
             <a
-              href="/The_Zero_Second_Vault_Story_and_Workbook.pdf"
+              href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
               download
               className="text-amber-400 hover:underline inline-flex items-center gap-1.5"
             >

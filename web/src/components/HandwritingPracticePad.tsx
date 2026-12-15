@@ -192,7 +192,7 @@ export default function HandwritingPracticePad({
     if (!canvas) return;
     const link = document.createElement("a");
     const slug = activeItem?.label.toLowerCase().replace(/\s+/g, "-") || "sheet";
-    link.download = `zero-second-vault-${slug}.png`;
+    link.download = `midnight-at-meridian-${slug}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   };
@@ -232,7 +232,7 @@ export default function HandwritingPracticePad({
             </p>
           </div>
           <a
-            href="/The_Zero_Second_Vault_Story_and_Workbook.pdf"
+            href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
             download
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition"
           >

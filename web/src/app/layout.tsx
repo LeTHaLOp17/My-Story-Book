@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The Zero-Second Vault — Illustrated Interactive Detective Thriller & Writing Workbook",
+  title: "Midnight at Meridian (Working Title) — Illustrated Interactive Detective Thriller & Writing Workbook",
   description:
     "An illustrated interactive detective, heist & espionage thriller in clear English, with clickable forensic plates, interactive cipher wheel, and handwriting workbook.",
 };

@@ -1,4 +1,4 @@
-# My-Story-Book — *The Zero-Second Vault*
+# My-Story-Book — *Midnight at Meridian* *(Working Title)*
 
 **Case File 007-M: The Geneva Cipher** — an illustrated detective, heist, and espionage thriller with Bollywood-style dramatic twists, written in clear, accessible English and paired with an interactive Next.js book experience, a cipher & deduction lab, thriller writing craft lessons, and a printable 14-page PDF story & handwriting workbook.
 
@@ -27,9 +27,9 @@ Investigator **Ayush Kumar Patel** must unravel two colliding crimes using physi
   - Ink color selector, nib size selector (`2px`, `2.6px`, `4px`), **Undo**, **Clear Sheet**, and **Save PNG** export.
 
 ### 2. Printable 14-Page PDF Story & Workbook (`scripts/build_pdf.py`)
-- Generates `The_Zero_Second_Vault_Story_and_Workbook.pdf` (A4 format) from `data/story-content.json` using headless Chrome or Microsoft Edge.
+- Generates `Midnight_at_Meridian_Story_and_Workbook.pdf` (A4 format) from `data/story-content.json` using headless Chrome or Microsoft Edge.
 - Includes a classified dossier cover with SVG cipher wheel, pre-reading crime scene blueprint & suspect alibis, all 5 illustrated-style formatted chapters with vocabulary boxes, 5 thriller craft lessons, and 6 printable penmanship worksheets.
-- Automatically syncs the compiled PDF to `web/public/The_Zero_Second_Vault_Story_and_Workbook.pdf` for direct download inside the web app.
+- Automatically syncs the compiled PDF to `web/public/Midnight_at_Meridian_Story_and_Workbook.pdf` for direct download inside the web app.
 
 ---
 
@@ -44,13 +44,13 @@ My-Story-Book/
 ├── web/
 │   ├── public/
 │   │   ├── images/                                # 5 illustrated forensic scene plates
-│   │   └── The_Zero_Second_Vault_Story_and_Workbook.pdf
+│   │   └── Midnight_at_Meridian_Story_and_Workbook.pdf
 │   └── src/
 │       ├── app/                                   # Next.js App Router layout, styles & entry page
 │       ├── components/                            # Interactive book, cipher wheel & penmanship pad
 │       ├── data/story-content.json                # Web copy of story data
 │       └── lib/suspenseAudio.ts                   # Optional Web Audio storm & thriller ambience
-├── The_Zero_Second_Vault_Story_and_Workbook.pdf   # Generated 14-page printable PDF
+├── Midnight_at_Meridian_Story_and_Workbook.pdf    # Generated 14-page printable PDF
 └── README.md
 ```
 
@@ -86,4 +86,4 @@ Prerequisites: **Python 3.10+** and **Google Chrome** or **Microsoft Edge** inst
 python scripts/build_pdf.py
 ```
 
-This builds `The_Zero_Second_Vault_Story_and_Workbook.pdf` at the repository root and copies it to `web/public/The_Zero_Second_Vault_Story_and_Workbook.pdf`.
+This builds `Midnight_at_Meridian_Story_and_Workbook.pdf` at the repository root and copies it to `web/public/Midnight_at_Meridian_Story_and_Workbook.pdf`.

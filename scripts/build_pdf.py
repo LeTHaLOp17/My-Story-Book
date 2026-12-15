@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "story-content.json"
 HTML_PATH = ROOT / "scripts" / "_pdf_source.html"
-PDF_OUT = ROOT / "The_Zero_Second_Vault_Story_and_Workbook.pdf"
-WEB_PDF_OUT = ROOT / "web" / "public" / "The_Zero_Second_Vault_Story_and_Workbook.pdf"
+PDF_OUT = ROOT / "Midnight_at_Meridian_Story_and_Workbook.pdf"
+WEB_PDF_OUT = ROOT / "web" / "public" / "Midnight_at_Meridian_Story_and_Workbook.pdf"
 
 CHROME_CANDIDATES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -233,7 +233,7 @@ def generate_html(data: dict) -> str:
     size: A4;
     margin: 18mm 17mm 19mm 17mm;
     @bottom-left {{
-      content: "CASE FILE 007-M  •  THE ZERO-SECOND VAULT";
+      content: "CASE FILE 007-M  •  MIDNIGHT AT MERIDIAN";
       font-family: Consolas, monospace;
       font-size: 7.5pt;
       color: #64748b;
@@ -656,7 +656,7 @@ def generate_html(data: dict) -> str:
     <div class="section-kicker">PART II  •  IMPROVE YOUR LITERATURE WRITING</div>
     <h1 class="page-title" style="margin-bottom:8px;">5 Secrets of Great Thriller Writing</h1>
     <p style="margin:0 0 10px 0; font-size:9.3pt; line-height:1.45; color:#475569;">
-      You do not need difficult English words to write a gripping detective story. Easy words, sharp physical details, and fair puzzles make readers turn pages fast. Study these five craft rules from <em>The Zero-Second Vault</em>:
+      You do not need difficult English words to write a gripping detective story. Easy words, sharp physical details, and fair puzzles make readers turn pages fast. Study these five craft rules from <em>Midnight at Meridian</em>:
     </p>
     {lessons_html}
   </section>
