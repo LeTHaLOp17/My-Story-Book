@@ -1,8 +1,6 @@
 // Scene-reactive Web Audio API thriller soundscape.
-// Every page/chapter has an immediately distinct acoustic environment:
-// Cover Wind & Bell -> Brief Watch Escapement -> Cast Tension -> Case Board Scan ->
-// Ch.1 Storm Speedboat -> Ch.2 Library Fireplace & Violin -> Ch.3 Cryo Purge Alarm ->
-// Ch.4 Dock Pier Foghorn & Sirens -> Ch.5 Climax Piano & Ping -> Solver Brass Lock -> Workbook Calm Study.
+// Uses frequency separation, stereo panning, and call-and-response timing so
+// both paired sounds in every scene are equally clear and balanced without clipping or masking.
 
 export type StorySceneId =
   | "cover"
@@ -20,17 +18,17 @@ export type StorySceneId =
 
 export const SCENE_AUDIO_LABELS: Record<StorySceneId, string> = {
   cover: "Storm & Brass Bell",
-  brief: "Swiss Watch Ticks",
-  cast: "Interrogation Pulse",
-  diagrams: "Vault Sonar Scan",
+  brief: "Thunder & Watch",
+  cast: "Heartbeat & Piano",
+  diagrams: "Sonar & Vault Hum",
   "chapter-1": "Thunder & Speedboat",
   "chapter-2": "Fireplace & Violin",
-  "chapter-3": "Cryo Purge Alarm",
-  "chapter-4": "Dock Foghorn & Sirens",
-  "chapter-5": "Noir Piano & Ping",
-  solver: "Brass Cipher Clicks",
-  workbook: "Calm Study Piano",
-  backcover: "Midnight Finale",
+  "chapter-3": "Cryo Hiss & Alarm",
+  "chapter-4": "Foghorn & Sirens",
+  "chapter-5": "Piano & Secret Ping",
+  solver: "Cipher Clicks & Hum",
+  workbook: "Rain & Study Piano",
+  backcover: "Midnight Epilogue",
 };
 
 class SuspenseAudioEngine {
@@ -46,6 +44,8 @@ class SuspenseAudioEngine {
 
   private activeNodes: AudioNode[] = [];
   private stoppables: { stop: () => void }[] = [];
+  private sceneBus: GainNode | null = null;
+  private sceneStoppables: { stop: () => void }[] = [];
   private sceneTimers: number[] = [];
   private running = false;
   private sessionId = 0;
@@ -79,8 +79,8 @@ class SuspenseAudioEngine {
           b4 = 0.55000 * b4 + w * 0.5329522;
           b5 = -0.7616 * b5 - w * 0.016898;
           out[i] = Math.max(
-            -0.95,
-            Math.min(0.95, (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.25)
+            -0.85,
+            Math.min(0.85, (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.22)
           );
           b6 = w * 0.115926;
         }
@@ -94,32 +94,61 @@ class SuspenseAudioEngine {
       for (let ch = 0; ch < 2; ch++) {
         const out = buffer.getChannelData(ch);
         for (let i = 0; i < length; i++) {
-          out[i] = (Math.random() * 2 - 1) * 0.6;
+          out[i] = (Math.random() * 2 - 1) * 0.5;
         }
       }
       this.whiteBuffer = buffer;
     }
 
     if (!this.brownBuffer) {
-      const length = Math.floor(ctx.sampleRate * 4.5);
+      const length = Math.floor(ctx.sampleRate * 4);
       const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
       const out = buffer.getChannelData(0);
       let lastOut = 0;
       for (let i = 0; i < length; i++) {
         const w = Math.random() * 2 - 1;
-        out[i] = ((lastOut + 0.02 * w) / 1.02) * 3.2;
-        lastOut = out[i] / 3.2;
+        lastOut = (lastOut + 0.02 * w) / 1.02;
+        out[i] = Math.max(-0.85, Math.min(0.85, lastOut * 2.2));
       }
       this.brownBuffer = buffer;
     }
   }
 
-  private clearSceneTimers(): void {
+  private clearSceneTimersAndNodes(): void {
     this.sceneTimers.forEach((id) => {
       window.clearInterval(id);
       window.clearTimeout(id);
     });
     this.sceneTimers = [];
+
+    if (this.sceneBus && this.ctx) {
+      const oldBus = this.sceneBus;
+      const oldNodes = this.sceneStoppables;
+      this.sceneBus = null;
+      this.sceneStoppables = [];
+      const t = this.ctx.currentTime;
+      try {
+        oldBus.gain.cancelScheduledValues(t);
+        oldBus.gain.setValueAtTime(Math.max(0.0001, oldBus.gain.value), t);
+        oldBus.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      } catch {
+        // Ignore
+      }
+      window.setTimeout(() => {
+        oldNodes.forEach((n) => {
+          try {
+            n.stop();
+          } catch {
+            // Ignore
+          }
+        });
+        try {
+          oldBus.disconnect();
+        } catch {
+          // Ignore
+        }
+      }, 170);
+    }
   }
 
   private scheduleTimeout(fn: () => void, ms: number): void {
@@ -132,8 +161,19 @@ class SuspenseAudioEngine {
     this.sceneTimers.push(id);
   }
 
-  private playThunderclap(heavy = true): void {
-    if (!this.running || !this.ctx || !this.masterGain || !this.brownBuffer || !this.whiteBuffer) return;
+  private connectWithPan(node: AudioNode, pan = 0): void {
+    if (!this.ctx || !this.sceneBus) return;
+    if (typeof this.ctx.createStereoPanner === "function" && pan !== 0) {
+      const panner = this.ctx.createStereoPanner();
+      panner.pan.value = pan;
+      node.connect(panner).connect(this.sceneBus);
+    } else {
+      node.connect(this.sceneBus);
+    }
+  }
+
+  private playThunderclap(heavy = true, pan = -0.25): void {
+    if (!this.running || !this.ctx || !this.sceneBus || !this.brownBuffer || !this.whiteBuffer) return;
     const ctx = this.ctx;
     const t = ctx.currentTime;
 
@@ -142,59 +182,89 @@ class SuspenseAudioEngine {
       crack.buffer = this.whiteBuffer;
       const crackFilter = ctx.createBiquadFilter();
       crackFilter.type = "bandpass";
-      crackFilter.frequency.setValueAtTime(1750, t);
-      crackFilter.Q.value = 0.8;
+      crackFilter.frequency.setValueAtTime(1400, t);
+      crackFilter.Q.value = 0.9;
       const crackGain = ctx.createGain();
       crackGain.gain.setValueAtTime(0.0001, t);
-      crackGain.gain.exponentialRampToValueAtTime(0.28, t + 0.02);
-      crackGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
-      crack.connect(crackFilter).connect(crackGain).connect(this.masterGain);
+      crackGain.gain.exponentialRampToValueAtTime(0.18, t + 0.018);
+      crackGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+      crack.connect(crackFilter).connect(crackGain);
+      this.connectWithPan(crackGain, pan);
       crack.start(t);
-      crack.stop(t + 0.45);
+      crack.stop(t + 0.38);
+      this.sceneStoppables.push(crack);
     }
 
     const rumble = ctx.createBufferSource();
     rumble.buffer = this.brownBuffer;
     const filter = ctx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(heavy ? 190 : 140, t);
-    filter.frequency.exponentialRampToValueAtTime(42, t + 3.4);
+    filter.frequency.setValueAtTime(heavy ? 150 : 105, t);
+    filter.frequency.exponentialRampToValueAtTime(38, t + 2.2);
 
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(heavy ? 0.36 : 0.22, t + 0.18);
-    gain.gain.exponentialRampToValueAtTime(0.1, t + 1.4);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 3.5);
+    gain.gain.exponentialRampToValueAtTime(heavy ? 0.2 : 0.14, t + 0.15);
+    gain.gain.exponentialRampToValueAtTime(0.06, t + 0.95);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.3);
 
-    rumble.connect(filter).connect(gain).connect(this.masterGain);
+    rumble.connect(filter).connect(gain);
+    this.connectWithPan(gain, pan);
     rumble.start(t);
-    rumble.stop(t + 3.6);
+    rumble.stop(t + 2.4);
+    this.sceneStoppables.push(rumble);
   }
 
-  private playWatchTick(high = true): void {
-    if (!this.running || !this.ctx || !this.masterGain) return;
+  private playBrassBell(pan = 0.25): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    // Resonant Geneva clock-tower bell partials
+    [
+      { freq: 293.66, amp: 0.14, dur: 2.1 },
+      { freq: 587.33, amp: 0.09, dur: 1.4 },
+      { freq: 880.0, amp: 0.045, dur: 0.9 },
+    ].forEach(({ freq, amp, dur }) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(amp, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain);
+      this.connectWithPan(gain, pan);
+      osc.start(t);
+      osc.stop(t + dur + 0.05);
+      this.sceneStoppables.push(osc);
+    });
+  }
+
+  private playWatchTick(high = true, pan = 0.28): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
     const ctx = this.ctx;
     const t = ctx.currentTime;
     const osc = ctx.createOscillator();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
     osc.type = "triangle";
-    osc.frequency.setValueAtTime(high ? 2800 : 2100, t);
-    osc.frequency.exponentialRampToValueAtTime(650, t + 0.022);
+    osc.frequency.setValueAtTime(high ? 2600 : 1950, t);
+    osc.frequency.exponentialRampToValueAtTime(750, t + 0.02);
     filter.type = "highpass";
-    filter.frequency.value = 1100;
+    filter.frequency.value = 1300;
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.exponentialRampToValueAtTime(0.16, t + 0.003);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
-    osc.connect(filter).connect(gain).connect(this.masterGain);
+    osc.connect(filter).connect(gain);
+    this.connectWithPan(gain, pan);
     osc.start(t);
     osc.stop(t + 0.04);
+    this.sceneStoppables.push(osc);
   }
 
-  private playHeartbeat(fast = false): void {
-    if (!this.running || !this.ctx || !this.masterGain) return;
+  private playHeartbeat(fast = false, pan = -0.2): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
     const ctx = this.ctx;
-    const dest = this.masterGain;
     const beat = (offset: number, startFreq: number, peak: number) => {
       const t = ctx.currentTime + offset;
       const osc = ctx.createOscillator();
@@ -202,189 +272,246 @@ class SuspenseAudioEngine {
       const gain = ctx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(startFreq, t);
-      osc.frequency.exponentialRampToValueAtTime(34, t + 0.16);
+      osc.frequency.exponentialRampToValueAtTime(34, t + 0.15);
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(160, t);
+      filter.frequency.setValueAtTime(140, t);
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(peak, t + 0.022);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-      osc.connect(filter).connect(gain).connect(dest);
+      gain.gain.exponentialRampToValueAtTime(peak, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+      osc.connect(filter).connect(gain);
+      this.connectWithPan(gain, pan);
       osc.start(t);
-      osc.stop(t + 0.25);
+      osc.stop(t + 0.22);
+      this.sceneStoppables.push(osc);
     };
-    beat(0, fast ? 72 : 62, fast ? 0.34 : 0.24);
-    beat(fast ? 0.2 : 0.28, fast ? 58 : 50, fast ? 0.22 : 0.14);
+    beat(0, fast ? 70 : 62, fast ? 0.26 : 0.22);
+    beat(fast ? 0.2 : 0.28, fast ? 56 : 50, fast ? 0.17 : 0.14);
   }
 
-  private playSonarPing(freq = 1280): void {
-    if (!this.running || !this.ctx || !this.masterGain) return;
+  private playSonarPing(freq = 1280, pan = 0): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
     const ctx = this.ctx;
     const t = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "sine";
     osc.frequency.setValueAtTime(freq, t);
-    osc.frequency.exponentialRampToValueAtTime(freq * 0.985, t + 0.55);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.985, t + 0.5);
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.13, t + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
-    osc.connect(gain).connect(this.masterGain);
+    gain.gain.exponentialRampToValueAtTime(0.14, t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.58);
+    osc.connect(gain);
+    this.connectWithPan(gain, pan);
     osc.start(t);
-    osc.stop(t + 0.7);
+    osc.stop(t + 0.62);
+    this.sceneStoppables.push(osc);
   }
 
-  private playSpeedboatPulse(): void {
-    if (!this.running || !this.ctx || !this.masterGain) return;
+  private playSpeedboatPulse(pan = 0.28): void {
+    if (!this.running || !this.ctx || !this.sceneBus || !this.pinkBuffer) return;
     const ctx = this.ctx;
     const t = ctx.currentTime;
-    const osc = ctx.createOscillator();
+
+    // Rhythmic twin-cylinder outboard motor purr in low-mids (distinct from thunder sub!)
+    const motor = ctx.createOscillator();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(68, t);
-    osc.frequency.linearRampToValueAtTime(84, t + 0.7);
-    osc.frequency.linearRampToValueAtTime(64, t + 1.5);
-    filter.type = "lowpass";
-    filter.frequency.value = 180;
+    motor.type = "sawtooth";
+    motor.frequency.setValueAtTime(92, t);
+    motor.frequency.linearRampToValueAtTime(112, t + 0.55);
+    motor.frequency.linearRampToValueAtTime(86, t + 1.25);
+    filter.type = "bandpass";
+    filter.frequency.value = 260;
+    filter.Q.value = 1.4;
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.14, t + 0.25);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
-    osc.connect(filter).connect(gain).connect(this.masterGain);
-    osc.start(t);
-    osc.stop(t + 1.65);
+    gain.gain.exponentialRampToValueAtTime(0.18, t + 0.18);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+    motor.connect(filter).connect(gain);
+    this.connectWithPan(gain, pan);
+    motor.start(t);
+    motor.stop(t + 1.35);
+    this.sceneStoppables.push(motor);
+
+    // Bow wave water wake splash
+    const splash = ctx.createBufferSource();
+    splash.buffer = this.pinkBuffer;
+    const sFilter = ctx.createBiquadFilter();
+    sFilter.type = "bandpass";
+    sFilter.frequency.setValueAtTime(1100, t);
+    sFilter.frequency.exponentialRampToValueAtTime(480, t + 0.9);
+    const sGain = ctx.createGain();
+    sGain.gain.setValueAtTime(0.0001, t);
+    sGain.gain.exponentialRampToValueAtTime(0.14, t + 0.2);
+    sGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
+    splash.connect(sFilter).connect(sGain);
+    this.connectWithPan(sGain, pan);
+    splash.start(t, Math.random() * 1.2, 1.0);
+    this.sceneStoppables.push(splash);
   }
 
-  private playFireplaceCrackle(): void {
-    if (!this.running || !this.ctx || !this.masterGain || !this.whiteBuffer) return;
+  private playFireplaceCrackle(pan = -0.32): void {
+    if (!this.running || !this.ctx || !this.sceneBus || !this.whiteBuffer) return;
     const ctx = this.ctx;
     const t = ctx.currentTime;
     const src = ctx.createBufferSource();
     src.buffer = this.whiteBuffer;
     const filter = ctx.createBiquadFilter();
     filter.type = "bandpass";
-    filter.frequency.value = 1500 + Math.random() * 2600;
-    filter.Q.value = 3.2;
+    filter.frequency.value = 2200 + Math.random() * 2000;
+    filter.Q.value = 3.0;
     const gain = ctx.createGain();
-    const popGain = 0.08 + Math.random() * 0.1;
+    const popGain = 0.12 + Math.random() * 0.08;
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.exponentialRampToValueAtTime(popGain, t + 0.004);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-    src.connect(filter).connect(gain).connect(this.masterGain);
-    src.start(t, Math.random() * 1.4, 0.06);
+    src.connect(filter).connect(gain);
+    this.connectWithPan(gain, pan);
+    src.start(t, Math.random() * 1.3, 0.065);
+    this.sceneStoppables.push(src);
   }
 
-  private playViolinPhrase(): void {
-    if (!this.running || !this.ctx || !this.masterGain) return;
+  private playViolinPhrase(pan = 0.28): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
     const ctx = this.ctx;
     const notes = [440, 466.16, 440, 349.23, 329.63]; // A4 -> Bb4 -> A4 -> F4 -> E4
     notes.forEach((freq, i) => {
-      const t = ctx.currentTime + i * 0.65;
+      const t = ctx.currentTime + i * 0.62;
       const osc = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
       osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(freq * 0.99, t);
-      osc.frequency.linearRampToValueAtTime(freq, t + 0.15);
+      osc.frequency.setValueAtTime(freq * 0.992, t);
+      osc.frequency.linearRampToValueAtTime(freq, t + 0.14);
       filter.type = "bandpass";
-      filter.frequency.value = 1350;
-      filter.Q.value = 2.1;
+      filter.frequency.value = 1200;
+      filter.Q.value = 1.9;
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.11, t + 0.18);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
-      osc.connect(filter).connect(gain).connect(this.masterGain!);
+      gain.gain.exponentialRampToValueAtTime(0.14, t + 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.58);
+      osc.connect(filter).connect(gain);
+      this.connectWithPan(gain, pan);
       osc.start(t);
-      osc.stop(t + 0.64);
+      osc.stop(t + 0.6);
+      this.sceneStoppables.push(osc);
     });
   }
 
   private playBlastDoorSlamAndCryo(): void {
-    if (!this.running || !this.ctx || !this.masterGain || !this.whiteBuffer) return;
+    if (!this.running || !this.ctx || !this.sceneBus || !this.whiteBuffer) return;
     const ctx = this.ctx;
     const t = ctx.currentTime;
 
+    // Quick metallic door thud (clears quickly in 350ms)
     const thud = ctx.createOscillator();
     const thudGain = ctx.createGain();
     thud.type = "triangle";
-    thud.frequency.setValueAtTime(135, t);
-    thud.frequency.exponentialRampToValueAtTime(28, t + 0.35);
+    thud.frequency.setValueAtTime(130, t);
+    thud.frequency.exponentialRampToValueAtTime(32, t + 0.28);
     thudGain.gain.setValueAtTime(0.0001, t);
-    thudGain.gain.exponentialRampToValueAtTime(0.42, t + 0.015);
-    thudGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
-    thud.connect(thudGain).connect(this.masterGain);
+    thudGain.gain.exponentialRampToValueAtTime(0.24, t + 0.015);
+    thudGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    thud.connect(thudGain);
+    this.connectWithPan(thudGain, 0);
     thud.start(t);
-    thud.stop(t + 0.5);
+    thud.stop(t + 0.36);
+    this.sceneStoppables.push(thud);
 
-    const hiss = ctx.createBufferSource();
-    hiss.buffer = this.whiteBuffer;
-    const hissFilter = ctx.createBiquadFilter();
-    hissFilter.type = "highpass";
-    hissFilter.frequency.value = 2800;
-    const hissGain = ctx.createGain();
-    hissGain.gain.setValueAtTime(0.0001, t + 0.08);
-    hissGain.gain.exponentialRampToValueAtTime(0.18, t + 0.28);
-    hissGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
-    hiss.connect(hissFilter).connect(hissGain).connect(this.masterGain);
-    hiss.start(t + 0.08, 0, 1.9);
+    // Controlled liquid-nitrogen burst panned left so alarm panned right stays crystal clear
+    this.playCryoHissBurst(-0.35);
   }
 
-  private playCryoCountdownBeep(high = false): void {
-    if (!this.running || !this.ctx || !this.masterGain) return;
+  private playCryoHissBurst(pan = -0.35): void {
+    if (!this.running || !this.ctx || !this.sceneBus || !this.whiteBuffer) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    const hiss = ctx.createBufferSource();
+    hiss.buffer = this.whiteBuffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 3400;
+    filter.Q.value = 1.6;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.14, t + 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
+    hiss.connect(filter).connect(gain);
+    this.connectWithPan(gain, pan);
+    hiss.start(t, Math.random() * 0.5, 1.0);
+    this.sceneStoppables.push(hiss);
+  }
+
+  private playCryoCountdownBeep(high = false, pan = 0.32): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
     const ctx = this.ctx;
     const t = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "sine";
-    osc.frequency.setValueAtTime(high ? 1046.5 : 880, t);
+    osc.frequency.setValueAtTime(high ? 1174.66 : 880, t);
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.13, t + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.15, t + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
-    osc.connect(gain).connect(this.masterGain);
+    osc.connect(gain);
+    this.connectWithPan(gain, pan);
     osc.start(t);
     osc.stop(t + 0.2);
+    this.sceneStoppables.push(osc);
   }
 
-  private playDockFoghornAndSiren(): void {
-    if (!this.running || !this.ctx || !this.masterGain) return;
+  private playDockFoghorn(pan = -0.35): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
     const ctx = this.ctx;
     const t = ctx.currentTime;
-
-    // Deep lakeside foghorn
     const horn = ctx.createOscillator();
     const hornFilter = ctx.createBiquadFilter();
     const hornGain = ctx.createGain();
     horn.type = "sawtooth";
-    horn.frequency.setValueAtTime(98, t);
-    horn.frequency.linearRampToValueAtTime(92, t + 1.8);
+    horn.frequency.setValueAtTime(104, t);
+    horn.frequency.linearRampToValueAtTime(98, t + 1.15);
     hornFilter.type = "lowpass";
     hornFilter.frequency.value = 260;
     hornGain.gain.setValueAtTime(0.0001, t);
-    hornGain.gain.exponentialRampToValueAtTime(0.18, t + 0.35);
-    hornGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
-    horn.connect(hornFilter).connect(hornGain).connect(this.masterGain);
+    hornGain.gain.exponentialRampToValueAtTime(0.16, t + 0.22);
+    hornGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.25);
+    horn.connect(hornFilter).connect(hornGain);
+    this.connectWithPan(hornGain, pan);
     horn.start(t);
-    horn.stop(t + 2.0);
+    horn.stop(t + 1.3);
+    this.sceneStoppables.push(horn);
+  }
 
-    // European two-tone police siren sweep
-    [660, 495, 660, 495].forEach((freq, idx) => {
-      const st = t + 0.7 + idx * 0.42;
+  private playPoliceSiren(pan = 0.35): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    // Crisp European hi-lo police cruiser siren cleanly alternating after the foghorn
+    [740, 555, 740, 555].forEach((freq, idx) => {
+      const st = t + idx * 0.38;
       const siren = ctx.createOscillator();
       const sFilter = ctx.createBiquadFilter();
       const sGain = ctx.createGain();
       siren.type = "triangle";
       siren.frequency.value = freq;
       sFilter.type = "lowpass";
-      sFilter.frequency.value = 1100;
+      sFilter.frequency.value = 1400;
       sGain.gain.setValueAtTime(0.0001, st);
-      sGain.gain.exponentialRampToValueAtTime(0.095, st + 0.06);
-      sGain.gain.exponentialRampToValueAtTime(0.0001, st + 0.38);
-      siren.connect(sFilter).connect(sGain).connect(this.masterGain!);
+      sGain.gain.exponentialRampToValueAtTime(0.15, st + 0.05);
+      sGain.gain.exponentialRampToValueAtTime(0.0001, st + 0.35);
+      siren.connect(sFilter).connect(sGain);
+      this.connectWithPan(sGain, pan);
       siren.start(st);
-      siren.stop(st + 0.4);
+      siren.stop(st + 0.37);
+      this.sceneStoppables.push(siren);
     });
   }
 
-  private playPianoMotif(freqs: number[], step = 0.28, volume = 0.14): void {
-    if (!this.running || !this.ctx || !this.masterGain) return;
+  private playPianoMotif(
+    freqs: number[],
+    step = 0.32,
+    volume = 0.14,
+    pan = 0
+  ): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
     const ctx = this.ctx;
     freqs.forEach((freq, idx) => {
       const t = ctx.currentTime + idx * step;
@@ -395,212 +522,253 @@ class SuspenseAudioEngine {
       osc.frequency.value = freq;
       filter.type = "lowpass";
       filter.frequency.setValueAtTime(2200, t);
-      filter.frequency.exponentialRampToValueAtTime(600, t + 1.1);
+      filter.frequency.exponentialRampToValueAtTime(600, t + 1.0);
       gain.gain.setValueAtTime(0.0001, t);
       gain.gain.exponentialRampToValueAtTime(volume, t + 0.018);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.25);
-      osc.connect(filter).connect(gain).connect(this.masterGain!);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
+      osc.connect(filter).connect(gain);
+      this.connectWithPan(gain, pan);
       osc.start(t);
-      osc.stop(t + 1.3);
+      osc.stop(t + 1.2);
+      this.sceneStoppables.push(osc);
     });
   }
 
-  private playPhoneChime(): void {
-    if (!this.running || !this.ctx || !this.masterGain) return;
+  private playPhoneChime(pan = 0.32): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
     const ctx = this.ctx;
-    [659.25, 987.77, 1318.5].forEach((freq, idx) => {
-      const t = ctx.currentTime + idx * 0.1;
+    [783.99, 1174.66, 1567.98].forEach((freq, idx) => {
+      const t = ctx.currentTime + idx * 0.11;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
       osc.frequency.value = freq;
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.11, t + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
-      osc.connect(gain).connect(this.masterGain!);
+      gain.gain.exponentialRampToValueAtTime(0.14, t + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      osc.connect(gain);
+      this.connectWithPan(gain, pan);
       osc.start(t);
-      osc.stop(t + 0.45);
+      osc.stop(t + 0.48);
+      this.sceneStoppables.push(osc);
     });
   }
 
-  private playCipherLockClick(): void {
-    if (!this.running || !this.ctx || !this.masterGain || !this.whiteBuffer) return;
+  private playCipherLockClick(pan = 0.25): void {
+    if (!this.running || !this.ctx || !this.sceneBus) return;
     const ctx = this.ctx;
     const t = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "square";
-    osc.frequency.setValueAtTime(1450, t);
-    osc.frequency.exponentialRampToValueAtTime(520, t + 0.018);
+    osc.frequency.setValueAtTime(1600, t);
+    osc.frequency.exponentialRampToValueAtTime(580, t + 0.02);
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.1, t + 0.003);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
-    osc.connect(gain).connect(this.masterGain);
+    gain.gain.exponentialRampToValueAtTime(0.12, t + 0.003);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.028);
+    osc.connect(gain);
+    this.connectWithPan(gain, pan);
     osc.start(t);
-    osc.stop(t + 0.03);
+    osc.stop(t + 0.032);
+    this.sceneStoppables.push(osc);
   }
 
   private configureSceneLoops(scene: StorySceneId, session: number): void {
-    this.clearSceneTimers();
-    if (!this.running || !this.ctx || !this.rainLowpass || !this.rainGain || !this.padGain) {
+    this.clearSceneTimersAndNodes();
+    if (!this.running || !this.ctx || !this.masterGain || !this.rainLowpass || !this.rainGain || !this.padGain) {
       return;
     }
+
+    const bus = this.ctx.createGain();
+    bus.gain.value = 1;
+    bus.connect(this.masterGain);
+    this.sceneBus = bus;
 
     const now = this.ctx.currentTime;
     let tickToggle = true;
 
     if (scene === "cover") {
-      this.rainLowpass.frequency.setTargetAtTime(1400, now, 0.4);
-      this.rainGain.gain.setTargetAtTime(0.14, now, 0.4);
-      this.padGain.gain.setTargetAtTime(0.07, now, 0.4);
-      this.playThunderclap(true);
+      // Storm wind/thunder (left) + Resonant Brass Bell (right, staggered so both sing!)
+      this.rainLowpass.frequency.setTargetAtTime(1050, now, 0.3);
+      this.rainGain.gain.setTargetAtTime(0.07, now, 0.3);
+      this.padGain.gain.setTargetAtTime(0.025, now, 0.3);
+      this.playThunderclap(true, -0.25);
       this.scheduleTimeout(() => {
-        if (this.sessionId === session) this.playPianoMotif([146.83, 220, 261.63, 329.63], 0.35, 0.13);
+        if (this.sessionId === session) this.playBrassBell(0.28);
+      }, 650);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) {
+          this.playThunderclap(false, -0.25);
+          this.scheduleTimeout(() => {
+            if (this.sessionId === session) this.playBrassBell(0.28);
+          }, 900);
+        }
+      }, 7500);
+    } else if (scene === "brief") {
+      // Low Thunder (<110Hz left) + Crisp High Swiss Watch Ticks (>1800Hz right)
+      this.rainLowpass.frequency.setTargetAtTime(420, now, 0.3);
+      this.rainGain.gain.setTargetAtTime(0.03, now, 0.3);
+      this.padGain.gain.setTargetAtTime(0.02, now, 0.3);
+      this.playThunderclap(false, -0.3);
+      this.playWatchTick(true, 0.3);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) {
+          this.playWatchTick(tickToggle, 0.3);
+          tickToggle = !tickToggle;
+        }
+      }, 500);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) this.playThunderclap(false, -0.3);
+      }, 6500);
+    } else if (scene === "cast") {
+      // Deep Low Heartbeat (left) + High Expressive Piano Motif (right)
+      this.rainLowpass.frequency.setTargetAtTime(360, now, 0.3);
+      this.rainGain.gain.setTargetAtTime(0.015, now, 0.3);
+      this.padGain.gain.setTargetAtTime(0.025, now, 0.3);
+      this.playHeartbeat(false, -0.25);
+      this.scheduleTimeout(() => {
+        if (this.sessionId === session) {
+          this.playPianoMotif([440, 523.25, 493.88], 0.42, 0.14, 0.25);
+        }
+      }, 550);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) this.playHeartbeat(false, -0.25);
+      }, 2200);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) {
+          this.playPianoMotif([440, 523.25, 493.88], 0.42, 0.14, 0.25);
+        }
+      }, 5200);
+    } else if (scene === "diagrams") {
+      // Alternating Left/Right Vault Sonar Pings + Quiet Lab Hum
+      this.rainLowpass.frequency.setTargetAtTime(480, now, 0.3);
+      this.rainGain.gain.setTargetAtTime(0.015, now, 0.3);
+      this.padGain.gain.setTargetAtTime(0.04, now, 0.3);
+      this.playSonarPing(1320, -0.3);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) {
+          this.playSonarPing(tickToggle ? 1320 : 987.77, tickToggle ? -0.3 : 0.3);
+          tickToggle = !tickToggle;
+        }
+      }, 1500);
+    } else if (scene === "chapter-1") {
+      // Balanced Call-and-Response: Lightning/Thunder (left) & Speedboat Motor + Wake (right)
+      this.rainLowpass.frequency.setTargetAtTime(1250, now, 0.3);
+      this.rainGain.gain.setTargetAtTime(0.075, now, 0.3);
+      this.padGain.gain.setTargetAtTime(0.02, now, 0.3);
+      this.playThunderclap(true, -0.32);
+      this.scheduleTimeout(() => {
+        if (this.sessionId === session) this.playSpeedboatPulse(0.32);
+      }, 750);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) this.playSpeedboatPulse(0.32);
+      }, 2800);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) this.playThunderclap(false, -0.32);
+      }, 5600);
+    } else if (scene === "chapter-2") {
+      // Cozy Crackling Hearth Embers (left) + Haunted Bowed Violin Phrase (right)
+      this.rainLowpass.frequency.setTargetAtTime(380, now, 0.3);
+      this.rainGain.gain.setTargetAtTime(0.01, now, 0.3);
+      this.padGain.gain.setTargetAtTime(0.02, now, 0.3);
+      this.playFireplaceCrackle(-0.35);
+      this.scheduleTimeout(() => {
+        if (this.sessionId === session) this.playViolinPhrase(0.3);
       }, 450);
       this.scheduleInterval(() => {
-        if (this.sessionId === session) this.playThunderclap(false);
-      }, 9000);
-    } else if (scene === "brief") {
-      // Muffled rain behind glass + prominent Watchmaker pocket-watch escapement
-      this.rainLowpass.frequency.setTargetAtTime(480, now, 0.35);
-      this.rainGain.gain.setTargetAtTime(0.05, now, 0.35);
-      this.padGain.gain.setTargetAtTime(0.055, now, 0.35);
-      this.playWatchTick(true);
-      this.scheduleTimeout(() => {
-        if (this.sessionId === session) this.playThunderclap(false);
-      }, 650);
-      this.scheduleInterval(() => {
-        if (this.sessionId === session) {
-          this.playWatchTick(tickToggle);
-          tickToggle = !tickToggle;
-        }
-      }, 500);
-    } else if (scene === "cast") {
-      // Quiet interrogation tension: steady heartbeat + moody minor two-note motif
-      this.rainLowpass.frequency.setTargetAtTime(380, now, 0.35);
-      this.rainGain.gain.setTargetAtTime(0.02, now, 0.35);
-      this.padGain.gain.setTargetAtTime(0.065, now, 0.35);
-      this.playHeartbeat(false);
-      this.playPianoMotif([220, 261.63, 246.94], 0.45, 0.11);
-      this.scheduleInterval(() => {
-        if (this.sessionId === session) this.playHeartbeat(false);
-      }, 1900);
-      this.scheduleInterval(() => {
-        if (this.sessionId === session) this.playPianoMotif([220, 261.63, 246.94], 0.45, 0.1);
-      }, 7500);
-    } else if (scene === "diagrams") {
-      // Forensic Vault Sonar Scan
-      this.rainLowpass.frequency.setTargetAtTime(600, now, 0.35);
-      this.rainGain.gain.setTargetAtTime(0.02, now, 0.35);
-      this.padGain.gain.setTargetAtTime(0.045, now, 0.35);
-      this.playSonarPing(1320);
-      this.scheduleInterval(() => {
-        if (this.sessionId === session) this.playSonarPing(tickToggle ? 1320 : 1046.5);
-        tickToggle = !tickToggle;
-      }, 1700);
-    } else if (scene === "chapter-1") {
-      // Speedboat storm crossing on Lake Geneva
-      this.rainLowpass.frequency.setTargetAtTime(1750, now, 0.4);
-      this.rainGain.gain.setTargetAtTime(0.18, now, 0.4);
-      this.padGain.gain.setTargetAtTime(0.06, now, 0.4);
-      this.playThunderclap(true);
-      this.scheduleTimeout(() => {
-        if (this.sessionId === session) this.playSpeedboatPulse();
-      }, 500);
-      this.scheduleInterval(() => {
-        if (this.sessionId === session) this.playSpeedboatPulse();
-      }, 2400);
-      this.scheduleInterval(() => {
-        if (this.sessionId === session) this.playThunderclap(false);
-      }, 8500);
-    } else if (scene === "chapter-2") {
-      // Oak Mansion Library: warm crackling hearth + haunted solo violin (NO storm hiss)
-      this.rainLowpass.frequency.setTargetAtTime(420, now, 0.4);
-      this.rainGain.gain.setTargetAtTime(0.015, now, 0.4);
-      this.padGain.gain.setTargetAtTime(0.045, now, 0.4);
-      this.playViolinPhrase();
-      this.scheduleInterval(() => {
         if (this.sessionId === session && Math.random() > 0.25) {
-          this.playFireplaceCrackle();
+          this.playFireplaceCrackle(-0.35);
         }
-      }, 190);
+      }, 220);
       this.scheduleInterval(() => {
-        if (this.sessionId === session) this.playViolinPhrase();
-      }, 5800);
+        if (this.sessionId === session) this.playViolinPhrase(0.3);
+      }, 4800);
     } else if (scene === "chapter-3") {
-      // Cryo shaft: heavy blast door slam + nitrogen hiss + oxygen countdown alarm + fast pulse
-      this.rainLowpass.frequency.setTargetAtTime(2200, now, 0.3);
-      this.rainGain.gain.setTargetAtTime(0.005, now, 0.3);
-      this.padGain.gain.setTargetAtTime(0.085, now, 0.3);
+      // Blast Door Slam + Pulsed Nitrogen Cryo Hiss (left) + Crisp Dual Countdown Alarm (right)
+      this.rainLowpass.frequency.setTargetAtTime(1600, now, 0.25);
+      this.rainGain.gain.setTargetAtTime(0.005, now, 0.25);
+      this.padGain.gain.setTargetAtTime(0.035, now, 0.25);
       this.playBlastDoorSlamAndCryo();
       this.scheduleTimeout(() => {
-        if (this.sessionId === session) this.playCryoCountdownBeep(true);
-      }, 350);
-      this.scheduleInterval(() => {
-        if (this.sessionId === session) this.playHeartbeat(true);
-      }, 1150);
-      this.scheduleInterval(() => {
-        if (this.sessionId === session) {
-          this.playCryoCountdownBeep(tickToggle);
-          tickToggle = !tickToggle;
-        }
-      }, 1300);
-    } else if (scene === "chapter-4") {
-      // Geneva Dock Four pier rain + foghorn + European two-tone police sirens
-      this.rainLowpass.frequency.setTargetAtTime(1950, now, 0.4);
-      this.rainGain.gain.setTargetAtTime(0.22, now, 0.4);
-      this.padGain.gain.setTargetAtTime(0.055, now, 0.4);
-      this.playDockFoghornAndSiren();
-      this.scheduleInterval(() => {
-        if (this.sessionId === session) this.playDockFoghornAndSiren();
-      }, 5200);
-    } else if (scene === "chapter-5") {
-      // Finale library confrontation: detective piano progression + Mahek's jasmine chime
-      this.rainLowpass.frequency.setTargetAtTime(520, now, 0.4);
-      this.rainGain.gain.setTargetAtTime(0.03, now, 0.4);
-      this.padGain.gain.setTargetAtTime(0.06, now, 0.4);
-      this.playPhoneChime();
-      this.scheduleTimeout(() => {
-        if (this.sessionId === session) {
-          this.playPianoMotif([220, 261.63, 329.63, 349.23, 329.63], 0.32, 0.14);
-        }
+        if (this.sessionId === session) this.playCryoCountdownBeep(true, 0.32);
       }, 500);
       this.scheduleInterval(() => {
-        if (this.sessionId === session) this.playWatchTick(true);
-      }, 900);
+        if (this.sessionId === session) {
+          this.playCryoCountdownBeep(tickToggle, 0.32);
+          tickToggle = !tickToggle;
+        }
+      }, 1150);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) this.playCryoHissBurst(-0.35);
+      }, 2300);
+    } else if (scene === "chapter-4") {
+      // Alternating Harbor Foghorn (left, 0s) -> European 2-Tone Police Sirens (right, 1.35s) + Soft Pier Rain
+      this.rainLowpass.frequency.setTargetAtTime(1350, now, 0.3);
+      this.rainGain.gain.setTargetAtTime(0.09, now, 0.3);
+      this.padGain.gain.setTargetAtTime(0.02, now, 0.3);
+      this.playDockFoghorn(-0.35);
+      this.scheduleTimeout(() => {
+        if (this.sessionId === session) this.playPoliceSiren(0.35);
+      }, 1350);
       this.scheduleInterval(() => {
         if (this.sessionId === session) {
-          this.playPianoMotif([220, 261.63, 329.63, 349.23, 329.63], 0.32, 0.13);
+          this.playDockFoghorn(-0.35);
+          this.scheduleTimeout(() => {
+            if (this.sessionId === session) this.playPoliceSiren(0.35);
+          }, 1350);
         }
-      }, 6500);
+      }, 4200);
+    } else if (scene === "chapter-5") {
+      // Emotional Noir Piano (left) + Encrypted Jasmine Message Ping (right)
+      this.rainLowpass.frequency.setTargetAtTime(460, now, 0.3);
+      this.rainGain.gain.setTargetAtTime(0.015, now, 0.3);
+      this.padGain.gain.setTargetAtTime(0.025, now, 0.3);
+      this.playPianoMotif([220, 261.63, 329.63, 349.23, 329.63], 0.32, 0.14, -0.2);
+      this.scheduleTimeout(() => {
+        if (this.sessionId === session) this.playPhoneChime(0.35);
+      }, 1750);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) {
+          this.playPianoMotif([220, 261.63, 329.63, 349.23, 329.63], 0.32, 0.14, -0.2);
+          this.scheduleTimeout(() => {
+            if (this.sessionId === session) this.playPhoneChime(0.35);
+          }, 1850);
+        }
+      }, 5200);
     } else if (scene === "solver") {
-      // Brass cipher lock mechanical clicks + focus shimmer
-      this.rainLowpass.frequency.setTargetAtTime(480, now, 0.35);
-      this.rainGain.gain.setTargetAtTime(0.02, now, 0.35);
-      this.padGain.gain.setTargetAtTime(0.04, now, 0.35);
-      this.playCipherLockClick();
+      // Brass Cipher Lock Clicks (right) + Focused Investigation Synth (left)
+      this.rainLowpass.frequency.setTargetAtTime(420, now, 0.3);
+      this.rainGain.gain.setTargetAtTime(0.01, now, 0.3);
+      this.padGain.gain.setTargetAtTime(0.02, now, 0.3);
+      this.playPianoMotif([293.66, 349.23, 440], 0.35, 0.11, -0.25);
+      this.playCipherLockClick(0.28);
       this.scheduleInterval(() => {
-        if (this.sessionId === session && Math.random() > 0.35) {
-          this.playCipherLockClick();
+        if (this.sessionId === session && Math.random() > 0.3) {
+          this.playCipherLockClick(0.28);
         }
-      }, 650);
-    } else if (scene === "workbook") {
-      // Calm nighttime study piano chords + soft hearth
-      this.rainLowpass.frequency.setTargetAtTime(650, now, 0.45);
-      this.rainGain.gain.setTargetAtTime(0.04, now, 0.45);
-      this.padGain.gain.setTargetAtTime(0.03, now, 0.45);
-      this.playPianoMotif([261.63, 329.63, 392.0, 493.88], 0.38, 0.11);
+      }, 700);
       this.scheduleInterval(() => {
         if (this.sessionId === session) {
-          this.playPianoMotif([261.63, 329.63, 392.0, 493.88], 0.38, 0.1);
+          this.playPianoMotif([293.66, 349.23, 440], 0.35, 0.11, -0.25);
         }
-      }, 6400);
+      }, 4800);
+    } else if (scene === "workbook") {
+      // Soft Night Study Window Rain + Warm Calm Piano Progression
+      this.rainLowpass.frequency.setTargetAtTime(750, now, 0.35);
+      this.rainGain.gain.setTargetAtTime(0.065, now, 0.35);
+      this.padGain.gain.setTargetAtTime(0.02, now, 0.35);
+      this.playPianoMotif([261.63, 329.63, 392.0, 493.88], 0.4, 0.13, 0.15);
+      this.scheduleInterval(() => {
+        if (this.sessionId === session) {
+          this.playPianoMotif([261.63, 329.63, 392.0, 493.88], 0.4, 0.13, 0.15);
+        }
+      }, 5500);
     } else {
-      // backcover: soft closing epilogue sustain
-      this.rainLowpass.frequency.setTargetAtTime(520, now, 0.6);
-      this.rainGain.gain.setTargetAtTime(0.03, now, 0.6);
-      this.padGain.gain.setTargetAtTime(0.025, now, 0.6);
-      this.playPianoMotif([220, 293.66, 329.63, 440], 0.42, 0.12);
+      // Closing Epilogue sustain
+      this.rainLowpass.frequency.setTargetAtTime(520, now, 0.45);
+      this.rainGain.gain.setTargetAtTime(0.04, now, 0.45);
+      this.padGain.gain.setTargetAtTime(0.02, now, 0.45);
+      this.playPianoMotif([220, 293.66, 329.63, 440], 0.45, 0.13, 0);
     }
   }
 
@@ -640,45 +808,45 @@ class SuspenseAudioEngine {
       const session = ++this.sessionId;
       const now = ctx.currentTime;
 
+      // Soft peak limiter only (-6dB threshold) so loud hits never duck the second sound layer!
       const compressor = ctx.createDynamicsCompressor();
-      compressor.threshold.value = -16;
-      compressor.knee.value = 18;
-      compressor.ratio.value = 4;
-      compressor.attack.value = 0.01;
-      compressor.release.value = 0.2;
+      compressor.threshold.value = -6;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 3;
+      compressor.attack.value = 0.008;
+      compressor.release.value = 0.15;
       compressor.connect(ctx.destination);
       this.compressor = compressor;
 
       const master = ctx.createGain();
       master.gain.setValueAtTime(0.0001, now);
-      master.gain.exponentialRampToValueAtTime(0.72, now + 0.55);
+      master.gain.exponentialRampToValueAtTime(0.75, now + 0.45);
       master.connect(compressor);
       this.masterGain = master;
 
-      // Stereo pink-noise rain bed (now tuned subtly per scene instead of overpowering everything)
       const rainSrc = ctx.createBufferSource();
       rainSrc.buffer = this.pinkBuffer;
       rainSrc.loop = true;
 
       const rainHighpass = ctx.createBiquadFilter();
       rainHighpass.type = "highpass";
-      rainHighpass.frequency.value = 210;
+      rainHighpass.frequency.value = 240;
 
       const rainLowpass = ctx.createBiquadFilter();
       rainLowpass.type = "lowpass";
-      rainLowpass.frequency.value = 1100;
-      rainLowpass.Q.value = 0.6;
+      rainLowpass.frequency.value = 950;
+      rainLowpass.Q.value = 0.5;
       this.rainLowpass = rainLowpass;
 
       const rainGain = ctx.createGain();
-      rainGain.gain.value = 0.08;
+      rainGain.gain.value = 0.04;
       this.rainGain = rainGain;
 
       const windLfo = ctx.createOscillator();
       windLfo.type = "sine";
-      windLfo.frequency.value = 0.11;
+      windLfo.frequency.value = 0.12;
       const windDepth = ctx.createGain();
-      windDepth.gain.value = 260;
+      windDepth.gain.value = 220;
       windLfo.connect(windDepth).connect(rainLowpass.frequency);
 
       rainSrc.connect(rainHighpass).connect(rainLowpass).connect(rainGain).connect(master);
@@ -687,14 +855,13 @@ class SuspenseAudioEngine {
       this.stoppables.push(rainSrc, windLfo);
       this.activeNodes.push(rainSrc, rainHighpass, rainLowpass, rainGain, windLfo, windDepth);
 
-      // Subtle low atmospheric room/cello bed
       const padFilter = ctx.createBiquadFilter();
       padFilter.type = "lowpass";
-      padFilter.frequency.value = 160;
-      padFilter.Q.value = 1.0;
+      padFilter.frequency.value = 150;
+      padFilter.Q.value = 0.8;
 
       const padGain = ctx.createGain();
-      padGain.gain.value = 0.05;
+      padGain.gain.value = 0.025;
       this.padGain = padGain;
       padFilter.connect(padGain).connect(master);
 
@@ -722,7 +889,7 @@ class SuspenseAudioEngine {
 
   stop(): void {
     this.sessionId++;
-    this.clearSceneTimers();
+    this.clearSceneTimersAndNodes();
 
     if (!this.running || !this.ctx || !this.masterGain) {
       this.running = false;
@@ -797,19 +964,19 @@ class SuspenseAudioEngine {
 
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.32, t + 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.44);
+      gain.gain.exponentialRampToValueAtTime(0.28, t + 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
       whoosh.connect(filter).connect(gain).connect(ctx.destination);
-      whoosh.start(t, Math.random() * 0.5, 0.46);
+      whoosh.start(t, Math.random() * 0.5, 0.44);
 
       const thudTime = t + (action === "open" ? 0.36 : 0.32);
       const thud = ctx.createOscillator();
       const thudGain = ctx.createGain();
       thud.type = "triangle";
-      thud.frequency.setValueAtTime(action === "close" ? 120 : 95, thudTime);
+      thud.frequency.setValueAtTime(action === "close" ? 115 : 95, thudTime);
       thud.frequency.exponentialRampToValueAtTime(36, thudTime + 0.14);
       thudGain.gain.setValueAtTime(0.0001, thudTime);
-      thudGain.gain.exponentialRampToValueAtTime(action === "close" ? 0.26 : 0.18, thudTime + 0.015);
+      thudGain.gain.exponentialRampToValueAtTime(action === "close" ? 0.22 : 0.16, thudTime + 0.015);
       thudGain.gain.exponentialRampToValueAtTime(0.0001, thudTime + 0.18);
       thud.connect(thudGain).connect(ctx.destination);
       thud.start(thudTime);
@@ -847,7 +1014,7 @@ class SuspenseAudioEngine {
       flickFilter.frequency.value = 2400;
       const flickGain = ctx.createGain();
       flickGain.gain.setValueAtTime(0.0001, t);
-      flickGain.gain.exponentialRampToValueAtTime(0.24, t + 0.012);
+      flickGain.gain.exponentialRampToValueAtTime(0.2, t + 0.012);
       flickGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
       flick.connect(flickFilter).connect(flickGain).connect(ctx.destination);
       flick.start(t, Math.random() * 0.6, 0.09);
@@ -865,7 +1032,7 @@ class SuspenseAudioEngine {
 
       const swooshGain = ctx.createGain();
       swooshGain.gain.setValueAtTime(0.0001, t + 0.025);
-      swooshGain.gain.exponentialRampToValueAtTime(0.42, t + 0.17);
+      swooshGain.gain.exponentialRampToValueAtTime(0.38, t + 0.17);
       swooshGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
 
       swoosh.connect(swooshFilter).connect(swooshGain).connect(ctx.destination);
@@ -877,7 +1044,7 @@ class SuspenseAudioEngine {
       settle.frequency.setValueAtTime(105, t + 0.38);
       settle.frequency.exponentialRampToValueAtTime(42, t + 0.48);
       settleGain.gain.setValueAtTime(0.0001, t + 0.38);
-      settleGain.gain.exponentialRampToValueAtTime(0.11, t + 0.4);
+      settleGain.gain.exponentialRampToValueAtTime(0.1, t + 0.4);
       settleGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
       settle.connect(settleGain).connect(ctx.destination);
       settle.start(t + 0.38);
