@@ -102,50 +102,22 @@ body {
   box-shadow: inset 28px 0 42px -20px rgba(3, 5, 10, 0.85);
 }
 
-/* Dark Mode Wooden Desk: Smoked Espresso Mahogany Planks (warm brown vs cool obsidian book) */
+/* Dark Mode Wooden Table: Organic Varnished Walnut/Mahogany Timber Texture */
 .desk-cloth-bg {
-  background-color: #1f110a;
+  background-color: #24130b;
   background-image:
-    radial-gradient(ellipse at 50% 42%, rgba(217, 119, 6, 0.14) 0%, rgba(147, 51, 234, 0.08) 42%, rgba(10, 5, 3, 0.72) 86%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 220, 185, 0.015) 0px,
-      rgba(255, 220, 185, 0.015) 2px,
-      transparent 2px,
-      transparent 7px,
-      rgba(0, 0, 0, 0.14) 7px,
-      rgba(0, 0, 0, 0.14) 11px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.36) 0px,
-      rgba(0, 0, 0, 0.36) 2px,
-      rgba(74, 38, 22, 0.25) 2px,
-      rgba(50, 25, 14, 0.3) 86px
-    );
+    radial-gradient(ellipse at 50% 42%, rgba(251, 191, 36, 0.13) 0%, rgba(139, 92, 246, 0.06) 38%, rgba(8, 4, 2, 0.78) 88%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.14' numOctaves='5' seed='11'/%3E%3CfeColorMatrix values='0.24 0 0 0 0.05  0.11 0 0 0 0.02  0.05 0 0 0 0.01  0 0 0 0.42 0'/%3E%3C/filter%3E%3Crect width='420' height='260' fill='%2329150b'/%3E%3Crect width='420' height='260' filter='url(%23w)' opacity='0.95'/%3E%3Cline x1='0' y1='86' x2='420' y2='86' stroke='%230c0502' stroke-width='2.2' opacity='0.7'/%3E%3Cline x1='0' y1='88' x2='420' y2='88' stroke='%2359311d' stroke-width='1' opacity='0.35'/%3E%3Cline x1='0' y1='174' x2='420' y2='174' stroke='%230c0502' stroke-width='2.2' opacity='0.7'/%3E%3Cline x1='0' y1='176' x2='420' y2='176' stroke='%2359311d' stroke-width='1' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 420px 260px;
 }
 
-/* Light Mode Wooden Desk: Natural Honey Oak Planks (warm oak brown vs bright ivory book) */
+/* Light Mode Wooden Table: Natural Sunlit Honey-Oak Planks */
 .desk-light-bg {
-  background-color: #8f5c34;
+  background-color: #8f5c35;
   background-image:
-    radial-gradient(ellipse at 50% 38%, rgba(255, 240, 214, 0.32) 0%, rgba(120, 72, 34, 0.18) 55%, rgba(56, 31, 13, 0.45) 100%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 235, 205, 0.06) 0px,
-      rgba(255, 235, 205, 0.06) 3px,
-      transparent 3px,
-      transparent 9px,
-      rgba(68, 38, 16, 0.09) 9px,
-      rgba(68, 38, 16, 0.09) 14px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(68, 38, 16, 0.24) 0px,
-      rgba(68, 38, 16, 0.24) 2px,
-      rgba(163, 108, 63, 0.22) 2px,
-      rgba(134, 84, 45, 0.25) 92px
-    );
+    radial-gradient(ellipse at 48% 36%, rgba(255, 245, 224, 0.28) 0%, rgba(112, 66, 30, 0.12) 55%, rgba(46, 24, 9, 0.48) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Cfilter id='o'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011 0.13' numOctaves='5' seed='4'/%3E%3CfeColorMatrix values='0.52 0 0 0 0.18  0.34 0 0 0 0.1  0.18 0 0 0 0.04  0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='420' height='260' fill='%238c5830'/%3E%3Crect width='420' height='260' filter='url(%23o)' opacity='0.95'/%3E%3Cline x1='0' y1='86' x2='420' y2='86' stroke='%2343240d' stroke-width='2.2' opacity='0.55'/%3E%3Cline x1='0' y1='88' x2='420' y2='88' stroke='%23c88e58' stroke-width='1' opacity='0.35'/%3E%3Cline x1='0' y1='174' x2='420' y2='174' stroke='%2343240d' stroke-width='2.2' opacity='0.55'/%3E%3Cline x1='0' y1='176' x2='420' y2='176' stroke='%23c88e58' stroke-width='1' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 420px 260px;
 }
 
 /* Stacked Multi-Page Thickness Fore-Edges for Real Book Depth */
