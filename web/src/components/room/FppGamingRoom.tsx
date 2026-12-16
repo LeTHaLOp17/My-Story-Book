@@ -2,15 +2,18 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import * as THREE from "three";
-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import { Clock, Compass, Monitor, Moon, RotateCcw, Smartphone, Sun } from "lucide-react";
+import {
+  Clock,
+  Compass,
+  Monitor,
+  Moon,
+  RotateCcw,
+  Smartphone,
+  Sun,
+} from "lucide-react";
 import type { BookCatalogEntry } from "@/types/book";
 import BookInspectModal from "./BookInspectModal";
-import { buildRoomScene, type BuiltRoomScene } from "./buildRoomScene";
+import { drawArchitecturalRoom2D, ROOM_SLOTS } from "./roomBackdrop2D";
 import { suspenseAudio } from "@/lib/suspenseAudio";
 import { useThemePreference } from "@/lib/useThemePreference";
 
@@ -20,56 +23,105 @@ interface FppGamingRoomProps {
 
 export default function FppGamingRoom({ books }: FppGamingRoomProps) {
   const router = useRouter();
-  const mountRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [selectedBook, setSelectedBook] = useState<BookCatalogEntry | null>(
     null
   );
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [placingBook, setPlacingBook] = useState(false);
+
   const {
     preference: themePref,
     isDark: nightRoom,
     clockLabel,
     cycleThemePreference,
   } = useThemePreference();
+
   const [gyroActive, setGyroActive] = useState(false);
   const [gyroSupported, setGyroSupported] = useState(false);
 
-  const selectedRef = useRef<BookCatalogEntry | null>(null);
-  const hoveredRef = useRef<string | null>(null);
-  const nightRef = useRef(true);
-  const roomRef = useRef<BuiltRoomScene | null>(null);
-  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
-  const navTimerRef = useRef<number | null>(null);
-  const gyroBaseRef = useRef<{ alpha: number; beta: number; gamma: number } | null>(null);
-
-  // Smooth FPP eye look targets (yaw in radians left/right, pitch up/down)
+  // Smooth FPP look state: yawPx (-1..1 horizontal pan), pitchDeg (-5..5 tilt)
+  const [look, setLook] = useState({ yaw: 0, pitch: 0 });
   const lookTargetRef = useRef({ yaw: 0, pitch: 0 });
-  const lookCurrentRef = useRef({ yaw: 0, pitch: 0 });
-  const pointerNdcRef = useRef(new THREE.Vector2(99, 99));
-  const dragStartRef = useRef<{
+  const lookCurRef = useRef({ yaw: 0, pitch: 0 });
+  const selectedRef = useRef<BookCatalogEntry | null>(null);
+  const navTimerRef = useRef<number | null>(null);
+  const gyroBaseRef = useRef<{ alpha: number; beta: number; gamma: number } | null>(
+    null
+  );
+  const dragRef = useRef<{
     x: number;
     y: number;
     yaw: number;
     pitch: number;
-    moved: boolean;
   } | null>(null);
+  const woodImgsRef = useRef<{
+    dark: HTMLImageElement | null;
+    light: HTMLImageElement | null;
+  }>({ dark: null, light: null });
 
   useEffect(() => {
     selectedRef.current = selectedBook;
   }, [selectedBook]);
 
+  // Preload wood table photo textures & redraw 2D architectural room when theme switches
   useEffect(() => {
-    nightRef.current = nightRoom;
-    roomRef.current?.setTheme(nightRoom);
+    const redraw = () => {
+      if (!canvasRef.current) return;
+      const woodImg = nightRoom
+        ? woodImgsRef.current.dark
+        : woodImgsRef.current.light;
+      drawArchitecturalRoom2D(canvasRef.current, nightRoom, woodImg);
+    };
+
+    if (!woodImgsRef.current.dark) {
+      const dImg = new Image();
+      dImg.src = "/images/desk-wood-dark.jpg";
+      dImg.onload = () => {
+        woodImgsRef.current.dark = dImg;
+        redraw();
+      };
+    }
+    if (!woodImgsRef.current.light) {
+      const lImg = new Image();
+      lImg.src = "/images/desk-wood-light.jpg";
+      lImg.onload = () => {
+        woodImgsRef.current.light = lImg;
+        redraw();
+      };
+    }
+
+    redraw();
   }, [nightRoom]);
+
+  // Smooth damped animation frame for FPP head rotation & mobile pan
+  useEffect(() => {
+    let rafId = 0;
+    const tick = () => {
+      rafId = window.requestAnimationFrame(tick);
+      const c = lookCurRef.current;
+      const t = lookTargetRef.current;
+      const dy = t.yaw - c.yaw;
+      const dp = t.pitch - c.pitch;
+      if (Math.abs(dy) > 0.0005 || Math.abs(dp) > 0.0005) {
+        c.yaw += dy * 0.1;
+        c.pitch += dp * 0.1;
+        setLook({ yaw: c.yaw, pitch: c.pitch });
+      }
+    };
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      if (navTimerRef.current) window.clearTimeout(navTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const coarse = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;
-    const hasOrientation = "DeviceOrientationEvent" in window;
-    setGyroSupported(hasOrientation && (coarse || window.innerWidth < 1024));
+    const hasOri = "DeviceOrientationEvent" in window;
+    setGyroSupported(hasOri && (coarse || window.innerWidth < 1024));
   }, []);
 
   useEffect(() => {
@@ -78,9 +130,8 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       return;
     }
 
-    const wrapAngleDelta = (cur: number, base: number) => {
-      return ((cur - base + 540) % 360) - 180;
-    };
+    const wrapDelta = (cur: number, base: number) =>
+      ((cur - base + 540) % 360) - 180;
 
     const onOrientation = (ev: DeviceOrientationEvent) => {
       if (selectedRef.current) return;
@@ -95,17 +146,14 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       }
 
       const isLandscape = window.innerWidth > window.innerHeight;
-      const dYawDeg = wrapAngleDelta(a, gyroBaseRef.current.alpha);
-      const dPitchDeg = isLandscape
-        ? wrapAngleDelta(g, gyroBaseRef.current.gamma)
-        : wrapAngleDelta(b, gyroBaseRef.current.beta);
-
-      const yawRad = THREE.MathUtils.degToRad(dYawDeg) * 0.9;
-      const pitchRad = THREE.MathUtils.degToRad(dPitchDeg) * 0.65;
+      const dYaw = wrapDelta(a, gyroBaseRef.current.alpha);
+      const dPitch = isLandscape
+        ? wrapDelta(g, gyroBaseRef.current.gamma)
+        : wrapDelta(b, gyroBaseRef.current.beta);
 
       lookTargetRef.current = {
-        yaw: Math.max(-0.66, Math.min(0.66, yawRad)),
-        pitch: Math.max(-0.24, Math.min(0.24, pitchRad)),
+        yaw: Math.max(-1, Math.min(1, dYaw / 26)),
+        pitch: Math.max(-1, Math.min(1, dPitch / 28)),
       };
     };
 
@@ -131,250 +179,50 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       gyroBaseRef.current = null;
       setGyroActive(true);
     } catch {
-      // Permission blocked or unsupported in non-HTTPS context
+      // Blocked or unsupported without HTTPS
     }
-  };
-
-  useEffect(() => {
-    const container = mountRef.current;
-    if (!container) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    container.appendChild(renderer.domElement);
-
-    const initAspect = container.clientWidth / container.clientHeight;
-    const camera = new THREE.PerspectiveCamera(
-      initAspect < 0.85 ? 68 : 54,
-      initAspect,
-      0.1,
-      25
-    );
-    const eyePos = new THREE.Vector3(0, 1.36, 1.72);
-    camera.position.copy(eyePos);
-    cameraRef.current = camera;
-
-    const built = buildRoomScene(books, nightRef.current, renderer);
-    roomRef.current = built;
-
-    // HDR EffectComposer with subtle UnrealBloom + ACES OutputPass
-    const rt = new THREE.WebGLRenderTarget(
-      container.clientWidth,
-      container.clientHeight,
-      { type: THREE.HalfFloatType, samples: 4 }
-    );
-    const composer = new EffectComposer(renderer, rt);
-    composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    composer.setSize(container.clientWidth, container.clientHeight);
-    const renderPass = new RenderPass(built.scene, camera);
-    const bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(container.clientWidth, container.clientHeight),
-      0.22,
-      0.45,
-      0.88
-    );
-    const outputPass = new OutputPass();
-    composer.addPass(renderPass);
-    composer.addPass(bloomPass);
-    composer.addPass(outputPass);
-
-    const raycaster = new THREE.Raycaster();
-    const shelfPullZ = new Map<string, number>();
-    books.forEach((b) => shelfPullZ.set(b.slug, 0.075));
-
-    let rafId = 0;
-    const baseLookDir = new THREE.Vector3(0, -0.02, -1).normalize();
-    const euler = new THREE.Euler(0, 0, 0, "YXZ");
-
-    const animate = (timeMs: number) => {
-      rafId = window.requestAnimationFrame(animate);
-      const t = timeMs * 0.001;
-
-      // Smooth damped FPP head rotation
-      lookCurrentRef.current.yaw +=
-        (lookTargetRef.current.yaw - lookCurrentRef.current.yaw) * 0.085;
-      lookCurrentRef.current.pitch +=
-        (lookTargetRef.current.pitch - lookCurrentRef.current.pitch) * 0.085;
-
-      // Subtle breathing sway when idle inside FPP
-      const breathY = Math.sin(t * 1.4) * 0.004;
-      camera.position.set(eyePos.x, eyePos.y + breathY, eyePos.z);
-
-      euler.set(
-        lookCurrentRef.current.pitch - 0.04,
-        lookCurrentRef.current.yaw,
-        0,
-        "YXZ"
-      );
-      const lookVec = baseLookDir.clone().applyEuler(euler);
-      camera.lookAt(camera.position.clone().add(lookVec));
-
-      // Spin PC case fans smoothly
-      built.fanRotors.forEach((rotor, idx) => {
-        rotor.rotation.z += idx % 2 === 0 ? 0.14 : 0.11;
-      });
-
-      // Gentle rising espresso steam wisps
-      built.steamWisps.forEach((wisp, idx) => {
-        const phase = (t * 0.65 + idx * 0.34) % 1;
-        wisp.position.y = 0.095 + phase * 0.11;
-        wisp.position.x = (idx - 1) * 0.011 + Math.sin(t * 2 + idx) * 0.006;
-        wisp.scale.setScalar(0.85 + phase * 0.55);
-      });
-
-      // Raycast shelf book spines while in room mode
-      let hitSlug: string | null = null;
-      if (!selectedRef.current) {
-        raycaster.setFromCamera(pointerNdcRef.current, camera);
-        const hits = raycaster.intersectObjects(built.interactiveMeshes, false);
-        if (hits.length > 0) {
-          const slug = hits[0].object.userData?.bookSlug as string | undefined;
-          if (slug) hitSlug = slug;
-        }
-      }
-
-      if (hitSlug !== hoveredRef.current) {
-        hoveredRef.current = hitSlug;
-        setHoveredSlug(hitSlug);
-      }
-
-      // Slide hovered spine subtly out of shelf toward reader
-      built.bookGroupMap.forEach((group, slug) => {
-        const isSelected = selectedRef.current?.slug === slug;
-        const targetZ = isSelected ? 0.27 : hitSlug === slug ? 0.155 : 0.075;
-        const curZ = shelfPullZ.get(slug) ?? 0.075;
-        const nextZ = curZ + (targetZ - curZ) * 0.14;
-        shelfPullZ.set(slug, nextZ);
-        group.position.z = nextZ;
-        group.visible = !isSelected;
-      });
-
-      const targetHoverIntensity = hitSlug && !selectedRef.current ? 1.8 : 0;
-      built.hoverLight.intensity +=
-        (targetHoverIntensity - built.hoverLight.intensity) * 0.14;
-
-      composer.render();
-    };
-
-    rafId = window.requestAnimationFrame(animate);
-
-    const onResize = () => {
-      if (!container) return;
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      const asp = w / h;
-      camera.fov = asp < 0.85 ? 68 : 54;
-      camera.aspect = asp;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      composer.setSize(w, h);
-      bloomPass.resolution.set(w, h);
-    };
-    window.addEventListener("resize", onResize);
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", onResize);
-      if (navTimerRef.current) window.clearTimeout(navTimerRef.current);
-      composer.dispose();
-      rt.dispose();
-      built.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
-      }
-      roomRef.current = null;
-      cameraRef.current = null;
-    };
-  }, [books]);
-
-  const updatePointerNdc = (clientX: number, clientY: number) => {
-    const el = mountRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    pointerNdcRef.current.set(
-      ((clientX - rect.left) / rect.width) * 2 - 1,
-      -((clientY - rect.top) / rect.height) * 2 + 1
-    );
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (selectedBook) return;
-    dragStartRef.current = {
+    if ((e.target as HTMLElement)?.closest("button")) return;
+    dragRef.current = {
       x: e.clientX,
       y: e.clientY,
       yaw: lookTargetRef.current.yaw,
       pitch: lookTargetRef.current.pitch,
-      moved: false,
     };
-    updatePointerNdc(e.clientX, e.clientY);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (selectedBook) return;
-    updatePointerNdc(e.clientX, e.clientY);
-
-    if (dragStartRef.current && e.buttons === 1) {
-      const dx = e.clientX - dragStartRef.current.x;
-      const dy = e.clientY - dragStartRef.current.y;
-      if (Math.hypot(dx, dy) > 6) {
-        dragStartRef.current.moved = true;
-      }
+    if (dragRef.current && e.buttons === 1) {
+      const dx = e.clientX - dragRef.current.x;
+      const dy = e.clientY - dragRef.current.y;
       lookTargetRef.current = {
-        yaw: Math.max(-0.56, Math.min(0.56, dragStartRef.current.yaw + dx * 0.0024)),
-        pitch: Math.max(-0.18, Math.min(0.2, dragStartRef.current.pitch - dy * 0.0018)),
+        yaw: Math.max(-1, Math.min(1, dragRef.current.yaw + dx / 220)),
+        pitch: Math.max(-1, Math.min(1, dragRef.current.pitch + dy / 220)),
       };
       return;
     }
-
-    // Smooth mouse-look across the whole room without needing drag
     if (e.pointerType === "mouse") {
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       lookTargetRef.current = {
-        yaw: Math.max(-0.48, Math.min(0.48, -nx * 0.42)),
-        pitch: Math.max(-0.16, Math.min(0.18, -ny * 0.14)),
+        yaw: Math.max(-1, Math.min(1, -nx)),
+        pitch: Math.max(-1, Math.min(1, -ny)),
       };
     }
   };
 
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    const wasDrag = dragStartRef.current?.moved ?? false;
-    dragStartRef.current = null;
-    if (selectedBook || wasDrag) return;
+  const handlePointerUp = () => {
+    dragRef.current = null;
+  };
 
-    updatePointerNdc(e.clientX, e.clientY);
-
-    let clickedSlug: string | null = hoveredSlug;
-    if (roomRef.current && cameraRef.current) {
-      const clickRay = new THREE.Raycaster();
-      clickRay.setFromCamera(pointerNdcRef.current, cameraRef.current);
-      const hits = clickRay.intersectObjects(
-        roomRef.current.interactiveMeshes,
-        false
-      );
-      clickedSlug =
-        hits.length > 0
-          ? ((hits[0].object.userData?.bookSlug as string | undefined) ?? null)
-          : null;
-    }
-
-    const targetBook = clickedSlug
-      ? books.find((b) => b.slug === clickedSlug)
-      : null;
-    if (targetBook) {
-      suspenseAudio.playPageTurn("next");
-      setPlacingBook(false);
-      setSelectedBook(targetBook);
-    }
+  const handleInspectBook = (book: BookCatalogEntry) => {
+    suspenseAudio.playPageTurn("next");
+    setPlacingBook(false);
+    setSelectedBook(book);
   };
 
   const handleSelectUseBook = () => {
@@ -393,31 +241,207 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
     setPlacingBook(false);
   };
 
-  const hoveredBook = hoveredSlug
-    ? books.find((b) => b.slug === hoveredSlug)
-    : null;
+  const primaryBook = books[0];
 
   return (
     <div
-      className={`relative h-[100dvh] w-full overflow-hidden select-none ${
-        nightRoom ? "bg-[#07080f]" : "bg-[#261f1a]"
-      } ${hoveredSlug && !selectedBook ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
-      onPointerCancel={() => {
-        dragStartRef.current = null;
-      }}
+      onPointerCancel={handlePointerUp}
+      className={`relative h-[100dvh] w-full overflow-hidden flex items-center justify-center select-none transition-colors duration-500 ${
+        nightRoom ? "bg-[#07080f] text-slate-100" : "bg-[#2b221c] text-stone-100"
+      }`}
     >
-      {/* REAL 3D WEBGL FPP ROOM CANVAS */}
+      {/* FPP PERSPECTIVE VIEWPORT: 2D ROOM CANVAS + REAL 3D INTERACTIVE ELEMENTS */}
       <div
-        ref={mountRef}
-        className={`w-full h-full transition-all duration-500 ${
-          selectedBook && !placingBook ? "blur-[7px] scale-[1.02]" : "blur-0 scale-100"
+        className={`relative flex items-center justify-center transition-all duration-500 ${
+          selectedBook && !placingBook
+            ? "blur-[7px] scale-[1.02]"
+            : "blur-0 scale-100"
         }`}
-      />
+        style={{ perspective: "1300px" }}
+      >
+        {/* Exact 16:9 Stage guaranteeing aligned 2D background + 3D placed objects across all screens */}
+        <div
+          className="relative w-[max(100vw,177.78dvh)] h-[max(100dvh,56.25vw)] shrink-0"
+          style={{
+            transformStyle: "preserve-3d",
+            transform: `translate3d(${(look.yaw * 18).toFixed(2)}%, ${(
+              look.pitch * 3
+            ).toFixed(2)}%, 0px) rotateY(${(look.yaw * 7).toFixed(
+              2
+            )}deg) rotateX(${(look.pitch * 3).toFixed(2)}deg)`,
+          }}
+        >
+          {/* 1. HIGH-RES 2D ARCHITECTURAL GAMING & READING STUDIO CANVAS */}
+          <canvas
+            ref={canvasRef}
+            className="w-full h-full block pointer-events-none"
+          />
 
-      {/* Minimal First-Person HUD Overlay */}
+          {/* 2. REAL 3D ELEMENT A: SPINNING PC CASE RGB FANS INSIDE 2D TOWER */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute flex flex-col justify-around items-center"
+            style={{
+              left: `${ROOM_SLOTS.pcFansSlot.leftPct}%`,
+              top: `${ROOM_SLOTS.pcFansSlot.topPct}%`,
+              width: `${ROOM_SLOTS.pcFansSlot.widthPct}%`,
+              height: `${ROOM_SLOTS.pcFansSlot.heightPct}%`,
+              transformStyle: "preserve-3d",
+              transform: "translateZ(14px) rotateY(10deg)",
+            }}
+          >
+            {[0, 1, 2].map((f) => (
+              <div
+                key={f}
+                className="w-[46%] aspect-square rounded-full border-2 border-purple-400/80 bg-slate-950/60 flex items-center justify-center shadow-[0_0_12px_rgba(168,85,247,0.65)]"
+              >
+                <div
+                  className="animate-pc-fan w-[68%] h-[68%] rounded-full border-2 border-dashed border-cyan-300/85"
+                  style={{ animationDuration: f % 2 === 0 ? "1.4s" : "1.9s" }}
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* 3. REAL 3D ELEMENT B: BOUND HARDCOVER BOOK SPINE ON CENTER OAK SHELF */}
+          {primaryBook && selectedBook?.slug !== primaryBook.slug && (
+            <button
+              type="button"
+              onClick={() => handleInspectBook(primaryBook)}
+              onMouseEnter={() => setHoveredSlug(primaryBook.slug)}
+              onMouseLeave={() => setHoveredSlug(null)}
+              aria-label={`Inspect ${primaryBook.title} book spine on shelf`}
+              className="group absolute -translate-x-1/2 cursor-pointer focus:outline-none"
+              style={{
+                left: `${ROOM_SLOTS.bookSlot.leftPct}%`,
+                bottom: `${ROOM_SLOTS.bookSlot.bottomPct}%`,
+                width: `${ROOM_SLOTS.bookSlot.widthPct}%`,
+                height: `${ROOM_SLOTS.bookSlot.heightPct}%`,
+                transformStyle: "preserve-3d",
+                transform:
+                  hoveredSlug === primaryBook.slug
+                    ? "translateZ(42px) translateY(-6px) rotateY(-22deg)"
+                    : "translateZ(18px) rotateY(-6deg)",
+                transition: "transform 320ms cubic-bezier(0.22,1,0.36,1)",
+              }}
+            >
+              {/* Floating Label Cue on Hover */}
+              <span
+                className={`pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-forensic-hud font-semibold shadow-xl transition-opacity ${
+                  hoveredSlug === primaryBook.slug
+                    ? "opacity-100 bg-amber-400 text-slate-950"
+                    : "opacity-85 bg-slate-950/90 border border-amber-400/50 text-amber-200"
+                }`}
+              >
+                {primaryBook.title} • Click Binding
+              </span>
+
+              {/* 3D Book Container (Spine Front + Top Cream Paper Edges + Cloth Side Boards) */}
+              <div
+                className="relative w-full h-full"
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                {/* Right Side Cloth Cover Board */}
+                <div
+                  className="absolute inset-y-0 right-0 w-[180%] origin-right bg-[#24103e] border border-amber-400/35 overflow-hidden"
+                  style={{ transform: "rotateY(90deg)" }}
+                >
+                  <img
+                    src={primaryBook.coverImage}
+                    alt=""
+                    className="w-full h-full object-cover opacity-80"
+                  />
+                </div>
+
+                {/* Top Cream Recessed Paper Block */}
+                <div
+                  className="absolute top-[2%] inset-x-[8%] h-[170%] origin-top border border-stone-400/40"
+                  style={{
+                    transform: "rotateX(-90deg)",
+                    background:
+                      "repeating-linear-gradient(90deg, #ede4d1 0px, #ede4d1 2px, #cbbca2 2px, #cbbca2 4px)",
+                  }}
+                />
+
+                {/* OUTWARD-FACING HARDCOVER SPINE / BINDING (ONLY SPINE VISIBLE ON SHELF!) */}
+                <div
+                  className="relative w-full h-full rounded-[3px] border border-amber-300/60 shadow-[0_14px_26px_rgba(0,0,0,0.85),0_0_24px_rgba(168,85,247,0.45)] flex flex-col items-center justify-between py-2.5 px-1 overflow-hidden"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, #1d0c33 0%, #4b1d7f 35%, #5b2599 50%, #421770 72%, #19092b 100%)",
+                  }}
+                >
+                  {/* Raised Top Gold Binding Bands */}
+                  <div className="w-full space-y-1">
+                    <div className="h-[3px] w-full bg-gradient-to-r from-amber-600 via-amber-200 to-amber-700 rounded-full" />
+                    <div className="h-[1.5px] w-[80%] mx-auto bg-amber-300/75" />
+                    <div className="text-center font-mono-dossier font-bold text-[8px] sm:text-[9px] text-amber-200 tracking-tighter">
+                      {primaryBook.volumeNumber}
+                    </div>
+                  </div>
+
+                  {/* Bold Embossed Spine Title Facing Reader */}
+                  <div
+                    className="my-auto font-cover-title font-bold text-[10px] sm:text-[12px] tracking-[0.14em] text-amber-100 uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] whitespace-nowrap"
+                    style={{ writingMode: "vertical-rl" }}
+                  >
+                    {primaryBook.title}
+                  </div>
+
+                  {/* Raised Bottom Gold Binding Bands */}
+                  <div className="w-full space-y-1">
+                    <div className="text-center font-mono-dossier text-[6.5px] text-purple-200 uppercase">
+                      PATEL
+                    </div>
+                    <div className="h-[1.5px] w-[80%] mx-auto bg-amber-300/75" />
+                    <div className="h-[3px] w-full bg-gradient-to-r from-amber-600 via-amber-200 to-amber-700 rounded-full" />
+                  </div>
+                </div>
+              </div>
+            </button>
+          )}
+
+          {/* 4. REAL 3D ELEMENT C: TOP-ANGLED STEAMING 68°C COFFEE CUP ON READING WOOD DESK */}
+          <div
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
+            style={{
+              left: `${ROOM_SLOTS.coffeeSlot.leftPct}%`,
+              top: `${ROOM_SLOTS.coffeeSlot.topPct}%`,
+              width: `${ROOM_SLOTS.coffeeSlot.sizePct}%`,
+              transformStyle: "preserve-3d",
+              transform: "translateZ(26px)",
+            }}
+          >
+            {/* Delicate Animated Steam Rising Above Coffee Cup */}
+            <div className="flex justify-center gap-1.5 -mb-1.5">
+              <span className="coffee-steam-wisp w-1.5 h-4 rounded-full bg-white/35 blur-[1.5px]" />
+              <span
+                className="coffee-steam-wisp w-1.5 h-5 rounded-full bg-white/30 blur-[1.5px]"
+                style={{ animationDelay: "0.75s" }}
+              />
+            </div>
+
+            {/* 3D Porcelain Cup Rim & Top-Down Espresso Surface on Saucer */}
+            <div
+              className="relative aspect-square rounded-full bg-[#e8e2d7] p-[11%] border border-stone-400/50 shadow-[0_12px_24px_rgba(0,0,0,0.8)]"
+              style={{ transform: "rotateX(48deg)" }}
+            >
+              <div className="relative w-full h-full rounded-full bg-[#f7f4ee] p-[8%] border border-stone-300 shadow-inner">
+                <img
+                  src="/images/coffee-topview.jpg"
+                  alt="Steaming 68 degree espresso cup on reading wood desk"
+                  className="w-full h-full rounded-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* MINIMAL FPP TOP HUD BAR */}
       <header className="fixed top-3 inset-x-4 z-30 flex items-center justify-between gap-2 pointer-events-none">
         <div className="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-purple-500/40 text-xs font-forensic-hud text-slate-100 shadow-lg">
           <Compass className="w-3.5 h-3.5 text-purple-400" />
@@ -425,7 +449,7 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
             Reading Study &amp; Gaming Room
           </span>
           <span className="hidden sm:inline text-[10px] font-mono-dossier text-amber-300 border-l border-slate-700 pl-2">
-            3D FPP
+            2D Room + 3D Interactive
           </span>
         </div>
 
@@ -443,7 +467,7 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
                   ? "bg-purple-600/85 border-purple-400 text-white shadow-lg"
                   : "bg-slate-950/75 hover:bg-slate-900 border-slate-700 text-slate-200"
               }`}
-              title="Use phone gyroscope to look around"
+              title="Use phone gyroscope to pan around the room"
             >
               <Smartphone className="w-3 h-3 text-amber-300" />
               <span>{gyroActive ? "Gyro On" : "Gyro"}</span>
@@ -497,37 +521,18 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
         </div>
       </header>
 
-      {/* Subtle First-Person Reticle */}
+      {/* Subtle Bottom Instruction Strip */}
       {!selectedBook && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-white/35 ring-2 ring-purple-400/25 z-20"
-        />
-      )}
-
-      {/* Hover Tooltip When Aiming at Book Binding/Spine on Walnut Shelf */}
-      {hoveredBook && !selectedBook && (
-        <div className="pointer-events-none fixed bottom-12 inset-x-4 z-30 flex justify-center">
-          <div className="px-3.5 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-amber-400/60 text-xs font-forensic-hud text-slate-100 shadow-xl">
-            <span className="text-amber-300 font-semibold">
-              {hoveredBook.volumeNumber}: {hoveredBook.title}
-            </span>{" "}
-            — Click book binding to pull out &amp; inspect cover
-          </div>
-        </div>
-      )}
-
-      {/* Minimal Bottom Instruction Strip */}
-      {!selectedBook && !hoveredBook && (
         <div className="pointer-events-none fixed bottom-2.5 inset-x-4 z-20 text-center">
-          <span className="inline-block px-3 py-1 rounded-full bg-slate-950/70 backdrop-blur-md border border-slate-800 text-[10px] sm:text-[11px] font-forensic-hud text-slate-300">
-            Look around with mouse or drag • Click the bound spine on the center
-            bookshelf to inspect the cover
+          <span className="inline-block px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-slate-800 text-[10px] sm:text-[11px] font-forensic-hud text-slate-300">
+            Look around or swipe • Click the 3D{" "}
+            <strong className="text-amber-300">Midnight at Meridian</strong>{" "}
+            binding on the oak bookshelf to inspect its cover
           </span>
         </div>
       )}
 
-      {/* Floating Hardcover Inspection Overlay (Blurred FPP Room Behind + 2 Buttons) */}
+      {/* FLOATING 3D COVER OVERLAY WITH BLURRED 2D ROOM BEHIND + 2 ACTION BUTTONS */}
       {selectedBook && (
         <BookInspectModal
           book={selectedBook}

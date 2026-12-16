@@ -1,5 +1,3 @@
-import * as THREE from "three";
-
 type StandeeTheme = "luffy" | "zoro" | "iron" | "asta";
 
 function drawStar(
@@ -27,9 +25,9 @@ function drawStar(
  * Generates crisp 512x640 alpha-transparent 2D cel-shaded ink artwork
  * mounted inside 3D beveled acrylic display standees on the room bookshelf.
  */
-export function createCharacterStandeeTexture(
+export function renderCharacterCanvas(
   kind: StandeeTheme
-): THREE.CanvasTexture {
+): HTMLCanvasElement {
   const w = 512;
   const h = 640;
   const canvas = document.createElement("canvas");
@@ -430,8 +428,5 @@ export function createCharacterStandeeTexture(
     ctx.fill();
   }
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
+  return canvas;
 }
