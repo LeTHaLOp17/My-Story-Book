@@ -27,21 +27,21 @@ export default function CipherWheel2D({
           role="img"
           aria-label="Interactive 2D Three-Ring Cipher Wheel"
         >
-          {/* Outer Titanium Ring (Fixed) */}
+          {/* Outer Obsidian-Violet Ring (Fixed) */}
           <circle
             cx={cx}
             cy={cy}
             r="176"
-            fill="#0a0d16"
-            stroke="#dc2626"
+            fill="#0d0818"
+            stroke="#9333ea"
             strokeWidth="3"
           />
           <circle
             cx={cx}
             cy={cy}
             r="134"
-            fill="#141926"
-            stroke="#991b1b"
+            fill="#160f29"
+            stroke="#7e22ce"
             strokeWidth="1.5"
           />
 
@@ -57,7 +57,7 @@ export default function CipherWheel2D({
                     cx={x}
                     cy={y}
                     r="13"
-                    fill={solved ? "rgba(16, 185, 129, 0.25)" : "rgba(220, 38, 38, 0.28)"}
+                    fill={solved ? "rgba(16, 185, 129, 0.25)" : "rgba(168, 85, 247, 0.32)"}
                   />
                 )}
                 <text
@@ -67,7 +67,7 @@ export default function CipherWheel2D({
                   fontSize="13.5"
                   fontWeight="700"
                   fontFamily="var(--font-mono), monospace"
-                  fill={isTop ? (solved ? "#34d399" : "#f87171") : "#f8fafc"}
+                  fill={isTop ? (solved ? "#34d399" : "#e879f9") : "#f5f3ff"}
                 >
                   {ch}
                 </text>
@@ -75,7 +75,7 @@ export default function CipherWheel2D({
             );
           })}
 
-          {/* Rotating Crimson-Bronze Middle Ring */}
+          {/* Rotating Amethyst Middle Ring */}
           <g
             style={{
               transform: `rotate(${rotationDeg}deg)`,
@@ -87,16 +87,16 @@ export default function CipherWheel2D({
               cx={cx}
               cy={cy}
               r="129"
-              fill={solved ? "#0e2e24" : "#221015"}
-              stroke={solved ? "#10b981" : "#ef4444"}
+              fill={solved ? "#0e2e24" : "#22123a"}
+              stroke={solved ? "#10b981" : "#a855f7"}
               strokeWidth="2.5"
             />
             <circle
               cx={cx}
               cy={cy}
               r="84"
-              fill="#0b0f18"
-              stroke="#b91c1c"
+              fill="#0d0818"
+              stroke="#9333ea"
               strokeWidth="2"
             />
             {ALPHABET.map((ch, i) => {
@@ -122,8 +122,8 @@ export default function CipherWheel2D({
                       isKeyD && solved
                         ? "#34d399"
                         : isKeyD
-                        ? "#fbbf24"
-                        : "#fca5a5"
+                        ? "#f0abfc"
+                        : "#ddd6fe"
                     }
                   >
                     {ch}
@@ -133,13 +133,13 @@ export default function CipherWheel2D({
             })}
           </g>
 
-          {/* Center Obsidian Medallion */}
+          {/* Center Amethyst Medallion */}
           <circle
             cx={cx}
             cy={cy}
             r="64"
-            fill="#0d121d"
-            stroke={solved ? "#10b981" : "#dc2626"}
+            fill="#120b22"
+            stroke={solved ? "#10b981" : "#a855f7"}
             strokeWidth="2.5"
           />
           <text
@@ -149,7 +149,7 @@ export default function CipherWheel2D({
             fontSize="12"
             fontWeight="700"
             fontFamily="var(--font-mono), monospace"
-            fill={solved ? "#34d399" : "#f87171"}
+            fill={solved ? "#34d399" : "#d8b4fe"}
           >
             KEY +{shift}
           </text>
@@ -164,10 +164,10 @@ export default function CipherWheel2D({
             {solved ? "ALIGNED: D → A" : "CLICK LETTER"}
           </text>
 
-          {/* Top 12-o'clock Brass Pointer */}
+          {/* Top 12-o'clock Pointer */}
           <polygon
             points={`${cx - 8},6 ${cx + 8},6 ${cx},22`}
-            fill={solved ? "#10b981" : "#ef4444"}
+            fill={solved ? "#10b981" : "#c084fc"}
           />
         </svg>
       </div>

@@ -218,10 +218,10 @@ export default function HandwritingPracticePad({
       className="scroll-mt-28 lg:scroll-mt-20 relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-12 sm:py-20"
     >
       {/* Part A: Literature Writing Craft */}
-      <div className="bg-[#090d16]/95 backdrop-blur-xl border border-red-500/25 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 mb-8 sm:mb-10 shadow-2xl">
+      <div className="bg-[#0e0a1a]/95 backdrop-blur-xl border border-purple-500/30 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 mb-8 sm:mb-10 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <span className="font-mono-dossier text-xs tracking-widest text-red-400 uppercase">
+            <span className="font-mono-dossier text-xs tracking-widest text-purple-300 uppercase">
               Part II • Crime Writing Craft Lab
             </span>
             <h2 className="font-serif-display text-2xl sm:text-3xl md:text-4xl text-white mt-1">
@@ -234,7 +234,7 @@ export default function HandwritingPracticePad({
           <a
             href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
             download
-            className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white font-semibold text-xs sm:text-sm transition shrink-0 w-full sm:w-auto shadow-lg shadow-red-950/50"
+            className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs sm:text-sm transition shrink-0 w-full sm:w-auto shadow-lg shadow-purple-950/60"
           >
             <Download className="w-4 h-4" />
             Download 14-Page PDF Workbook
@@ -245,11 +245,11 @@ export default function HandwritingPracticePad({
           {lessons.map((ls, i) => (
             <div
               key={i}
-              className="bg-slate-900/75 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between"
+              className="bg-[#150e28]/85 border border-purple-900/50 rounded-2xl p-5 flex flex-col justify-between"
             >
               <div>
-                <h3 className="font-semibold text-amber-300 text-base mb-3 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 shrink-0" />
+                <h3 className="font-semibold text-purple-300 text-base mb-3 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 shrink-0 text-fuchsia-400" />
                   {ls.title}
                 </h3>
                 <div className="space-y-2.5 text-xs">
@@ -276,11 +276,11 @@ export default function HandwritingPracticePad({
       </div>
 
       {/* Part B: Interactive Penmanship Copybook Pad */}
-      <div className="bg-[#090d16]/95 backdrop-blur-xl border border-red-500/30 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 shadow-2xl">
+      <div className="bg-[#0e0a1a]/95 backdrop-blur-xl border border-purple-500/35 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 shadow-2xl">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
           <div>
-            <span className="font-mono-dossier text-xs tracking-widest text-red-400 uppercase flex items-center gap-1.5">
-              <PenTool className="w-3.5 h-3.5" />
+            <span className="font-mono-dossier text-xs tracking-widest text-purple-300 uppercase flex items-center gap-1.5">
+              <PenTool className="w-3.5 h-3.5 text-fuchsia-400" />
               Interactive Penmanship Studio
             </span>
             <h2 className="font-serif-display text-2xl sm:text-3xl text-white mt-1">
@@ -332,7 +332,7 @@ export default function HandwritingPracticePad({
             <button
               type="button"
               onClick={handleSavePng}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-semibold text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white cursor-pointer"
             >
               <ImageDown className="w-3.5 h-3.5" />
               Save PNG
@@ -349,8 +349,8 @@ export default function HandwritingPracticePad({
               onClick={() => setSelectedPromptIdx(idx)}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono-dossier transition cursor-pointer ${
                 selectedPromptIdx === idx
-                  ? "bg-red-600 text-white font-semibold"
-                  : "bg-slate-900 text-slate-300 border border-slate-800 hover:border-red-500/50"
+                  ? "bg-purple-600 text-white font-semibold"
+                  : "bg-[#150e28] text-slate-300 border border-purple-900/50 hover:border-purple-400"
               }`}
             >
               {item.label}
@@ -360,8 +360,8 @@ export default function HandwritingPracticePad({
 
         {/* Active Sheet Guide Banner */}
         {activeItem && (
-          <div className="mb-4 rounded-xl bg-slate-900/80 border border-slate-800 px-4 py-3 text-xs">
-            <div className="font-mono-dossier text-red-400 font-semibold mb-1">
+          <div className="mb-4 rounded-xl bg-[#150e28]/90 border border-purple-900/50 px-4 py-3 text-xs">
+            <div className="font-mono-dossier text-purple-300 font-semibold mb-1">
               {activeItem.sheetTitle}
             </div>
             <p className="text-slate-300 leading-relaxed">
@@ -375,7 +375,7 @@ export default function HandwritingPracticePad({
           </div>
         )}
 
-        <div className="rounded-xl sm:rounded-2xl overflow-hidden border-2 border-amber-500/30 shadow-inner">
+        <div className="rounded-xl sm:rounded-2xl overflow-hidden border-2 border-purple-500/40 shadow-inner">
           <canvas
             ref={canvasRef}
             width={880}

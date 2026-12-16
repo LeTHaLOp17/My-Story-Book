@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --paper-dossier: #f2ede2;
-  --paper-aged: #e5decb;
-  --ink-charcoal: #18181b;
-  --obsidian-noir: #06080d;
-  --crime-crimson: #dc2626;
-  --evidence-amber: #d97706;
+  --paper-dossier: #f6f2fb;
+  --paper-aged: #ebe3f5;
+  --ink-charcoal: #1e1b2e;
+  --obsidian-noir: #080511;
+  --mystery-purple: #9333ea;
+  --orchid-glow: #c084fc;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6.5rem;
-  background-color: #06080d;
+  background-color: #080511;
   color: var(--ink-charcoal);
 }
 
 body {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  background-color: #06080d;
+  background-color: #080511;
   overflow-x: hidden;
 }
 
@@ -32,45 +32,45 @@ body {
 
 /* Book paper texture & realistic open-book center spine shadow */
 .book-page-paper {
-  background-color: #f3eee3;
+  background-color: #f6f2fb;
   background-image:
-    radial-gradient(rgba(127, 29, 29, 0.04) 1px, transparent 0),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(226, 216, 196, 0.4) 100%);
+    radial-gradient(rgba(126, 34, 206, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(232, 222, 246, 0.45) 100%);
   background-size: 24px 24px, 100% 100%;
 }
 
 .book-page-paper-dark {
-  background-color: #0a0e17;
+  background-color: #0e0a1a;
   background-image:
-    radial-gradient(rgba(220, 38, 38, 0.055) 1px, transparent 0),
-    linear-gradient(180deg, rgba(16, 21, 34, 0.96) 0%, rgba(8, 11, 18, 0.99) 100%);
+    radial-gradient(rgba(168, 85, 247, 0.065) 1px, transparent 0),
+    linear-gradient(180deg, rgba(24, 16, 44, 0.94) 0%, rgba(11, 7, 22, 0.99) 100%);
   background-size: 24px 24px, 100% 100%;
 }
 
 .book-spine-left {
-  box-shadow: inset -26px 0 38px -22px rgba(20, 12, 12, 0.3);
+  box-shadow: inset -26px 0 38px -22px rgba(30, 16, 48, 0.25);
 }
 
 .book-spine-right {
-  box-shadow: inset 26px 0 38px -22px rgba(20, 12, 12, 0.3);
+  box-shadow: inset 26px 0 38px -22px rgba(30, 16, 48, 0.25);
 }
 
 .book-spine-left-dark {
-  box-shadow: inset -28px 0 42px -20px rgba(0, 0, 0, 0.78);
+  box-shadow: inset -28px 0 42px -20px rgba(4, 2, 10, 0.82);
 }
 
 .book-spine-right-dark {
-  box-shadow: inset 28px 0 42px -20px rgba(0, 0, 0, 0.78);
+  box-shadow: inset 28px 0 42px -20px rgba(4, 2, 10, 0.82);
 }
 
-/* Forensic obsidian desk & crimson/UV crime-scene spotlight */
+/* Midnight amethyst thriller desk backdrop */
 .desk-cloth-bg {
-  background-color: #06080d;
+  background-color: #080511;
   background-image:
-    radial-gradient(circle at 50% 14%, rgba(185, 28, 28, 0.16) 0%, transparent 50%),
-    radial-gradient(circle at 85% 48%, rgba(14, 165, 233, 0.07) 0%, transparent 45%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    radial-gradient(circle at 50% 14%, rgba(147, 51, 234, 0.2) 0%, transparent 52%),
+    radial-gradient(circle at 82% 52%, rgba(217, 70, 239, 0.09) 0%, transparent 45%),
+    linear-gradient(to right, rgba(192, 132, 252, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(192, 132, 252, 0.025) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
@@ -79,12 +79,12 @@ body {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #06080d;
+  background: #080511;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2b3245;
+  background: #362554;
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #dc2626;
+  background: #a855f7;
 }

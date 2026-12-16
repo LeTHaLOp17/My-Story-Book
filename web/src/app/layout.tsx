@@ -37,7 +37,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="antialiased selection:bg-red-600/35 selection:text-red-100">
+      <body className="antialiased selection:bg-purple-600/40 selection:text-purple-100">
         {children}
       </body>
     </html>

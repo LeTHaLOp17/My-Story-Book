@@ -266,7 +266,7 @@ def generate_html(data: dict) -> str:
   .cover-page {{
     width: 210mm;
     height: 297mm;
-    background: radial-gradient(circle at 75% 22%, #2b1017 0%, #090c14 62%, #05060a 100%);
+    background: radial-gradient(circle at 75% 22%, #2e144f 0%, #10091f 62%, #06040c 100%);
     color: #f8fafc;
     padding: 24mm 22mm;
     display: flex;
@@ -279,16 +279,16 @@ def generate_html(data: dict) -> str:
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(220, 38, 38, 0.45);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.45);
     padding-bottom: 10px;
     font-family: Consolas, monospace;
     font-size: 8.5pt;
     letter-spacing: 1.8px;
-    color: #f87171;
+    color: #d8b4fe;
   }}
   .stamp {{
-    border: 1.5px solid #ef4444;
-    color: #f87171;
+    border: 1.5px solid #c084fc;
+    color: #e879f9;
     padding: 3px 9px;
     font-weight: 700;
     font-size: 8pt;
@@ -302,7 +302,7 @@ def generate_html(data: dict) -> str:
     font-family: Consolas, monospace;
     font-size: 9pt;
     letter-spacing: 2.5px;
-    color: #c89d54;
+    color: #d8b4fe;
     margin-bottom: 8px;
   }}
   .cover-title {{
@@ -323,8 +323,8 @@ def generate_html(data: dict) -> str:
     display: flex;
     align-items: center;
     gap: 18px;
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(200, 157, 84, 0.32);
+    background: rgba(20, 12, 38, 0.78);
+    border: 1px solid rgba(168, 85, 247, 0.4);
     border-radius: 8px;
     padding: 14px 18px;
   }}
@@ -332,7 +332,7 @@ def generate_html(data: dict) -> str:
     margin: 0 0 6px 0;
     font-family: Consolas, monospace;
     font-size: 9pt;
-    color: #c89d54;
+    color: #d8b4fe;
     letter-spacing: 1.2px;
   }}
   .cover-diagram-copy p {{
@@ -342,17 +342,17 @@ def generate_html(data: dict) -> str:
     color: #cbd5e1;
   }}
   .cover-footer {{
-    border-top: 1px solid rgba(200, 157, 84, 0.35);
+    border-top: 1px solid rgba(168, 85, 247, 0.4);
     padding-top: 14px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
     font-family: Consolas, monospace;
     font-size: 8pt;
-    color: #94a3b8;
+    color: #a78bfa;
   }}
   .cover-footer strong {{
-    color: #f5e6c8;
+    color: #f5f3ff;
     display: block;
     margin-bottom: 2px;
   }}
@@ -365,20 +365,20 @@ def generate_html(data: dict) -> str:
     font-family: Consolas, monospace;
     font-size: 8.5pt;
     letter-spacing: 2px;
-    color: #b91c1c;
+    color: #7e22ce;
     font-weight: 700;
     text-transform: uppercase;
   }}
   h1.page-title {{
     font-size: 21pt;
     margin: 4px 0 12px 0;
-    color: #0f172a;
-    border-bottom: 2px solid #991b1b;
+    color: #1e1b2e;
+    border-bottom: 2px solid #7e22ce;
     padding-bottom: 6px;
   }}
   .brief-box {{
-    background: #f8fafc;
-    border-left: 4px solid #b91c1c;
+    background: #faf5ff;
+    border-left: 4px solid #7e22ce;
     padding: 11px 14px;
     margin-bottom: 14px;
     border-radius: 0 6px 6px 0;
@@ -442,7 +442,7 @@ def generate_html(data: dict) -> str:
     font-family: Consolas, monospace;
     font-size: 8.5pt;
     letter-spacing: 2.2px;
-    color: #b91c1c;
+    color: #7e22ce;
     font-weight: 700;
   }}
   .chapter-header h2 {{
@@ -469,12 +469,12 @@ def generate_html(data: dict) -> str:
     padding-right: 7px;
     padding-top: 2px;
     font-weight: 700;
-    color: #b91c1c;
+    color: #7e22ce;
   }}
   .vocab-box {{
     margin-top: 10px;
-    background: #fef2f2;
-    border: 1px solid #fca5a5;
+    background: #faf5ff;
+    border: 1px solid #d8b4fe;
     border-radius: 6px;
     padding: 8px 12px;
     page-break-inside: avoid;

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, Search, X } from "lucide-react";
 
 export interface ClueHotspot {
   id: string;
@@ -29,98 +29,189 @@ export default function InteractiveBookPlate({
   const [activeId, setActiveId] = useState<string | null>(
     hotspots[0]?.id ?? null
   );
+  const [overlayOpen, setOverlayOpen] = useState(true);
 
-  const activeSpot = hotspots.find((h) => h.id === activeId) ?? null;
+  const activeIdx = hotspots.findIndex((h) => h.id === activeId);
+  const activeSpot = activeIdx >= 0 ? hotspots[activeIdx] : null;
+
+  const selectPin = (id: string) => {
+    setActiveId(id);
+    setOverlayOpen(true);
+  };
+
+  const stepPin = (dir: -1 | 1) => {
+    if (hotspots.length === 0) return;
+    const base = activeIdx >= 0 ? activeIdx : 0;
+    const next = (base + dir + hotspots.length) % hotspots.length;
+    selectPin(hotspots[next].id);
+  };
 
   return (
-    <div className="flex flex-col h-full justify-between">
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-mono-dossier tracking-wider sm:tracking-widest uppercase mb-3 opacity-75">
-          <span>{plateNumber}</span>
-          <span className="inline-flex items-center gap-1">
-            <Search className="w-3 h-3 shrink-0" />
-            Tap pins for clues
-          </span>
-        </div>
-
-        {/* Framed 2D Book Illustration with Interactive Clue Pins */}
-        <div
-          className={`relative rounded-xl overflow-hidden border-2 shadow-lg group ${
-            nightMode ? "border-red-500/35 bg-[#07090f]" : "border-stone-800/25 bg-stone-900"
-          }`}
-        >
-          <img
-            src={imageSrc}
-            alt={caption}
-            className="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-          />
-
-          {/* Subtle vignette for pin readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
-
-          {/* Interactive Clue Hotspot Pins */}
-          {hotspots.map((spot, idx) => {
-            const isActive = spot.id === activeId;
-            return (
-              <button
-                key={spot.id}
-                type="button"
-                onClick={() => setActiveId(isActive ? null : spot.id)}
-                style={{
-                  left: `${spot.xPercent}%`,
-                  top: `${spot.yPercent}%`,
-                }}
-                aria-label={`Inspect clue: ${spot.label}`}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-mono-dossier text-xs font-bold shadow-xl transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-red-600 text-white scale-110 ring-4 ring-red-500/40"
-                    : "bg-slate-950/90 text-amber-300 border border-red-500/70 hover:scale-110"
-                }`}
-              >
-                {idx + 1}
-              </button>
-            );
-          })}
-
-          {/* Plate Caption Overlay */}
-          <div className="absolute bottom-3 left-3 right-3 text-xs font-serif-display italic text-slate-100 drop-shadow">
-            {caption}
-          </div>
-        </div>
+    <div className="flex flex-col gap-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-mono-dossier tracking-wider sm:tracking-widest uppercase opacity-80">
+        <span>{plateNumber}</span>
+        <span className="inline-flex items-center gap-1 text-purple-400">
+          <Search className="w-3 h-3 shrink-0" />
+          Tap 1, 2, 3 to inspect clues
+        </span>
       </div>
 
-      {/* Detective Field Note Callout for Active Hotspot */}
+      {/* Framed 2D Book Illustration with Interactive Clue Pins + Live Pop-up Card */}
       <div
-        className={`mt-4 rounded-xl border p-3.5 transition-all ${
+        className={`relative rounded-xl overflow-hidden border-2 shadow-xl ${
           nightMode
-            ? "bg-[#0d121d] border-red-500/30 text-slate-200"
-            : "bg-red-950/[0.04] border-red-900/20 text-stone-800"
+            ? "border-purple-500/40 bg-[#080612]"
+            : "border-purple-900/25 bg-slate-900"
         }`}
       >
-        {activeSpot ? (
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <div
-                className={`font-mono-dossier text-[10px] font-bold tracking-widest uppercase mb-0.5 ${
-                  nightMode ? "text-red-400" : "text-red-700"
-                }`}
-              >
-                Forensic Marker #{hotspots.findIndex((h) => h.id === activeSpot.id) + 1} • {activeSpot.label}
-              </div>
-              <p className="text-xs leading-relaxed">{activeSpot.note}</p>
-            </div>
+        <img
+          src={imageSrc}
+          alt={caption}
+          className="w-full aspect-[3/4] object-cover"
+        />
+
+        {/* Subtle vignette for pin & popup readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070410]/90 via-transparent to-black/25 pointer-events-none" />
+
+        {/* Interactive Clue Hotspot Pins */}
+        {hotspots.map((spot, idx) => {
+          const isActive = spot.id === activeId;
+          return (
             <button
+              key={spot.id}
               type="button"
-              onClick={() => setActiveId(null)}
-              aria-label="Close clue note"
-              className="opacity-60 hover:opacity-100 p-0.5 cursor-pointer"
+              onClick={() => selectPin(spot.id)}
+              style={{
+                left: `${spot.xPercent}%`,
+                top: `${spot.yPercent}%`,
+              }}
+              title={`Clue #${idx + 1}: ${spot.label}`}
+              aria-label={`Inspect Clue ${idx + 1}: ${spot.label}`}
+              aria-pressed={isActive}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-mono-dossier text-xs font-bold shadow-xl transition-all cursor-pointer ${
+                isActive
+                  ? "bg-purple-600 text-white scale-115 ring-4 ring-purple-400/55 z-20"
+                  : "bg-[#0d081a]/90 text-purple-200 border-2 border-purple-400/80 hover:scale-110 hover:bg-purple-700 hover:text-white z-10"
+              }`}
             >
-              <X className="w-3.5 h-3.5" />
+              {isActive && (
+                <span className="absolute inset-0 rounded-full bg-purple-400/40 animate-ping pointer-events-none" />
+              )}
+              <span className="relative">{idx + 1}</span>
             </button>
+          );
+        })}
+
+        {/* Floating On-Image Clue Pop-up Card (immediately updates when 1, 2, or 3 is clicked) */}
+        {activeSpot && overlayOpen ? (
+          <div className="absolute bottom-2.5 left-2.5 right-2.5 z-30 rounded-xl bg-[#0e091d]/92 backdrop-blur-md border border-purple-400/50 p-3 shadow-2xl text-slate-100">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 font-mono-dossier text-[10px] font-bold tracking-wider uppercase text-purple-300">
+                  <MapPin className="w-3 h-3 text-fuchsia-400 shrink-0" />
+                  <span>
+                    Clue #{activeIdx + 1} of {hotspots.length} • {activeSpot.label}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-100 leading-relaxed mt-1">
+                  {activeSpot.note}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOverlayOpen(false)}
+                aria-label="Minimize clue popup"
+                className="text-slate-400 hover:text-white p-1 rounded cursor-pointer shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         ) : (
-          <p className="text-xs opacity-75 italic">
-            Tap any numbered brass pin on the illustration above to read Ayush Kumar Patel’s forensic note.
+          <div className="absolute bottom-3 left-3 right-3 text-xs font-serif-display italic text-purple-100 drop-shadow">
+            {caption}
+          </div>
+        )}
+      </div>
+
+      {/* Directly Attached Clue Selector & Detailed Detective Note */}
+      <div
+        className={`rounded-xl border p-3.5 transition-all ${
+          nightMode
+            ? "bg-[#120c24] border-purple-500/35 text-slate-100"
+            : "bg-purple-50/90 border-purple-300 text-slate-900"
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div className="flex flex-wrap gap-1.5">
+            {hotspots.map((spot, idx) => {
+              const isActive = spot.id === activeId;
+              return (
+                <button
+                  key={spot.id}
+                  type="button"
+                  onClick={() => selectPin(spot.id)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-mono-dossier text-[11px] font-semibold transition cursor-pointer ${
+                    isActive
+                      ? "bg-purple-600 text-white shadow-sm"
+                      : nightMode
+                      ? "bg-[#1b1333] text-purple-200 border border-purple-500/30 hover:border-purple-400"
+                      : "bg-white text-purple-800 border border-purple-300 hover:border-purple-500"
+                  }`}
+                >
+                  <span>#{idx + 1}</span>
+                  <span className="truncate max-w-[125px] sm:max-w-[150px]">
+                    {spot.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {hotspots.length > 1 && (
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => stepPin(-1)}
+                aria-label="Previous clue"
+                className={`p-1 rounded-md border transition cursor-pointer ${
+                  nightMode
+                    ? "bg-[#1b1333] border-purple-500/30 text-purple-200 hover:bg-purple-900/60"
+                    : "bg-white border-purple-300 text-purple-800 hover:bg-purple-100"
+                }`}
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => stepPin(1)}
+                aria-label="Next clue"
+                className={`p-1 rounded-md border transition cursor-pointer ${
+                  nightMode
+                    ? "bg-[#1b1333] border-purple-500/30 text-purple-200 hover:bg-purple-900/60"
+                    : "bg-white border-purple-300 text-purple-800 hover:bg-purple-100"
+                }`}
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+        </div>
+
+        {activeSpot ? (
+          <div className="text-xs leading-relaxed">
+            <span
+              className={`font-mono-dossier text-[10px] font-bold uppercase tracking-wider mr-1.5 ${
+                nightMode ? "text-fuchsia-300" : "text-purple-700"
+              }`}
+            >
+              Ayush&apos;s Clue #{activeIdx + 1}:
+            </span>
+            <span>{activeSpot.note}</span>
+          </div>
+        ) : (
+          <p className="text-xs opacity-80 italic">
+            Tap any numbered marker (1, 2, 3) on the scene or a clue button above to read Ayush Kumar Patel&apos;s note.
           </p>
         )}
       </div>
