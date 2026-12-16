@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
-import { Compass, Moon, RotateCcw, Sun } from "lucide-react";
+import { Compass, Moon, RotateCcw, Smartphone, Sun } from "lucide-react";
 import type { BookCatalogEntry } from "@/types/book";
 import BookInspectModal from "./BookInspectModal";
 import { buildRoomScene, type BuiltRoomScene } from "./buildRoomScene";
@@ -23,6 +23,8 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [placingBook, setPlacingBook] = useState(false);
   const [nightRoom, setNightRoom] = useState(true);
+  const [gyroActive, setGyroActive] = useState(false);
+  const [gyroSupported, setGyroSupported] = useState(false);
 
   const selectedRef = useRef<BookCatalogEntry | null>(null);
   const hoveredRef = useRef<string | null>(null);
@@ -30,6 +32,7 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
   const roomRef = useRef<BuiltRoomScene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const navTimerRef = useRef<number | null>(null);
+  const gyroBaseRef = useRef<{ alpha: number; beta: number; gamma: number } | null>(null);
 
   // Smooth FPP eye look targets (yaw in radians left/right, pitch up/down)
   const lookTargetRef = useRef({ yaw: 0, pitch: 0 });
@@ -53,6 +56,76 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
   }, [nightRoom]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const coarse = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;
+    const hasOrientation = "DeviceOrientationEvent" in window;
+    setGyroSupported(hasOrientation && (coarse || window.innerWidth < 1024));
+  }, []);
+
+  useEffect(() => {
+    if (!gyroActive) {
+      gyroBaseRef.current = null;
+      return;
+    }
+
+    const wrapAngleDelta = (cur: number, base: number) => {
+      return ((cur - base + 540) % 360) - 180;
+    };
+
+    const onOrientation = (ev: DeviceOrientationEvent) => {
+      if (selectedRef.current) return;
+      if (ev.alpha === null && ev.beta === null && ev.gamma === null) return;
+      const a = ev.alpha ?? 0;
+      const b = ev.beta ?? 0;
+      const g = ev.gamma ?? 0;
+
+      if (!gyroBaseRef.current) {
+        gyroBaseRef.current = { alpha: a, beta: b, gamma: g };
+        return;
+      }
+
+      const isLandscape = window.innerWidth > window.innerHeight;
+      const dYawDeg = wrapAngleDelta(a, gyroBaseRef.current.alpha);
+      const dPitchDeg = isLandscape
+        ? wrapAngleDelta(g, gyroBaseRef.current.gamma)
+        : wrapAngleDelta(b, gyroBaseRef.current.beta);
+
+      const yawRad = THREE.MathUtils.degToRad(dYawDeg) * 0.9;
+      const pitchRad = THREE.MathUtils.degToRad(dPitchDeg) * 0.65;
+
+      lookTargetRef.current = {
+        yaw: Math.max(-0.66, Math.min(0.66, yawRad)),
+        pitch: Math.max(-0.24, Math.min(0.24, pitchRad)),
+      };
+    };
+
+    window.addEventListener("deviceorientation", onOrientation, true);
+    return () => {
+      window.removeEventListener("deviceorientation", onOrientation, true);
+    };
+  }, [gyroActive]);
+
+  const toggleGyroLook = async () => {
+    if (gyroActive) {
+      setGyroActive(false);
+      return;
+    }
+    try {
+      const devOri = window.DeviceOrientationEvent as unknown as {
+        requestPermission?: () => Promise<"granted" | "denied">;
+      };
+      if (typeof devOri?.requestPermission === "function") {
+        const res = await devOri.requestPermission();
+        if (res !== "granted") return;
+      }
+      gyroBaseRef.current = null;
+      setGyroActive(true);
+    } catch {
+      // Permission blocked or unsupported in non-HTTPS context
+    }
+  };
+
+  useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
@@ -68,13 +141,14 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
     renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
+    const initAspect = container.clientWidth / container.clientHeight;
     const camera = new THREE.PerspectiveCamera(
-      48,
-      container.clientWidth / container.clientHeight,
+      initAspect < 0.85 ? 64 : 50,
+      initAspect,
       0.1,
       25
     );
-    const eyePos = new THREE.Vector3(0, 1.44, 2.18);
+    const eyePos = new THREE.Vector3(0, 1.38, 2.28);
     camera.position.copy(eyePos);
     cameraRef.current = camera;
 
@@ -83,10 +157,10 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
 
     const raycaster = new THREE.Raycaster();
     const shelfPullZ = new Map<string, number>();
-    books.forEach((b) => shelfPullZ.set(b.slug, 0.055));
+    books.forEach((b) => shelfPullZ.set(b.slug, 0.065));
 
     let rafId = 0;
-    const baseLookDir = new THREE.Vector3(0, -0.1, -1).normalize();
+    const baseLookDir = new THREE.Vector3(0, -0.02, -1).normalize();
     const euler = new THREE.Euler(0, 0, 0, "YXZ");
 
     const animate = (timeMs: number) => {
@@ -104,7 +178,7 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       camera.position.set(eyePos.x, eyePos.y + breathY, eyePos.z);
 
       euler.set(
-        lookCurrentRef.current.pitch - 0.12,
+        lookCurrentRef.current.pitch - 0.04,
         lookCurrentRef.current.yaw,
         0,
         "YXZ"
@@ -144,8 +218,8 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       // Slide hovered spine subtly out of shelf toward reader
       built.bookGroupMap.forEach((group, slug) => {
         const isSelected = selectedRef.current?.slug === slug;
-        const targetZ = isSelected ? 0.24 : hitSlug === slug ? 0.125 : 0.055;
-        const curZ = shelfPullZ.get(slug) ?? 0.055;
+        const targetZ = isSelected ? 0.25 : hitSlug === slug ? 0.135 : 0.065;
+        const curZ = shelfPullZ.get(slug) ?? 0.065;
         const nextZ = curZ + (targetZ - curZ) * 0.14;
         shelfPullZ.set(slug, nextZ);
         group.position.z = nextZ;
@@ -165,7 +239,9 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       if (!container) return;
       const w = container.clientWidth;
       const h = container.clientHeight;
-      camera.aspect = w / h;
+      const asp = w / h;
+      camera.fov = asp < 0.85 ? 64 : 50;
+      camera.aspect = asp;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -319,10 +395,31 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
         </div>
 
         <div className="pointer-events-auto flex items-center gap-1.5">
+          {gyroSupported && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                void toggleGyroLook();
+              }}
+              aria-pressed={gyroActive}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full backdrop-blur-md border text-[10px] sm:text-[11px] font-forensic-hud transition cursor-pointer ${
+                gyroActive
+                  ? "bg-purple-600/85 border-purple-400 text-white shadow-lg"
+                  : "bg-slate-950/75 hover:bg-slate-900 border-slate-700 text-slate-200"
+              }`}
+              title="Use phone gyroscope to look around"
+            >
+              <Smartphone className="w-3 h-3 text-amber-300" />
+              <span>{gyroActive ? "Gyro On" : "Gyro"}</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
+              gyroBaseRef.current = null;
               lookTargetRef.current = { yaw: 0, pitch: 0 };
             }}
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/75 hover:bg-slate-900 backdrop-blur-md border border-slate-700 text-[10px] sm:text-[11px] font-forensic-hud text-slate-200 transition cursor-pointer"

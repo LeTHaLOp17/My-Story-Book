@@ -307,3 +307,122 @@ export function createSideMonitorTexture(): THREE.CanvasTexture {
   tex.anisotropy = 8;
   return tex;
 }
+
+/**
+ * Generates warm smoked white/red oak millwork texture for the bookshelf
+ * so 2700K shelf LED strips highlight crisp wood grain instead of dark silhouettes.
+ */
+export function createOakCabinetTexture(): THREE.CanvasTexture {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#6e4930";
+  ctx.fillRect(0, 0, size, size);
+
+  for (let i = 0; i < 95; i++) {
+    const y = (i * size) / 95;
+    ctx.strokeStyle =
+      i % 3 === 0
+        ? "rgba(42, 24, 14, 0.28)"
+        : i % 3 === 1
+        ? "rgba(182, 128, 86, 0.14)"
+        : "rgba(65, 40, 24, 0.18)";
+    ctx.lineWidth = 1.5 + (i % 3);
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.bezierCurveTo(
+      size * 0.3,
+      y + Math.sin(i * 0.7) * 5,
+      size * 0.7,
+      y - Math.cos(i * 0.5) * 5,
+      size,
+      y
+    );
+    ctx.stroke();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/**
+ * Generates a plush woven wool rug texture for grounding the workspace.
+ */
+export function createWovenRugTexture(): THREE.CanvasTexture {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#191c25";
+  ctx.fillRect(0, 0, size, size);
+
+  for (let y = 0; y < size; y += 4) {
+    for (let x = 0; x < size; x += 6) {
+      const n = ((x * 13 + y * 29) % 14) - 7;
+      const v = 30 + n;
+      ctx.fillStyle = `rgb(${v},${v + 2},${v + 9})`;
+      ctx.fillRect(x, y, 4, 2);
+    }
+  }
+
+  // Subtle woven inner border frame
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(18, 18, size - 36, size - 36);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * Generates realistic mechanical keyboard keycaps + warm soft underglow spacing.
+ */
+export function createKeycapGridTexture(): THREE.CanvasTexture {
+  const w = 512;
+  const h = 192;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#0e1018";
+  ctx.fillRect(0, 0, w, h);
+
+  const rows = 5;
+  const cols = 15;
+  const kw = (w - 24) / cols;
+  const kh = (h - 20) / rows;
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (r === 4 && c >= 4 && c <= 9) {
+        if (c === 4) {
+          ctx.fillStyle = "#222634";
+          ctx.fillRect(12 + c * kw + 2, 10 + r * kh + 2, kw * 6 - 4, kh - 4);
+        }
+        continue;
+      }
+      ctx.fillStyle = r === 0 && c === 0 ? "#6d28d9" : "#252938";
+      ctx.fillRect(12 + c * kw + 2, 10 + r * kh + 2, kw - 4, kh - 4);
+      ctx.fillStyle = "rgba(255,255,255,0.1)";
+      ctx.fillRect(12 + c * kw + 4, 10 + r * kh + 3, kw - 8, 2);
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
