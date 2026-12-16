@@ -49,6 +49,16 @@ export interface StoryData {
     bio: string;
     signatureGear: string[];
   };
+  partnerProfile?: {
+    id: string;
+    name: string;
+    title: string;
+    hometown: string;
+    diplomaticStatus: string;
+    specialty: string;
+    bio: string;
+    signatureAssets: string[];
+  };
   caseBrief: {
     location: string;
     timeOfCrime: string;
@@ -299,6 +309,7 @@ type BookPageDef =
   | { kind: "prologueFacts"; bg: string; pageNo: number }
   | { kind: "suspectPair"; bg: string; pageNo: number; start: number }
   | { kind: "protagonistDossier"; bg: string; pageNo: number }
+  | { kind: "prernaDossier"; bg: string; pageNo: number }
   | { kind: "alliesList"; bg: string; pageNo: number; start: number; end: number; showStakes?: boolean }
   | { kind: "caseOverview"; bg: string; pageNo: number }
   | { kind: "caseVisuals"; bg: string; pageNo: number }
@@ -383,13 +394,13 @@ function buildBookSpreads(data: StoryData): BookSpreadDef[] {
     right: { kind: "alliesList", bg: "/images/comic-ch1-watch.jpg", pageNo: nextPageNo(), start: 0, end: 3 },
   });
 
-  // 4: Geneva Task Force Allies & Case Architecture Overview
+  // 4: Royal Partner Prerna Verma & Geneva Task Force Allies
   spreads.push({
     id: "allies-overview",
-    label: "Allies • Monica, Meera & Meridian Vault",
+    label: "Partner • Prerna Verma, Monica & Meera",
     scene: "cast",
-    left: { kind: "alliesList", bg: "/images/plate-library.jpg", pageNo: nextPageNo(), start: 3, end: 5, showStakes: true },
-    right: { kind: "caseOverview", bg: "/images/plate-shaft.jpg", pageNo: nextPageNo() },
+    left: { kind: "prernaDossier", bg: "/images/comic-ch4-chase.jpg", pageNo: nextPageNo() },
+    right: { kind: "alliesList", bg: "/images/plate-library.jpg", pageNo: nextPageNo(), start: 4, end: 6, showStakes: true },
   });
 
   // 5: Forensic Case Board Diagrams (Left: Fortress Overview, Right: Interactive Case Board)
@@ -942,59 +953,116 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
     if (page.kind === "backCover") {
       return (
-        <div className="relative h-full w-full flex flex-col justify-between p-5 sm:p-8 select-none">
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-4 sm:w-5 bg-gradient-to-l from-black/80 via-slate-900/70 to-transparent border-l border-amber-400/20" />
+        <div className="relative h-full w-full flex flex-col justify-between p-5 sm:p-7 select-none">
+          {/* Hardcover Cloth Double-Foil Trim & Right Spine Groove */}
+          <div className="pointer-events-none absolute inset-2.5 sm:inset-3 rounded-xl border border-amber-400/25 shadow-[inset_0_0_24px_rgba(147,51,234,0.18)]" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-5 sm:w-6 bg-gradient-to-l from-black/85 via-slate-900/75 to-transparent border-l border-amber-400/25" />
 
-          <div className="relative z-10 pr-2 flex items-center justify-between gap-2">
-            <span className="font-mono-dossier text-[10px] sm:text-xs tracking-widest uppercase text-amber-300">
-              Interpol Closed Dossier • Case 007-M
+          <div className="relative z-10 pr-3 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/85 border border-purple-500/50 text-amber-300 font-mono-dossier text-[9.5px] sm:text-[11px] tracking-widest uppercase">
+              <Sparkles className="w-3 h-3 text-purple-400" />
+              Hardcover Back Cover • End of Book I
             </span>
-            <span className="px-2.5 py-0.5 rounded bg-purple-600 text-white font-comic-sfx text-xs sm:text-sm tracking-wider rotate-2 shadow-lg">
-              TO BE CONTINUED
+            <span className="px-2.5 py-0.5 rounded bg-purple-600 text-white font-comic-sfx text-[11px] sm:text-xs tracking-wider rotate-2 shadow-lg">
+              BOOK II NEXT!
             </span>
           </div>
 
-          <div className="relative z-10 pr-2 my-auto space-y-3">
-            <h2 className="font-cover-title font-bold text-2xl sm:text-4xl text-white leading-tight drop-shadow-lg">
-              Picture Abhi Baaki Hai...
-            </h2>
-            <p className="font-epigraph italic text-base sm:text-xl text-amber-200">
-              “Meet me in Mumbai, Ayush.” — Agent Rook
-            </p>
-            <div className="rounded-xl bg-[#0e111a]/88 backdrop-blur-md border border-slate-700/80 p-3.5 space-y-2">
-              <p className="font-novel-prose text-[11px] sm:text-xs text-slate-200 leading-relaxed">
-                In one storm-swept midnight beneath Lake Geneva,{" "}
-                <strong>Ayush Kumar Patel</strong> teamed up with his father{" "}
-                <strong>Vijay Kumar</strong> in Ahmedabad to solve the Caliber
-                440 watch riddle, cleared <strong>Kabir Verma&apos;s</strong>{" "}
-                name alongside <strong>Dr. Ankita Verma</strong>, and unmasked{" "}
-                <strong>Ashish Patel&apos;s</strong> deception.
+          <div className="relative z-10 pr-3 my-auto space-y-2.5 sm:space-y-3">
+            <div>
+              <div className="font-typewriter text-[10px] sm:text-xs uppercase tracking-[0.2em] text-purple-300 mb-0.5">
+                Collector&apos;s Edition Closing Blurb
+              </div>
+              <h2 className="font-cover-title font-bold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight drop-shadow-lg">
+                Picture Abhi Baaki Hai...
+              </h2>
+              <p className="font-epigraph italic text-sm sm:text-lg text-amber-200 mt-0.5">
+                “My charter flies to Mumbai at noon—don&apos;t keep your partner waiting.”
               </p>
-              <div className="pt-2 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-dossier text-slate-300">
-                <span>Cast: Ayush • Mahek • Mayank • Monica • Rohan • Meera</span>
-                <span className="px-2 py-0.5 rounded border border-purple-500/45 bg-slate-900/90 text-purple-300">
-                  ISBN 007-M-GENEVA
+            </div>
+
+            <div className="rounded-xl bg-[#0d1019]/90 backdrop-blur-md border border-slate-700/85 p-3 sm:p-3.5 space-y-2 shadow-xl">
+              <p className="font-novel-prose text-[11px] sm:text-xs text-slate-200 leading-relaxed">
+                Beneath stormy Lake Geneva, <strong>Ayush Kumar Patel</strong>{" "}
+                and royal envoy <strong>Rajkumari Prerna Verma</strong> braved
+                suppressed gunfire, a sniper ambush, and a 45-second cryogenic
+                trap. Aided by Ahmedabad master watchmaker{" "}
+                <strong>Vijay Kumar</strong>, they exposed courier Henri
+                Laurent&apos;s killer, shattered{" "}
+                <strong>Ashish Patel&apos;s</strong> Caliber 440 lie, and
+                cleared Kabir&apos;s name—only to find Viktor Malhotra&apos;s
+                trail waiting in Mumbai.
+              </p>
+              <div className="pt-2 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-[9.5px] sm:text-[10px] font-mono-dossier text-slate-300">
+                <span>
+                  Starring: Ayush • Prerna • Vijay Kumar • Mahek • Mayank • Monica • Meera
                 </span>
+                <span className="px-2 py-0.5 rounded border border-amber-400/40 bg-purple-950/70 text-amber-200">
+                  THRILLER • ACTION • ROMANCE
+                </span>
+              </div>
+            </div>
+
+            {/* Publisher Barcode & Collectors Spine Stamp */}
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-white/95 text-slate-900 px-3 py-2 border border-stone-300 shadow-md">
+              <div className="min-w-0">
+                <div className="font-mono-dossier text-[9px] font-bold uppercase tracking-wider text-purple-900">
+                  Meridian Crime Press • Geneva / Mumbai
+                </div>
+                <div className="font-mono-dossier text-[9.5px] font-bold tracking-widest text-slate-800">
+                  ISBN 978-0-07-MERIDIAN-1
+                </div>
+              </div>
+              <div className="flex items-end gap-[1.5px] h-7 shrink-0" aria-hidden="true">
+                {[3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 2, 1, 3, 2, 1].map(
+                  (w, bi) => (
+                    <span
+                      key={bi}
+                      className="bg-slate-900 inline-block h-full"
+                      style={{ width: `${w * 1.3}px` }}
+                    />
+                  )
+                )}
               </div>
             </div>
           </div>
 
-          <div className="relative z-10 pr-2 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-700/60">
-            <div className="inline-flex items-center gap-1.5 text-xs font-forensic-hud text-slate-200">
-              <ChevronLeft className="w-4 h-4 text-purple-400" />
-              <span>Click Cover to Reopen Book</span>
-            </div>
+          <div className="relative z-10 pr-3 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-700/60">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                goToSpread(0);
+                goToSpread(backCoverIdx - 1);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-forensic-hud font-semibold text-xs transition cursor-pointer shadow-lg"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600 text-slate-100 text-xs font-forensic-hud transition cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Front Cover
+              <ChevronLeft className="w-3.5 h-3.5 text-purple-400" />
+              Reopen Inside
             </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  playSceneAudio("backcover");
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600 text-slate-200 text-xs font-forensic-hud transition cursor-pointer"
+              >
+                <Volume2 className="w-3.5 h-3.5 text-purple-400" />
+                Outro Audio
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToSpread(0);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-forensic-hud font-semibold text-xs transition cursor-pointer shadow-lg"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Front Cover
+              </button>
+            </div>
           </div>
         </div>
       );
@@ -1282,6 +1350,86 @@ export default function StoryExperience({ data }: { data: StoryData }) {
       );
     }
 
+    if (page.kind === "prernaDossier") {
+      const partner = data.partnerProfile;
+      return (
+        <div className="relative z-10 h-full flex flex-col justify-between gap-2">
+          <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-typewriter uppercase tracking-wider opacity-80">
+            <span className={nightMode ? "text-amber-300 font-semibold" : "text-purple-800 font-bold"}>
+              Royal Patron &amp; Case Partner
+            </span>
+            <span>Page {pgStr}</span>
+          </div>
+
+          <div className="flex-1 flex flex-col justify-center gap-2.5">
+            <div
+              className={`rounded-xl border p-3 sm:p-3.5 ${
+                nightMode
+                  ? "bg-[#161a24]/92 border-amber-500/35"
+                  : "bg-white/95 border-purple-300 shadow-sm"
+              }`}
+            >
+              <div className="flex items-center gap-3 mb-2">
+                <SuspectAvatar id="prerna" name={partner?.name ?? "Rajkumari Prerna Verma"} />
+                <div className="min-w-0">
+                  <h2 className="font-chapter-heading font-bold text-lg sm:text-xl leading-tight">
+                    {partner?.name ?? "Rajkumari Prerna Verma"}
+                  </h2>
+                  <p
+                    className={`font-forensic-hud text-[10px] font-semibold uppercase tracking-wider mt-0.5 ${
+                      nightMode ? "text-amber-300" : "text-purple-700"
+                    }`}
+                  >
+                    {partner?.title ?? "Wealthy Royal Envoy"}
+                  </p>
+                  <p className="text-[10px] font-mono-dossier opacity-75 mt-0.5">
+                    {partner?.hometown ?? "Udaipur & Geneva"} •{" "}
+                    <strong>{partner?.diplomaticStatus ?? "Royal Patron"}</strong>
+                  </p>
+                </div>
+              </div>
+              <p className="font-novel-prose text-[11px] sm:text-xs leading-relaxed opacity-95">
+                {partner?.bio}
+              </p>
+              <div className="flex flex-wrap gap-1.5 mt-2.5">
+                {partner?.signatureAssets.map((asset, ai) => (
+                  <span
+                    key={ai}
+                    className={`px-2 py-0.5 rounded-md text-[9.5px] font-mono-dossier border ${
+                      nightMode
+                        ? "bg-purple-950/60 border-amber-400/40 text-amber-200"
+                        : "bg-purple-50 border-purple-300 text-purple-900"
+                    }`}
+                  >
+                    {asset}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative rounded-xl overflow-hidden comic-panel-frame bg-[#080a10] flex items-center gap-3 p-2">
+              <img
+                src="/images/comic-ch4-chase.jpg"
+                alt="Ayush and Prerna in a midnight speedboat pursuit on Lake Geneva"
+                className="w-32 sm:w-36 aspect-video rounded-lg object-cover shrink-0 border border-slate-600"
+              />
+              <div className="text-[10.5px] sm:text-xs font-forensic-hud text-slate-200 leading-snug">
+                <div className="text-amber-300 font-bold uppercase text-[9.5px] mb-0.5">
+                  Harbor Ambush • Under Fire
+                </div>
+                “My charter flies to Mumbai at noon—don&apos;t keep your partner
+                waiting, Mr. Patel.”
+              </div>
+            </div>
+          </div>
+
+          <div className="text-[10px] font-typewriter opacity-65">
+            Role: {partner?.specialty ?? "Diplomatic Access & Gem Forensics"}
+          </div>
+        </div>
+      );
+    }
+
     if (page.kind === "alliesList") {
       const group = data.supportingCast?.slice(page.start, page.end) ?? [];
       return (
@@ -1325,33 +1473,25 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               </div>
             ))}
             {page.showStakes && (
-              <div className="space-y-2">
-                <div className="relative mx-auto w-full max-w-[300px] aspect-video rounded-xl overflow-hidden comic-panel-frame bg-[#080a10]">
-                  <img
-                    src="/images/comic-ch4-chase.jpg"
-                    alt="Lake Geneva storm pursuit"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-1.5 left-2.5 right-2.5 text-[10px] font-forensic-hud text-slate-100 flex items-center justify-between">
-                    <span className="text-amber-300 font-bold uppercase">Geneva Midnight Pursuit</span>
-                    <span className="opacity-80">Case File 007-M</span>
-                  </div>
-                </div>
+              <div
+                className={`rounded-xl border p-3 text-[11px] sm:text-xs leading-relaxed ${
+                  nightMode
+                    ? "bg-purple-950/35 border-purple-500/40 text-slate-200"
+                    : "bg-purple-50 border-purple-300 text-stone-800"
+                }`}
+              >
                 <div
-                  className={`rounded-xl border p-2.5 text-[11px] leading-snug ${
-                    nightMode
-                      ? "bg-purple-950/35 border-purple-500/40 text-slate-200"
-                      : "bg-purple-50 border-purple-300 text-stone-800"
+                  className={`font-typewriter text-[10px] uppercase mb-1 ${
+                    nightMode ? "text-amber-300" : "text-purple-800"
                   }`}
                 >
-                  <strong className={nightMode ? "text-purple-300" : "text-purple-800"}>
-                    Why Midnight Matters:
-                  </strong>{" "}
-                  Three years after Kabir Verma was framed in Mumbai by Vikram
-                  Malhotra, Box 09 opens for the first time tonight—bringing
-                  allies and traitors under one stormy roof.
+                  Active Murder, Sniper &amp; Vault Hunt
                 </div>
+                Courier <strong>Henri Laurent</strong> lies dead in the lower
+                wing while Vikram Malhotra&apos;s hired guns stalk the dock. With
+                every door locked, <strong>Ayush</strong> and{" "}
+                <strong>Prerna Verma</strong> must decode Box 09 before midnight
+                turns fatal.
               </div>
             )}
           </div>
@@ -1825,15 +1965,34 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             <span className="font-cover-title font-bold text-xs sm:text-sm tracking-wider truncate">
               Midnight at Meridian
             </span>
-            <span
-              className={`hidden sm:inline-block font-forensic-hud text-[11px] border-l pl-2.5 truncate ${
+            <select
+              aria-label="Jump to book spread"
+              value={visibleSpreadIdx}
+              onChange={(e) => goToSpread(Number(e.target.value))}
+              className={`max-w-[155px] sm:max-w-[240px] font-forensic-hud text-[11px] border-l pl-2.5 pr-1 py-0.5 bg-transparent truncate cursor-pointer focus:outline-none ${
                 nightMode
-                  ? "text-amber-300/90 border-slate-700"
-                  : "text-purple-700 border-stone-300 font-medium"
+                  ? "text-amber-300/95 border-slate-700"
+                  : "text-purple-800 border-stone-300 font-semibold"
               }`}
             >
-              {currentSpread.label}
-            </span>
+              {spreads.map((sp, sIdx) => (
+                <option
+                  key={sp.id}
+                  value={sIdx}
+                  className={
+                    nightMode
+                      ? "bg-[#0e111a] text-slate-100"
+                      : "bg-white text-stone-900"
+                  }
+                >
+                  {sIdx === 0
+                    ? "Front Cover"
+                    : sIdx === backCoverIdx
+                    ? "Back Cover (Closing)"
+                    : `${sIdx}. ${sp.label}`}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">

@@ -2,9 +2,9 @@
   "meta": {
     "title": "MIDNIGHT AT MERIDIAN",
     "subtitle": "Case File 007-M: The Geneva Cipher",
-    "author": "An Action-Packed Crime, Mystery & Character Thriller",
-    "protagonist": "Ayush Kumar Patel — Independent Case Solver",
-    "readingLevel": "Five-Chapter Crime & Backstory Novel",
+    "author": "An Action-Packed Crime, Murder Mystery & Romance Thriller",
+    "protagonist": "Ayush Kumar Patel & Prerna Verma — Case Partners",
+    "readingLevel": "Five-Chapter Action, Murder & Romance Thriller",
     "inspiredBy": ["Sherlock Holmes", "007", "Mission: Impossible", "Money Heist", "Bollywood Thrillers"]
   },
   "protagonistProfile": {
@@ -13,36 +13,50 @@
     "title": "Independent Lock, Cipher & Forensic Investigator",
     "hometown": "Ahmedabad & Mumbai, India",
     "fatherName": "Vijay Kumar",
-    "specialty": "Mechanical Watch Timing, Thermal Clues & Caesar Ciphers",
-    "bio": "Raised beside his father Vijay Kumar—still tending his heritage watch bench in Ahmedabad—Ayush learned to read microscopic gear wear and human lies with equal precision. Whenever a complex antique mechanism stumps Ayush abroad, a midnight call back to Ahmedabad unlocks what forensics alone cannot.",
+    "specialty": "Mechanical Watch Timing, Ballistics & Caesar Ciphers",
+    "bio": "Raised beside his father Vijay Kumar—still tending his heritage watch bench in Ahmedabad—Ayush learned to read microscopic gear wear and human lies with equal precision. When complex Swiss mechanisms or masked killers corner him abroad, a midnight call back to Ahmedabad unlocks what forensics alone cannot.",
     "signatureGear": [
       "Vijay Kumar's Brass Pocket Watch",
       "68°C Steel Forensic Thermometer",
       "UV Penlight & Three-Ring Loupe"
     ]
   },
+  "partnerProfile": {
+    "id": "prerna",
+    "name": "Rajkumari Prerna Verma",
+    "title": "Wealthy Royal Envoy & Chair, Udaipur Suryagarh Trust",
+    "hometown": "Udaipur & Geneva",
+    "diplomaticStatus": "Sovereign Cultural Patron (Unrelated to Ankita Verma)",
+    "specialty": "Golconda Gem Authentication, Diplomatic Access & Cold-Nerve Strategy",
+    "bio": "Heir to one of Rajasthan's wealthiest royal estates and educated in Art Forensics at Oxford, Prerna Verma loaned the $40 million Golconda Star diamonds for the Geneva gala. Far from an ornament in emerald silk, she steps straight into sniper fire and cryogenic traps beside Ayush—unlocking restricted doors and quietly stealing his guarded heart.",
+    "signatureAssets": [
+      "Sovereign Gala Diplomatic Pass",
+      "Jaipur Diamond Refractive Ledger",
+      "Udaipur Crimson & Gold Signet Ribbon"
+    ]
+  },
   "caseBrief": {
     "location": "Meridian Sovereign Vault, 120m Beneath Lake Geneva",
-    "timeOfCrime": "11:42 PM — During the Winter Charity Gala",
+    "timeOfCrime": "11:42 PM — Murder, Sabotage & Gala Ambush",
     "storySetup": [
       {
         "question": "Why This Underwater Vault?",
-        "answer": "Carved 120 meters into solid granite beneath Lake Geneva so no tunnel can reach it—and cooled by icy lake water—the Meridian Sovereign Vault is Europe's 'Zero-Breach Fortress,' holding diplomatic secrets and royal heritage treasures behind a 14-ton titanium door."
+        "answer": "Carved 120 meters into solid granite beneath Lake Geneva so no tunnel can reach it—and cooled by icy lake water—the Meridian Sovereign Vault is Europe's 'Zero-Breach Fortress,' safeguarding royal heritage jewels and classified diplomatic drives behind 14-ton titanium doors."
       },
       {
         "question": "What Are We Doing Here Tonight?",
-        "answer": "Upstairs in the lakeside mansion, dignitaries gathered for the India–Switzerland Winter Charity Gala. At midnight, an international audit team was scheduled to unseal Safe Box 09 for the first time in three years—displaying $40 million in royal Golconda diamonds while auditing the sealed Project Chimera diplomatic escrow drive inside."
+        "answer": "Upstairs at the India–Switzerland Winter Charity Gala, Royal Patron Prerna Verma gathered diplomats for midnight's unsealing of Safe Box 09—displaying her Trust's $40M Golconda Star diamonds alongside the sealed Project Chimera diplomatic escrow drive."
       },
       {
-        "question": "Why Is Ayush Kumar Patel Here?",
-        "answer": "Vault Architect Dr. Ankita Verma—whose late brother Kabir secretly hid the Chimera proof inside Box 09 before being framed—suspected Vault Director Ashish Patel of altering audit logs. She flew Ayush (Kabir's childhood friend and an Ahmedabad watchmaker's son turned lock & cipher investigator) into Geneva for tonight's midnight unsealing."
+        "question": "Why Murder & Sabotage Strike Together?",
+        "answer": "Vault Architect Dr. Ankita Verma flew Ayush Kumar Patel in to audit suspicious tampering. Minutes after alarms wail, night courier Henri Laurent is found shot dead with a silenced round in the maintenance wing—sparking a deadly race for Ayush and Prerna."
       }
     ],
     "impossibleFacts": [
-      "The 14-ton titanium vault door never opened. Its security log shows ZERO entries.",
-      "The exterior crimson laser grid never broke once.",
-      "Safe Box 09 sits on a precision scale. The weight never changed from 1,600 grams.",
-      "Inside Box 09, $40 million in diamonds and the classified Project Chimera Red Drive are gone. In their place sit cheap cut glass (1,200g) and a smooth lead cylinder (400g)."
+      "The 14-ton titanium vault door never opened once—while outside, vault courier Henri Laurent lies murdered by a single suppressed shot.",
+      "The exterior crimson laser grid stayed unbroken, yet sniper glass shatters upstairs within minutes.",
+      "Safe Box 09 sits on a precision scale whose reading never budged from 1,600.0 grams.",
+      "Inside Box 09, Prerna's $40M Golconda diamonds and the Project Chimera Red Drive vanished—replaced by cut glass (1,200g) and lead (400g)."
     ],
     "cipherChallenge": {
       "etchedText": "J H Q H Y D   G R F N   I R X U",
@@ -54,30 +68,30 @@
     {
       "id": "ashish",
       "name": "Ashish Patel",
-      "role": "Vault Director — Debt-Ridden High-Roller",
-      "alibi": "Found slumped in the sealed control booth clutching his chest. Claims a masked attacker knocked him out at 11:39 PM while he drank espresso.",
-      "clue": "Watch crystal smashed at 11:39, yet his Caliber 440 midnight cam already slipped 0.3mm (only happens after 11:55 PM)—spotted live on call by Ayush's father Vijay Kumar."
+      "role": "Vault Director — Debt-Ridden Syndicate Pawn",
+      "alibi": "Found slumped in the sealed control booth clutching his chest. Claims armed raiders knocked him out at 11:39 PM while he drank espresso.",
+      "clue": "Watch crystal smashed at 11:39, yet his Caliber 440 midnight cam slipped 0.3mm (only occurs 11:55–12:05)—caught live on video by Vijay Kumar and Prerna's Udaipur insurance seal."
     },
     {
       "id": "mayank",
       "name": "Mayank Patel",
-      "role": "Chief of Security — Bitter Ex-Soldier",
-      "alibi": "Insists he patrolled the marble lobby all evening and claims someone cloned his encrypted keycard—hiding the crushing hospital debts he owes for his daughter.",
-      "clue": "Fine white ceiling gypsum dust clings to his left wool cuff and boot tread—from the sealed hatch high above the cooling shaft."
+      "role": "Chief of Security — Desperate Ex-Commando",
+      "alibi": "Swears he patrolled the marble lobby nonstop and blames cloned keycards for both the vault breach and the silenced murder downstairs.",
+      "clue": "Fine white ceiling gypsum dust clings to his left wool cuff and boot tread—directly matching the tampered hatch above the liquid-nitrogen pipe."
     },
     {
       "id": "mahek",
       "name": "Mahek Kapoor",
       "role": "Concert Violinist & Former Operative (Agent Rook)",
-      "alibi": "Shown on Camera Four by the north gala window at 11:42 PM in an emerald gown. Three years ago in Mumbai, she walked away from Ayush after Kabir Verma's framing.",
-      "clue": "In the 11:42 PM camera frame, the garden fountain outside is OFF—even though city timers turned it ON at 11:00 PM."
+      "alibi": "Shown on Camera Four at 11:42 PM in the north hall. Three years ago in Mumbai, she broke away from Ayush after Kabir's framing.",
+      "clue": "Behind her window frame, the marble courtyard fountain sits dry—even though city timers blast it ON at 11:00 PM."
     },
     {
       "id": "ankita",
       "name": "Dr. Ankita Verma",
       "role": "Vault Architect & Cryptographer",
-      "alibi": "Stepped out into the lakeside garden at 11:35 PM after clashing with Ashish over missing audits—determined to clear her late brother Kabir's stolen honor.",
-      "clue": "Red lakeside clay on her boots matches witnesses. She summoned Ayush in secret because he was Kabir's childhood friend."
+      "alibi": "Stepped into the lakeside garden at 11:35 PM after clashing with Ashish over missing logs—seeking justice for her late brother Kabir.",
+      "clue": "Wet lakeside clay on her boots matches witnesses, clearing her of both the shooting and the vault bypass."
     }
   ],
   "supportingCast": [
@@ -85,71 +99,79 @@
       "id": "vijay",
       "name": "Vijay Kumar",
       "relation": "Ayush's Father — Master Watchmaker (Ahmedabad)",
-      "backstory": "Still working beneath his brass lamp in Ahmedabad's old city after forty years. When an antique Swiss Caliber 440 stumps Ayush at midnight in Geneva, Vijay Kumar diagnoses the hidden midnight cam over a live macro video call."
+      "backstory": "Still working beneath his brass lamp after forty years. When Ashish's vintage Swiss Caliber 440 stumps Ayush under pressure, Vijay diagnoses its midnight tension claw live from Ahmedabad."
     },
     {
       "id": "rohan",
       "name": "Rohan Deshmukh",
       "relation": "Ayush's Tech Partner in Mumbai",
-      "backstory": "A sarcastic cyber-analyst working from a rain-streaked Bandra apartment. Feeds Ayush satellite thermal maps and municipal server logs over an encrypted voice line."
+      "backstory": "Hacks municipal fountains, satellite thermal trails, and rogue sniper radios over a storm-broken encrypted link from Bandra."
     },
     {
       "id": "kabir",
       "name": "Kabir Verma",
       "relation": "Ankita's Late Brother & Ayush's Old Friend",
-      "backstory": "A brilliant cryptographer framed by arms broker Vikram Malhotra three years ago in Mumbai. His death tore Ayush and Mahek onto opposite sides of the law."
+      "backstory": "A brilliant cryptographer framed by arms broker Vikram Malhotra three years ago in Mumbai—setting this entire deadly night in motion."
+    },
+    {
+      "id": "prerna",
+      "name": "Rajkumari Prerna Verma",
+      "relation": "Wealthy Royal Cultural Envoy (Udaipur Trust)",
+      "backstory": "Loaned the $40M Golconda diamonds. Unlocks restricted diplomatic wings, fights beside Ayush under sniper fire and cryogenic sabotage, and sparks an undeniable bond."
     },
     {
       "id": "monica",
       "name": "Inspector Monica Rao",
       "relation": "Interpol / Geneva Task Force Lead",
-      "backstory": "Tenacious, disciplined, and skeptical of rogue detectives—yet she respects Ayush's instincts enough to lock down Meridian Vault on his word alone."
+      "backstory": "Commands Meridian's lockdown after courier Henri Laurent's murder—initially skeptical of rogue detectives until Ayush and Prerna crack every lie."
     },
     {
       "id": "meera",
       "name": "Meera Iyer",
       "relation": "Senior Vault Auditor & Gala Hostess",
-      "backstory": "Quietly uncovered Ashish Patel's hidden Monaco gambling losses and slipped Ayush the guest ledger, risking her own career inside Meridian."
+      "backstory": "Risked her career smuggling out Ashish Patel's $12M Monaco debt sheet just minutes before gunfire echoed below the marble ballroom."
     }
   ],
   "chapters": [
     {
       "number": 1,
-      "title": "The Watchmaker's Son",
+      "title": "Blood, Glass & Royal Diamonds",
       "scene3d": "vault",
-      "gapQuote": "Every broken watch remembers the hand that wound it—and every past wounds the present.",
+      "gapQuote": "Every broken watch remembers the hand that wound it—and every locked vault hides a fresher crime.",
       "paragraphs": [
-        "In a narrow lane in Ahmedabad smelling of rain and machine oil, master watchmaker Vijay Kumar still keeps his brass bench lamp burning past midnight. When his son Ayush Kumar Patel left home to investigate impossible crimes, Vijay tucked a battered brass pocket watch into Ayush's palm. 'Call me anytime you meet a Swiss movement smarter than your pride, beta,' Vijay smiled, adjusting his loupe. 'People panic and tell lies. Gears only tell the truth.'",
-        "Now, at 12:08 AM, thunder cracked across Lake Geneva as Ayush's black speedboat slammed against the Meridian pier. He had flown from India to Geneva as Dr. Ankita Verma's private security observer for tonight's India–Switzerland Winter Charity Gala—a diplomatic showcase scheduled to unseal Safe Box 09 at midnight. Rain plastered Ayush's hair across his forehead as his earpiece crackled from Mumbai. 'Tell me you're wearing a coat, boss,' warned his tech partner Rohan Deshmukh over the storm static. 'Ankita just triggered a level-four vault alert!' Inside Box 09 sat two priceless deposits: forty million in royal Golconda charity diamonds, and the sealed Project Chimera Red Drive—the very evidence Ankita's late brother Kabir had hidden there three years ago to prove arms broker Vikram Malhotra framed him.",
-        "Carved 120 meters into granite beneath the lake so freezing water could cool its vaults and no tunnel could ever reach it, Meridian was famous as a zero-breach fortress. Twenty meters below the gala ballroom, Inspector Monica Rao stood sternly beside crimson crime-scene tape while twenty armed guards stared at an empty safe. Waiting by the marble steps was Senior Auditor Meera Iyer, sent to oversee tonight's midnight exhibition audit, clutching a trembling ledger. 'Thank God you were already in Geneva, Ayush,' Meera whispered, slipping him a folded sheet. 'Ashish Patel lost twelve million in Monaco last month. I didn't dare show anyone else.'",
-        "Inside the shattered glass control booth, Vault Director Ashish Patel lay slumped across his desk behind an ice pack, groaning loudly. Beside his elbow steamed a porcelain espresso cup; near his shoe lay a luxury Swiss watch with shattered sapphire glass. As Ayush knelt, Ashish grabbed his sleeve with clammy fingers. 'She didn't come for the diamonds, Ayush!' Ashish rasped, eyes darting nervously toward the ceiling. 'Find the Red Drive before they bury all of us!'",
-        "Ayush opened his leather forensic kit. Step one: his slim steel thermometer dipped into the espresso—68 degrees Celsius. Step two: he examined Ashish's smashed Swiss Caliber 440 watch, hands frozen at 11:39 PM. Beneath the shattered glass, the enamel number 14 sat tilted by barely 0.3 millimeters—too tiny to tell whether impact shock or midnight cycling moved it. Uncertain, Ayush sealed the watch into evidence.",
-        "At Safe Box 09, the pressure scale glowed steady green: 1,600.0 grams. Inside rested a velvet pouch of shiny white stones, a heavy palm-sized lead cylinder, and a small brass-and-titanium disc with three rotating rings. Just then, a dark silhouette bolted across the upper catwalk and slammed an iron stairwell door shut! 'Rohan, lock down the east staircase cameras!' Ayush barked into his comms as Meera gasped.",
-        "Instead of chasing a decoy in the dark, Ayush dropped one white stone from the pouch into a glass vial of plain water. It turned cloudy and dull—cheap cut glass, not real diamonds. Then he swept his UV penlight across the smooth lead cylinder. Twelve freshly scratched letters stared back like an old ghost's challenge: J H Q H Y D   G R F N   I R X U."
+        "In a narrow lane in Ahmedabad smelling of rain and watch oil, Vijay Kumar still keeps his brass bench lamp lit past midnight. When Ayush Kumar Patel packed for Geneva, Vijay pressed a battered brass pocket watch into his palm. 'Call me anytime a Swiss gear outsmarts your pride, beta,' Vijay smiled through his loupe. 'People panic and spill lies. Steel gears only tell the truth.'",
+        "At 12:08 AM, thunder tore across Lake Geneva as Ayush's speedboat slammed against Meridian's granite pier. Waiting beneath the storm canopy beside Senior Auditor Meera Iyer stood tonight's wealthiest patron—Rajkumari Prerna Verma of the Udaipur Suryagarh Trust, sharp-eyed in a sapphire velvet cloak. 'Inspector Rao sealed the vault,' Prerna said briskly, flashing her sovereign diplomatic pass past stunned guards. 'My family's forty-million-dollar Golconda diamonds sit inside Box 09 alongside Kabir's Project Chimera Red Drive—and nobody locks me out.'",
+        "Twenty meters below ground, crimson crime-scene tape stretched across more than a robbery. Just off the service wing, night courier Henri Laurent lay slumped behind a steel pillar—killed moments earlier by a single suppressed gunshot, a half-burned blackmail ledger still smoking beside his gloved hand. 'Vikram Malhotra sent a cleaner inside this gala,' Rohan Deshmukh hissed into Ayush's earpiece from Mumbai. 'Watch your back—the killer hasn't left the building!'",
+        "Ayush dropped beside Laurent's body while Prerna knelt fearlessly across from him without flinching at the dark blood on marble. 'Wait,' Prerna murmured, slipping a slim Jaipur optical penlight from her evening clutch to illuminate a brass cufflink wedged near Laurent's boot. 'That isn't vault staff steel—and whoever shot him cut the east camera relay less than four minutes ago.' Ayush met her steady gaze over the evidence tray, quietly struck by how cool a royal patron stayed with a killer still prowling the dark.",
+        "Inside the shattered glass control booth, Vault Director Ashish Patel groaned behind an ice pack beside a steaming porcelain espresso cup and a luxury Swiss watch smashed at 11:39 PM. Ayush plunged his steel thermometer into the coffee—68 degrees Celsius—then froze staring at the Caliber 440 dial through his loupe: the enamel 14 sat tilted by 0.3 millimeters, too faint to prove tampering without Vijay's bench eye.",
+        "At Safe Box 09, the pressure scale held steady at 1,600.0 grams. Prerna unlocked her leather gem dossier as Ayush dropped one sparkling stone from the velvet pouch into plain distilled water. Under his UV lamp, the stone turned cloudy and dull within two seconds. 'Cheap leaded crystal!' Prerna whispered tightly, checking her Udaipur refractive seal. 'Those aren't Golconda diamonds—and my Jaipur micro-scale was tampered months ago!'",
+        "Just as Ayush swept his UV beam across the 400-gram lead cylinder beside the decoy stones, boots sprinted across the upper steel catwalk—followed by two silenced pistol cracks that shattered floodlights overhead! Ayush shoved Prerna cleanly behind a titanium pillar, shielding her shoulders as sparks rained down and iron stairs slammed shut.",
+        "Chest heaving in the strobe-lit dark, Ayush steadied Prerna's arm until gunfire faded toward the gala stairs, noticing only then how fiercely she still gripped his lapel. Holding his UV torch over the scratched lead counterweight, twelve glowing cipher letters dared him forward: J H Q H Y D   G R F N   I R X U."
       ],
       "vocab": [
-        { "word": "Encrypted", "meaning": "Turned into secret code so outsiders cannot read it." },
-        { "word": "Thermometer", "meaning": "A tool used to measure how hot or cold something is." },
+        { "word": "Suppressed", "meaning": "Muffled by a silencer so a gunshot makes only a soft hiss or crack." },
+        { "word": "Refractive", "meaning": "Describing how light bends through real diamonds versus cheap cut glass." },
         { "word": "Counterweight", "meaning": "An equal weight used to balance something else so a scale does not change." }
       ]
     },
     {
       "number": 2,
-      "title": "Ghosts of Mumbai",
+      "title": "Crosshairs in the Library",
       "scene3d": "desk",
-      "gapQuote": "Old wounds do not heal in the dark—they wait for lightning to show who held the knife.",
+      "gapQuote": "Bullets can shatter oak and glass—but panic always fractures a liar's story first.",
       "paragraphs": [
-        "Upstairs in the oak library, thunder shook the tall arched windows while Inspector Monica Rao guarded the double doors. Meera Iyer sat quietly near the hearth beside Dr. Ankita Verma, whose hands trembled over a crumpled photograph of her late brother Kabir. Three years ago in Mumbai, corrupt arms broker Vikram Malhotra had framed Kabir for treason—and when the courts stalled, Kabir died in custody. That night had broken Ayush's faith in the system, and turned his brilliant partner Mahek Kapoor into a ghost.",
-        "Ashish Patel dabbed sweat from his brow, performing grief for everyone in the room. 'I swear to you, Monica!' he cried. 'I poured my coffee at 11:35. Four minutes later, the lights died! Someone hit me from behind and emptied forty million in diamonds plus the Chimera drive!' In the shadows, Chief of Security Mayank Patel stood rigidly in his medal-pinned uniform, jaw clenched. After twenty years of loyal service while his young daughter fought a costly illness in Delhi, Mayank looked like a man ready to snap.",
-        "'Nobody walked past my lobby post!' Mayank barked at Ayush, one scarred hand resting near his holster. 'My badge log is spotless!' Across the roaring fireplace, concert violinist Mahek Kapoor rose gracefully in an emerald silk dress, drawing two slender fingers across the air like a bow over strings. Her eyes met Ayush's—carrying three years of unspoken betrayal, fierce pride, and something dangerously close to regret. 'You still suspect the loudest shadow in the room, Ayush,' she murmured smoothly. 'I was by the north window at 11:42. Check Camera Four.'",
-        "'Three years since Bandra, Mahek, and you still speak in riddles,' Ayush said softly, his voice carrying only to her before he turned to the console. 'Rohan, sync Geneva municipal water timers to my screen.' In his ear, Rohan whistled: 'Already done, boss—watch the courtyard.' Ayush pulled up Camera Four at 11:42 PM. There stood Mahek smiling with champagne by the tall glass terrace doors.",
-        "Everyone breathed out—until Ayush slammed the freeze-frame key and zoomed 400 percent into the dark window glass behind Mahek's shoulder. Ankita leaned forward, gripping the chair arm in shock.",
-        "'Look at the marble fountain in the courtyard!' Ayush snapped, pointing to the dry stone basin. 'Bone-dry! Yet Rohan just confirmed Geneva's city timer blasts that fountain ON every night from 11:00 PM until midnight! That feed isn't live—you hacked the server and looped rehearsal footage recorded at 10:25 PM!'",
-        "Mahek's eyes flashed with dark amusement—she didn't even deny it. Before Monica's officers could close in, Ayush spun and dropped to one knee beside Chief Mayank Patel, gripping the man's ankle before he could step back. Clinging to his rubber boot tread and left wool cuff sat fine white gypsum ceiling dust. Mayank didn't reach for his gun—instead, his proud shoulders slumped in silent defeat as tears stung his eyes. 'My daughter needed surgery in Zurich, Ayush,' Mayank whispered brokenly. 'She told me nobody would get hurt.'"
+        "Upstairs in the oak library, armed Interpol officers locked every corridor while Inspector Monica Rao stood grimly beside Courier Laurent's stolen keycard. Meera Iyer huddled near the fireplace with Dr. Ankita Verma, who gripped a faded photo of her late brother Kabir—framed by Vikram Malhotra three years ago in Mumbai before Mahek Kapoor vanished from Ayush's life.",
+        "Ashish Patel mopped sweat from his neck, pointing toward Prerna with theatrical outrage. 'Your Highness, terrorists shot poor Laurent outside the vault and knocked me cold at 11:39!' Prerna didn't blink. Opening her encrypted tablet, she projected her Udaipur private charter manifest directly onto the hearth wall. 'Spare the theatre, Ashish. Your courier signed off an unscheduled Zurich cargo transfer using my forged Trust crest at 9:40 PM.'",
+        "Across the room, Chief Mayank Patel stood stone-faced, scarred hand twitching over his holster while crushing clinic bills weighed heavily on his pride. Beside the grand piano, concert violinist Mahek Kapoor rose smoothly in emerald silk—her dark eyes locking first onto Ayush, then glancing sharply toward Prerna standing effortlessly at his shoulder. 'You found a royal shadow quickly, Ayush,' Mahek murmured smoothly. 'I never left the north terrace at 11:42. Ask Camera Four.'",
+        "Suddenly, a pinpoint crimson laser dot sliced through the frosted terrace glass straight toward Prerna's temple! 'DOWN!' Ayush roared, hooking an arm around Prerna's waist and tackling her behind the heavy oak reading desk a split second before high-velocity sniper fire blew the tall arched windows inward!",
+        "Splinters and ice rained across their backs as Inspector Monica returned suppression fire toward the dark boatyard trees. Under the overturned oak bench, barely an inch separated Ayush and Prerna as glass settled on her hair. Breathless and bruised, she brushed soot from his cheek with trembling fingertips. 'Fast reflexes for a watchmaker's son,' she whispered weakly against his shoulder. 'Remind me to double your retainer if we survive midnight.'",
+        "'Stay low beside Monica,' Ayush muttered—his heart hammering louder than the thunderstorm as their hands reluctantly parted. He scrambled straight to the security terminal while Rohan shouted through static: 'Boss, that sniper radio bounced off Dock Four—and Geneva's municipal water grid just uploaded!'",
+        "Ayush froze Camera Four at 11:42 PM and zoomed 400 percent into the terrace glass behind Mahek's emerald gown. While Ankita gasped, Ayush stabbed the bone-dry stone fountain on screen: 'Geneva turns that courtyard fountain ON at 11:00 PM nightly! You looped 10:25 rehearsal footage, Mahek—while sending your accomplice upstairs!'",
+        "Mahek smiled coldly without denying a word—yet before officers grabbed her, Ayush dropped and seized Chief Mayank Patel's boot ankle. White ceiling gypsum dust coated his rubber tread and sleeve. Mayank sagged into a chair, whispering brokenly of his daughter's surgery—unaware a syndicate assassin outside was still hunting both the Red Drive and its witnesses."
       ],
       "vocab": [
         { "word": "Alibi", "meaning": "Proof that a person was somewhere else when a crime happened." },
-        { "word": "Video loop", "meaning": "A short recorded video played again and again to trick viewers." },
+        { "word": "Suppression", "meaning": "Heavy return fire aimed to force a hidden sniper or gunman back into cover." },
         { "word": "Gypsum", "meaning": "A soft white mineral powder often used inside wall and ceiling boards." }
       ]
     },
@@ -157,60 +179,61 @@
       "number": 3,
       "title": "Forty-Five Seconds to Freeze",
       "scene3d": "shaft",
-      "gapQuote": "When the walls close in, a detective fights both the trap—and the guilt he carries.",
+      "gapQuote": "When freezing iron seals the room, courage is choosing not to let go of each other's hands.",
       "paragraphs": [
-        "Leaving Monica Rao and Meera Iyer guarding the shaken suspects upstairs, Ayush raced back down to the silent vault corridor with Rohan live in his earpiece. 'Careful down there, Ayush,' Rohan warned softly. 'Ankita just told me who built the auxiliary override—and why Vikram Malhotra's people want the Chimera drive buried tonight.' Ayush rolled a steel ladder under the ceiling tiles and jammed his crowbar beneath a crooked panel. Freezing mist spilled over his face.",
-        "Above the titanium vault ran an eighteen-centimeter stainless-steel pipe carrying liquid nitrogen straight above Safe Box 09. Ayush shone his UV torch inside: fresh silver scratches lined the rim where a carbon-fiber winch cable had lowered a silent magnetic micro-crawler during the 11:40 PM fireworks—timed to mask the hum.",
-        "Suddenly, a hidden relay snapped—and every corridor lamp went pitch-black! Crimson and violet emergency strobes flooded the steel walls as sirens roared: 'UNAUTHORIZED ACCESS. BLAST DOORS SEALING. OXYGEN PURGE IN FORTY-FIVE SECONDS!'",
-        "Two four-ton steel blast doors thundered downward at both ends of the hall. Ayush sprinted and dived—missing the gap by inches as steel slammed into stone! In his ear, Rohan shouted in panic: 'Ayush! Someone's jamming my override from inside the mansion! Thirty-five seconds! Answer me!' Static chewed up the signal as frost crept rapidly across the glass booth.",
-        "Ayush pressed his back against the freezing wall, his chest tight—not just from thinning air, but from the memory of losing Kabir three years ago. Not tonight. Never again. He pulled Vijay Kumar's brass pocket watch beside the three-ring Cipher Disc and slapped the lead cylinder onto the ledge: J H Q H Y D   G R F N   I R X U. His father's calm voice steadied his shaking fingers: When the mainspring tightens, Ayush, don't break—breathe and listen.",
-        "Twenty seconds! Liquid nitrogen hissed violently from a cracked valve, stinging his knuckles as he spun the inner brass ring three steps East—aligning D beneath A. Letter by letter, the code snapped into clear English: G-E-N-E-V-A   D-O-C-K   F-O-U-R. Not a door password—a secret pickup pier where Mahek was waiting!",
-        "Ten seconds left! Oxygen alarms shrieked louder as Ayush hurled his steel flashlight at the nitrogen valve's thermal sensor—shattering the glass housing—and ripped the live sensor wire clean out with frostbitten hands! Fooled into detecting lethal fire heat, emergency safety overrides blasted the four-ton blast doors straight back open as Ayush rolled gasping into the stairwell, Rohan's voice roaring back in celebration."
+        "Leaving Monica securing the bruised library, Ayush dashed back toward the sub-level vault—only to hear rapid heels clicking right behind him on the granite stairs. 'Prerna, there is an active shooter on this floor!' Ayush snapped, turning back. Prerna held up a compact diplomatic stun baton and sapphire flashlight without slowing. 'My diamonds are missing, Laurent died outside your vault, and you think I am sipping tea upstairs, Mr. Patel? Keep moving.'",
+        "Under the cracked ceiling tiles above Box 09, Ayush jammed his crowbar upward, revealing an eighteen-centimeter stainless-steel pipe carrying liquid nitrogen straight over the vault roof. Fresh carbon-fiber scratches glinted inside the shaft—proof Mahek's magnetic micro-crawler had bypassed every door during the 11:40 PM fireworks.",
+        "Without warning, heavy magnetic relays snapped dead! Crimson and violet emergency lights strobed down the tunnel while loudspeakers boomed: 'BREACH DETECTED. BLAST DOORS SEALING. OXYGEN PURGE IN FORTY-FIVE SECONDS!' Through reinforced glass, two masked syndicate mercenaries appeared outside with portable thermite torches—welding the hallway exit shut to bury them both alive!",
+        "Four-ton titanium doors crashed downward at both ends! Ayush dove across the line pulling Prerna inside behind him—steel grazing the heel of his boot as the locks slammed shut! Rohan screamed in his earpiece until jamming noise swallowed the signal: 'Ayush! They're cutting the oxygen line—thirty-five seconds!'",
+        "Freezing white nitrogen vapor spilled from a ruptured ceiling gasket as frost crept over the viewport. Prerna leaned beside Ayush against the icy steel door, slipping off her cashmere wrap to shield his bleeding knuckles while aiming her bright torch over Vijay Kumar's pocket watch and the three-ring Cipher Disc. 'Tell me what to align, Ayush,' she urged steadily, though her teeth chattered violently.",
+        "'Wait—look at my hands shaking,' Ayush muttered darkly, haunted by failing Kabir three years ago. Prerna cupped his frozen fingers firmly between both of hers, refusing to let him pull away until his breathing slowed. 'I didn't come down these stairs because of diamonds,' she said softly through the siren glare, eyes locked to his. 'Solve the ring, Ayush. I am not losing you in the dark.'",
+        "Twenty seconds! Guided by her steady light—and his father Vijay's rule to listen when mainsprings tighten—Ayush rotated the inner brass disc three steps East, snapping D beneath A: G-E-N-E-V-A   D-O-C-K   F-O-U-R. Not a lock code—an extraction pier where gunfire waited!",
+        "Eight seconds left! Oxygen alarms shrieked at lethal pitch as Ayush smashed the nitrogen thermal sensor glass with his crowbar and tore the live copper lead clean with frozen hands—while Prerna kicked the secondary release lever! Tricked into sensing a furnace fire, emergency safeties blew the four-ton blast doors open, throwing both of them gasping through blinding mist right past the stunned welders!"
       ],
       "vocab": [
-        { "word": "Auxiliary", "meaning": "Extra or backup equipment used when the main system fails." },
+        { "word": "Thermite", "meaning": "An extreme heat mixture used to cut or weld heavy steel doors rapidly." },
         { "word": "Purge", "meaning": "To empty out air or gas quickly from a closed room." },
         { "word": "Override", "meaning": "A manual switch that takes control away from an automatic computer." }
       ]
     },
     {
       "number": 4,
-      "title": "Rain Over Old Wounds",
+      "title": "Gunfire on Geneva Dock Four",
       "scene3d": "cipher",
-      "gapQuote": "Two allies broken by one betrayal meet again where the storm hits the water.",
+      "gapQuote": "Where bullets strike dark water, trust becomes stronger than steel armor.",
       "paragraphs": [
-        "Ayush tore across the stormy waves in the speedboat while Rohan guided him by thermal satellite to Geneva Dock Four. At 12:38 AM, he leapt onto the slick wooden pier. Behind the boathouse, an underground cooling outflow pipe roared into the black lake—and a sleek black waterproof torpedo capsule bobbed against the pilings.",
-        "Under the flickering yellow dock lamp, Mahek Kapoor knelt beside an idling getaway skiff, turning a slim silver key in the capsule latch. Ayush stepped out of the curtain of rain, water streaming down his bruised hands, blocking the pier exit.",
-        "'Leave the capsule, Mahek,' Ayush called out—less anger in his voice than three years of aching history. 'We used to fight on the same side. Why run like a thief in the dark?'",
-        "Mahek slowly stood up, kicking the getaway boat loose into the fog so she had nowhere left to flee. Her wet hair framed fierce, glistening eyes. 'Because your neat rulebook let Vikram Malhotra walk free after Kabir died, Ayush!' she shot back, voice trembling over the thunder. 'You played by the law while innocent people burned. Sixty-three seconds from a locked nitrogen tomb to my pier—I left that cipher because I knew only you were stubborn enough to hear the whole truth!'",
-        "'You looped Camera Four from 10:25,' Ayush said softly, stepping closer until only rain separated them. 'You offered Chief Mayank money for his daughter's surgery so he'd open the ceiling shaft. Your crawler swapped the 400-gram Red Drive for lead so Box 09's scale stayed at sixteen hundred grams—and flushed it down the lake pipe to Dock Four.'",
-        "'And not one guard bled,' Mahek whispered, tossing the waterproof capsule to his boots. 'Before Monica's sirens reach this pier, open it, Ayush. Ask yourself why Ashish Patel panicked at midnight.'",
-        "Ayush popped the titanium latch. Inside glowed the crimson Red Drive—dry and packed with encrypted bank transfers proving Vikram Malhotra framed Kabir Verma years ago. Beside it rested a folded cream note in Mahek's sharp handwriting: 'Check the stones in Box 09. And tell Ankita her brother can finally rest.'",
-        "Twin police cruisers screeched onto the pier, floodlights cutting through the mist as Inspector Monica Rao jumped out with Dr. Ankita Verma right behind her. Mahek raised both hands willingly, looking straight at Ankita with quiet peace. 'I stole blood-money files to clear Kabir's name, Detective,' Mahek told Ayush calmly. 'I didn't touch a single diamond—someone robbed that safe six months ago and used my storm to hide his sin!'"
+        "Bursting out of Meridian's lower boathouse, Ayush vaulted straight into the harbor launch—and Prerna leapt cleanly beside the throttle console before he could protest. While Rohan routed them by thermal satellite through six-foot storm swells toward Dock Four, a roaring black syndicate gunboat sliced out of the fog straight on their port flank!",
+        "Automatic rounds splintered wooden pilings around Dock Four at 12:38 AM! Beneath the yellow pier lamp, Mahek Kapoor dropped flat beside the idling cooling pipe as two masked hitmen from Malhotra's crew rushed the wooden dock to seize the torpedo capsule—and finish Henri Laurent's partner on the spot!",
+        "'Light them up, Prerna!' Ayush yelled, grabbing a six-foot steel boathook as she wrenched the helm hard to starboard! With cold nerve, Prerna slammed the launch's twin high-beam halogen spotlights straight into the gunmen's night-vision goggles—spinning the heavy stern broadside against the dock pilings so Ayush could vault cleanly across into combat!",
+        "Water exploded around Ayush's boots as he swept the first gunman's legs clean with the steel boathook, slammed the rifle stock down into black waves, and hurled the second shooter hard against the corrugated boathouse wall! Inside the launch cockpit, Prerna fired an emergency marine flare straight across the getaway rib's bow, forcing the remaining syndicate pilot to veer wildly back into blinding fog!",
+        "Shaking rain from her wet hair, Prerna jumped onto the slick pier just as a breaking swell jolted the wooden planks—sliding straight toward the icy drop before Ayush caught her cleanly around the waist, pulling her flush against his damp jacket. For one electric heartbeat beneath the flickering amber lantern, neither moved away as sirens began screaming across the coastal road.",
+        "'You fight like an old palace guard, Princess,' Ayush breathed softly against the storm wind, refusing to loosen his hold until her boots steadied. Prerna smiled faintly, sliding one cold hand over his soaked collar: 'And you drive worse than your cipher timing, Detective. Go settle ghosts with Mahek before Interpol arrives.'",
+        "Behind the pier bollard, Mahek raised trembling hands—kicking the torpedo capsule over toward Ayush without reaching for her hidden sidearm. 'Malhotra's hitmen killed courier Laurent because he tried selling the real auction logs to me,' Mahek rasped grimly. 'Open Box 09's Red Drive—Kabir is cleared inside! And ask your royal guest why Ashish's diamond ledger carries forged Jaipur stamps!'",
+        "Interpol cruisers screeched onto the stone breakwater as Monica Rao and Ankita ran down the pier in floodlights. Mahek surrendered peacefully—while Prerna tucked Box 09's crimson Red Drive beside her Udaipur insurance file, murmuring quietly to Ayush: 'Two crimes tonight, Detective. Now come help me tear Ashish Patel's final lie apart.'"
       ],
       "vocab": [
-        { "word": "Pawn", "meaning": "A person used by someone smarter to do part of a plan without knowing the whole truth." },
+        { "word": "Port Flank", "meaning": "The left side of a boat or ship when facing forward toward the bow." },
         { "word": "Outflow", "meaning": "A pipe where water or liquid leaves a building into a river or lake." },
         { "word": "Operative", "meaning": "A trained secret agent who carries out special missions." }
       ]
     },
     {
       "number": 5,
-      "title": "Midnight's Confession",
+      "title": "The Crown, the Gear & Mumbai",
       "scene3d": "vault",
-      "gapQuote": "Truth does not just lock up the guilty—it sets the broken free.",
+      "gapQuote": "Justice frees the innocent—and sometimes hands a lonely detective someone worth fighting beside.",
       "paragraphs": [
-        "At 1:15 AM, the Meridian library grew dead silent as Inspector Monica Rao stood beside Meera Iyer's audit ledger. Ayush Kumar Patel placed four pieces of evidence gently onto the mahogany table: the porcelain espresso cup, the smashed Swiss watch, the cloudy glass stones, and the heavy lead cylinder.",
-        "'Two separate stories collided tonight,' Ayush said softly, glancing toward Dr. Ankita Verma. 'First came an extraction for justice. Agent Rook—Mahek Kapoor—used Mayank Patel's desperation for his daughter's medical care to lift the Red Drive from Box 09. That drive holds Vikram Malhotra's hidden records—the final proof that Kabir Verma was framed.' Ankita pressed both hands over her mouth, tears spilling down her cheeks as Ayush laid the crimson drive beside Kabir's photograph.",
-        "Chief Mayank Patel bowed his head quietly as Monica's officers placed cuffs on his wrists. 'Look after my daughter's clinic bill, Inspector,' Mayank murmured brokenly. Meera Iyer stepped forward gently: 'The Meridian board's emergency fund will cover her surgery, Chief. You made a terrible choice—not out of greed.'",
-        "'And then came the second crime—a desperate lie,' Ayush said, turning toward Ashish Patel. Ashish chuckled nervously: 'An insulated thermos keeps espresso at sixty-eight degrees for an hour, Inspector! And my watch glass shattered at 11:39!' Monica frowned at Ayush: 'If the watch stops at 11:39 and you can't rule out a thermos, Ayush, I cannot hold Ashish Patel tonight!'",
-        "Silence crushed the library as Ashish smoothed his lapel to walk out free. Staring at the 0.3-millimeter scratch inside the antique Geneva Caliber 440, Ayush hit a wall—could impact shock alone jar a date disc? Swallowing his pride, Ayush tapped his satellite link to Ahmedabad (`5:45 AM IST`) and held his macro lens over the smashed dial. 'Papa, I need your eyes on a vintage Swiss movement—fast!'",
-        "Over the speaker, Vijay Kumar's calm, seasoned voice steadied the entire room: 'Zoom behind the three, beta! That is a slow-drag Caliber 440, NOT a quick-jump caliber! Look at the midnight tension claw beside 14—it ONLY engages to drag the enamel plate between 11:55 PM and 12:05 AM, locking tight the instant the glass shatters! Someone wound those hands backward AFTER midnight!'",
-        "Ashish bolted violently for the terrace doors—only for Ayush to hook a chair across his path while Monica's officers pinned him down! 'Six months ago you sold the diamonds to pay Malhotra's syndicate and swapped in cut glass,' Ayush said evenly. 'You faked 11:39 with a thermal flask and a screwdriver—never realizing my father in Ahmedabad knows every gear inside a Caliber 440!'",
-        "Rain eased into soft silver mist over Lake Geneva. Ankita gripped Ayush's bruised hand in quiet gratitude as Rohan cheered loudly in his earpiece: 'Boss, Kabir's name is officially cleared on Interpol's morning wire!' Suddenly, Monica's radio crackled—cruiser three outside stood empty, its door swung wide open with a single white jasmine flower resting on the leather seat. Across Ayush's phone glowed one final message from Mahek: 'Kabir is free, Ankita is safe, and Malhotra is still out there. Picture abhi baaki hai, Ayush—meet me in Mumbai.'"
+        "At 1:15 AM, every eye in Meridian's scarred oak library fixed upon the mahogany table where Ayush laid four relics beside Prerna's diplomatic diamond dossier: the 68°C espresso cup, the cracked Swiss watch, cloudy cut glass, and the 400-gram lead counterweight.",
+        "'Tonight's gunfire had two authors,' Ayush announced calmly, passing the crimson Red Drive to weeping Dr. Ankita Verma while Interpol verified courier Laurent's ballistic link to Vikram Malhotra's hit team. 'Agent Rook—Mahek Kapoor—used Chief Mayank Patel's clinic desperation to extract Kabir's proof. Not a single diamond left Box 09 tonight.' Wait—Monica frowned—'then who murdered Laurent and looted forty million in royal jewels?'",
+        "Ashish Patel chuckled smoothly, straightening his silk tie toward the library door. 'A thermal flask keeps espresso hot at sixty-eight degrees for hours, Inspector! And you cannot prove Laurent didn't betray a smuggling ring while my watch smashed at 11:39!' Wait—Monica hesitated sharply: 'If the watch stopped at 11:39 and glass could be anyone's swap, I have no legal hold on Ashish Patel!'",
+        "Prerna stepped squarely across Ashish's exit path before he reached the brass handle, slamming her official Jaipur Royal Trust seal onto the blotter. 'Laurent was killed with a vault security silencer issued only to your floor badge, Ashish—six months after my Trust's seal weights proved real diamonds never entered this showcase!' Sweat beaded across Ashish's forehead—yet physical proof on the watch still stood locked at 11:39.",
+        "Hitting a mechanical wall, Ayush tapped his satellite video feed (`5:45 AM IST`) back to Ahmedabad and held a macro lens above the tiny 0.3-millimeter date scratch. 'Papa—I need your eyes on a Caliber 440 right now!' In seconds, Vijay Kumar's steady voice rang crisp through speakers, Prerna leaning shoulder-to-shoulder beside Ayush to watch his screen.",
+        "'Zoom behind three, beta!' Vijay commanded sharply. 'That isn't a quick-jump dial—that is a slow-drag Caliber 440! Its midnight tension claw ONLY engages between 11:55 PM and 12:05 AM! Ashish wound those broken hands BACKWARD after midnight to fake an attack—never realizing a cracked crystal jams that claw into the enamel plate!'",
+        "Cornered, Ashish lunged violently, wrenching a concealed derringer from his ankle strap and grabbing Meera Iyer by the throat toward the shattered window! Moving as one team without speaking, Prerna hurled the heavy brass three-ring Cipher Disc straight across Ashish's gun wrist while Ayush swept his boots clean off the rug—snapping handcuffs tight before Ashish hit the oak boards!",
+        "Dawn mist turned Lake Geneva silver as Monica's radio reported courier cruiser three empty—only a single white jasmine flower and Mahek's text waiting: 'Picture abhi baaki hai—Malhotra awaits in Mumbai.' Beside the hearth, Prerna tied a crimson Udaipur signet ribbon neatly around Ayush's bruised wrist beside his father's brass watch. 'Vikram Malhotra still owes us both a reckoning, Mr. Patel,' she whispered with a warm, fearless smile. 'My charter flies to Mumbai at noon—don't keep your partner waiting.'"
       ],
       "vocab": [
-        { "word": "Espionage", "meaning": "Spying or using secret agents to steal hidden information." },
+        { "word": "Ballistic", "meaning": "Relating to bullets, firearms, and matching spent casings to a specific weapon." },
         { "word": "Caliber", "meaning": "The specific mechanical design inside a watch." },
         { "word": "Investigator", "meaning": "A detective or specialist who studies clues to solve a crime." }
       ]
@@ -219,33 +242,33 @@
   "craftLessons": [
     {
       "title": "Lesson 1: Show, Don't Tell (Use Physical Clues)",
-      "badExample": "Ashish Patel was lying about when he was attacked and was very nervous.",
-      "goodExample": "The espresso read 68 degrees Celsius, and the watch's date wheel sat halfway between 14 and 15.",
-      "rule": "Never just tell the reader someone is lying. Show a small physical detail (heat, dust, a watch hand) that proves the lie."
+      "badExample": "Ashish Patel was lying about when he was attacked and murdered Laurent.",
+      "goodExample": "The espresso read 68°C, the Caliber 440 date claw gripped between 14 and 15, and Prerna's Jaipur seal weighed cut glass.",
+      "rule": "Never just tell the reader someone is guilty. Show small physical details (heat, gears, refractive water tests) that break their alibi."
     },
     {
-      "title": "Lesson 2: Backstory Fuels Emotion Under Pressure",
-      "badExample": "Ayush solved the lock quickly because he was smart.",
-      "goodExample": "Remembering his watchmaker father Vijay Kumar and losing Kabir in Mumbai, Ayush steadied his hands and spun the ring.",
-      "rule": "Tie a character's personal memory or past regret directly to how they survive a dangerous moment."
+      "title": "Lesson 2: Action Reveals Character & Romance",
+      "badExample": "Ayush and Prerna liked each other and fought villains together.",
+      "goodExample": "Inside a 45-second cryogenic trap, Prerna warmed Ayush's frozen fingers over his father's watch and whispered she wouldn't lose him.",
+      "rule": "Let bravery under shared danger build real emotional closeness—especially when two people choose each other when escape looks impossible."
     },
     {
       "title": "Lesson 3: Plant Clues Fairly in Plain Sight",
       "badExample": "At the end, Ayush pulled out a secret tape nobody heard about earlier.",
-      "goodExample": "In Chapter 1, Ayush checks the coffee temperature and his father's watchmaker clue—without explaining why until Chapter 5.",
-      "rule": "Great mysteries (like Sherlock Holmes) let the reader see every clue early, before revealing what the clue means."
+      "goodExample": "In Chapter 1, Ayush logs coffee temperature and his father's watchmaker rule—before solving both under pressure in Chapter 5.",
+      "rule": "Great mysteries let the reader examine every clue early before revealing the deadly link at the climax."
     },
     {
-      "title": "Lesson 4: Dialogue With Secrets & History",
-      "badExample": "Mahek said, 'I am Agent Rook and I looped the camera from 10:25 PM.'",
-      "goodExample": "'You still suspect the loudest shadow, Ayush,' she murmured. 'Check Camera Four.'",
-      "rule": "Unforgettable rivals rarely tell total lies. They speak in calm half-truths packed with shared history until one tiny detail breaks them."
+      "title": "Lesson 4: Dialogue With Secrets & Tension",
+      "badExample": "Mahek said, 'I am Agent Rook and looped Camera Four at 10:25 PM.'",
+      "goodExample": "'You found a royal shadow quickly, Ayush,' Mahek murmured smoothly before Camera Four's dry courtyard exposed her.",
+      "rule": "Sharp rivals speak in calm half-truths packed with history until physical evidence shatters the illusion."
     },
     {
-      "title": "Lesson 5: Moral Complexity & Cliffhangers",
-      "badExample": "All criminals were bad people who wanted money.",
-      "goodExample": "Mayank risked everything for his daughter's surgery, Mahek stole files to clear Kabir's name, and her final message points to Mumbai.",
-      "rule": "Give supporting characters human motives—and end with a twist that launches the next chapter of their journey."
+      "title": "Lesson 5: Escalate Stakes & Hook the Sequel",
+      "badExample": "They arrested the thief and celebrated at midnight.",
+      "goodExample": "A silenced courier murder, sniper ambush, speedboat shootout, and Prerna's ribbon launch both partners toward Malhotra in Mumbai.",
+      "rule": "Raise physical stakes chapter by chapter, and end with both an emotional reward and a thrilling hook for the next mission."
     }
   ],
   "handwritingSheets": [
@@ -254,15 +277,15 @@
       "instruction": "Trace the light gray model line carefully, keeping tall letters (t, l, h, k, d) touching the top line and round letters (a, e, o, c) touching the dashed midline. Then copy twice below.",
       "lines": [
         "evidence  alibi  cipher  diamond  suspense",
-        "titanium  shadow  deduce  jasmine  mystery"
+        "titanium  ballistic  deduce  jasmine  mystery"
       ]
     },
     {
       "sheetTitle": "Sheet 2: Backstory & Atmosphere",
       "instruction": "Focus on smooth spacing between words and clean vertical stems.",
       "lines": [
-        "People panic and tell lies. Gears only tell the truth.",
-        "Old wounds wait for lightning to show the truth."
+        "People panic and spill lies. Steel gears tell truth.",
+        "Prerna stepped cleanly beside Ayush into the storm."
       ]
     },
     {
@@ -278,14 +301,14 @@
       "instruction": "Keep punctuation crisp—periods and colons should sit cleanly on the baseline.",
       "lines": [
         "Twenty seconds left. Turn the ring three steps East.",
-        "A steady hand hears the click in the dark."
+        "She steadied his frozen hands beneath crimson strobes."
       ]
     },
     {
-      "sheetTitle": "Sheet 5: The Final Deduction & Twist",
+      "sheetTitle": "Sheet 5: The Final Deduction & Romance",
       "instruction": "Write smoothly at a steady slant. Check that 'g', 'y', and 'p' drop cleanly to the bottom guide.",
       "lines": [
-        "Truth does not just lock up the guilty.",
+        "My charter leaves at noon—don't keep your partner waiting.",
         "Picture abhi baaki hai—meet me in Mumbai."
       ]
     }

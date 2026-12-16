@@ -72,7 +72,6 @@ export default function CaseSolverLab({
 
   const leftPage = (
     <div
-      data-no-flip="true"
       className={`${
         side === "both"
           ? `p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r ${
@@ -96,7 +95,9 @@ export default function CaseSolverLab({
             </p>
           </div>
 
-          <CipherWheel2D shift={cipherShift} onShiftChange={setCipherShift} />
+          <div data-no-flip="true" data-no-swipe="true">
+            <CipherWheel2D shift={cipherShift} onShiftChange={setCipherShift} />
+          </div>
 
           <div className="flex items-center justify-center gap-2 mt-1">
             <button
@@ -130,7 +131,6 @@ export default function CaseSolverLab({
 
   const rightPage = (
     <div
-      data-no-flip="true"
       className={`${
         side === "both"
           ? `p-5 sm:p-8 lg:p-10 ${

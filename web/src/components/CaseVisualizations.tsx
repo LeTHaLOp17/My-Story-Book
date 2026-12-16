@@ -11,30 +11,30 @@ interface CaseVisualizationsProps {
 const TIMELINE_EVENTS = [
   {
     time: "10:25 PM",
-    title: "Rehearsal Video Recorded",
+    title: "Rehearsal Loop & Courier Ambush",
     detail:
-      "Mahek Kapoor stands by the north window while the courtyard fountain is OFF—creating the decoy video loop.",
+      "Mahek records Camera Four while the courtyard fountain is OFF—shortly before Malhotra's hitman silences courier Henri Laurent downstairs.",
     tag: "CAMERA 4 DECOY",
   },
   {
     time: "11:00 PM",
-    title: "City Timer Turns Fountain ON",
+    title: "City Fountain Timer & Charter Check",
     detail:
-      "Geneva city timers activate the courtyard fountain until midnight—the exact clue that breaks Mahek's 11:42 PM alibi.",
+      "Geneva timers blast the fountain ON—while Prerna Verma's charter ledger flags Ashish's forged 9:40 PM Zurich transfer.",
     tag: "FORENSIC FLAW",
   },
   {
     time: "11:40 PM",
-    title: "Fireworks Mask Cryo Crawler",
+    title: "Fireworks Mask Cryo Trap & Sniper",
     detail:
-      "Under fireworks vibration cover, Chief Mayank Patel lifts the ceiling tile and Mahek lowers a micro-crawler down the 18cm pipe.",
-    tag: "400g SWAP",
+      "Chief Mayank opens the ceiling shaft for Mahek's crawler while a sniper fires into the oak library, forcing Ayush to shield Prerna.",
+    tag: "400g SWAP + AMBUSH",
   },
   {
     time: "12:02 AM",
-    title: "Ashish Stages Midnight Theft",
+    title: "Ashish Stages Midnight Robbery",
     detail:
-      "Ashish discovers the Red Drive gone, brews espresso, smashes his Swiss watch (date wheel half-turned 14 → 15), and rewinds hands to 11:39 PM.",
+      "Cornered by Prerna's Jaipur seal and Vijay Kumar's Caliber 440 midnight claw call, Ashish rewinds his broken watch back to 11:39 PM.",
     tag: "ZERO-SECOND LIE",
   },
 ];

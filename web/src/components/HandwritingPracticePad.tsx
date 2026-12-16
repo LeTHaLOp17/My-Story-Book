@@ -228,7 +228,6 @@ export default function HandwritingPracticePad({
 
   const craftSection = (
     <div
-      data-no-flip="true"
       className={
         side === "both"
           ? "bg-[#11141d]/95 backdrop-blur-xl border border-slate-700/70 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 mb-8 sm:mb-10 shadow-2xl"
@@ -391,7 +390,6 @@ export default function HandwritingPracticePad({
 
   const studioSection = (
     <div
-      data-no-flip="true"
       className={
         side === "both"
           ? "bg-[#11141d]/95 backdrop-blur-xl border border-slate-700/70 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 shadow-2xl"
@@ -525,6 +523,7 @@ export default function HandwritingPracticePad({
       )}
 
       <div
+        data-no-flip="true"
         data-no-swipe="true"
         className="flex-1 min-h-0 flex items-center justify-center overflow-hidden"
       >
@@ -545,6 +544,12 @@ export default function HandwritingPracticePad({
           />
         </div>
       </div>
+      {side === "right" && (
+        <div className="shrink-0 flex items-center justify-between text-[10px] font-typewriter opacity-70 pt-0.5">
+          <span>Draw with mouse or touch above</span>
+          <span>Click margin or → to close Back Cover</span>
+        </div>
+      )}
     </div>
   );
 

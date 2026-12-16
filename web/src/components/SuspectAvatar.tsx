@@ -19,6 +19,13 @@ const SEAL_PROFILES: Record<
   string,
   { initials: string; tag: string; bgFrom: string; bgTo: string; accent: string }
 > = {
+  prerna: {
+    initials: "PV",
+    tag: "ROYAL ENVOY",
+    bgFrom: "#4c1d95",
+    bgTo: "#1e1b4b",
+    accent: "#fbbf24",
+  },
   ankita: {
     initials: "AV",
     tag: "ARCHITECT",
