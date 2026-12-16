@@ -31,14 +31,14 @@ export default function InteractiveBookPlate({
   const [activeId, setActiveId] = useState<string | null>(
     hotspots[0]?.id ?? null
   );
-  const [overlayOpen, setOverlayOpen] = useState(true);
+  const [overlayOpen, setOverlayOpen] = useState(!compact);
 
   const activeIdx = hotspots.findIndex((h) => h.id === activeId);
   const activeSpot = activeIdx >= 0 ? hotspots[activeIdx] : null;
 
   const selectPin = (id: string) => {
     setActiveId(id);
-    setOverlayOpen(true);
+    if (!compact) setOverlayOpen(true);
   };
 
   const stepPin = (dir: -1 | 1) => {
@@ -73,7 +73,7 @@ export default function InteractiveBookPlate({
           src={imageSrc}
           alt={caption}
           className={`w-full object-cover ${
-            compact ? "aspect-[16/10]" : "aspect-[3/4]"
+            compact ? "h-[clamp(115px,27dvh,225px)]" : "aspect-[3/4]"
           }`}
         />
 

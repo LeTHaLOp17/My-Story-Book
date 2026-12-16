@@ -529,7 +529,7 @@ export default function HandwritingPracticePad({
         className="flex-1 min-h-0 flex items-center justify-center overflow-hidden"
       >
         <div
-          className={`rounded-xl overflow-hidden border-2 shadow-inner max-h-full max-w-full w-auto aspect-[44/15] ${
+          className={`rounded-xl overflow-hidden border-2 shadow-inner max-h-[36dvh] max-w-full w-auto aspect-[44/15] ${
             nightMode ? "border-slate-600" : "border-stone-400"
           }`}
         >

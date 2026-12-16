@@ -20,7 +20,7 @@ export default function CipherWheel2D({
 
   return (
     <div data-no-flip="true" className="flex flex-col items-center w-full">
-      <div className="relative select-none w-full max-w-[168px] sm:max-w-[205px] lg:max-w-[225px]">
+      <div className="relative select-none w-full max-w-[min(220px,33dvh)]">
         <svg
           viewBox="0 0 380 380"
           className="w-full h-auto aspect-square drop-shadow-xl"

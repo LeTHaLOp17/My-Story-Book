@@ -391,12 +391,12 @@ function buildBookSpreads(data: StoryData): BookSpreadDef[] {
     right: { kind: "caseOverview", bg: "/images/plate-shaft.jpg", pageNo: nextPageNo() },
   });
 
-  // 5: Forensic Case Board Diagrams (Left: Visual Plate Evidence Summary, Right: Interactive Case Board)
+  // 5: Forensic Case Board Diagrams (Left: Fortress Overview, Right: Interactive Case Board)
   spreads.push({
     id: "diagrams",
     label: "Forensics • Vault Case Board",
     scene: "diagrams",
-    left: { kind: "chapterPlate", bg: "/images/plate-vault.jpg", pageNo: nextPageNo(), chIndex: 0 },
+    left: { kind: "caseOverview", bg: "/images/plate-vault.jpg", pageNo: nextPageNo() },
     right: { kind: "caseVisuals", bg: "/images/plate-dock.jpg", pageNo: nextPageNo() },
   });
 
@@ -620,26 +620,36 @@ function PageBackdrop({
 }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <div
+        className={`absolute inset-0 ${
+          cover
+            ? "bg-[#090b12]"
+            : nightMode
+            ? "bg-[#10131c]"
+            : "bg-[#faf7f2]"
+        }`}
+      />
       <img
         src={src}
         alt=""
         aria-hidden="true"
-        className={`w-full h-full object-cover scale-105 ${
+        className={`relative w-full h-full object-cover scale-105 ${
           cover
             ? "opacity-65 brightness-75 saturate-110"
             : nightMode
-            ? "opacity-[0.18] saturate-75"
-            : "opacity-[0.13] sepia-[20%]"
+            ? "opacity-[0.26] saturate-[0.9] contrast-[1.08]"
+            : "opacity-[0.24] sepia-[18%] contrast-[0.95] mix-blend-multiply"
         }`}
       />
       <div
-        className={`absolute inset-0 ${
-          cover
-            ? "bg-gradient-to-b from-[#090b12]/65 via-[#0f131f]/78 to-[#07090f]/95"
+        className="absolute inset-0"
+        style={{
+          background: cover
+            ? "linear-gradient(180deg, rgba(9,11,18,0.52) 0%, rgba(15,19,31,0.68) 55%, rgba(7,9,15,0.92) 100%)"
             : nightMode
-            ? "bg-gradient-to-br from-[#10131c]/90 via-[#131724]/86 to-[#0c0f17]/94"
-            : "bg-gradient-to-br from-[#faf7f2]/92 via-[#f4efe6]/88 to-[#ebe4d7]/93"
-        }`}
+            ? "radial-gradient(ellipse at 50% 45%, rgba(16,19,28,0.62) 25%, rgba(10,13,21,0.82) 100%)"
+            : "radial-gradient(ellipse at 50% 45%, rgba(250,247,242,0.58) 25%, rgba(242,235,223,0.42) 100%)",
+        }}
       />
     </div>
   );
@@ -1522,8 +1532,8 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           </div>
 
           <div className="flex-1 min-h-0 flex flex-col justify-between gap-2.5 overflow-hidden">
-            {/* Generous Framed Scene Illustration to Eliminate Blank Whitespace */}
-            <div className="relative rounded-xl overflow-hidden comic-panel-frame bg-[#080a10] shrink-0 h-[105px] sm:h-[155px] lg:h-[195px]">
+            {/* Generous Framed Scene Illustration scaled by viewport height */}
+            <div className="relative rounded-xl overflow-hidden comic-panel-frame bg-[#080a10] shrink-0 h-[clamp(76px,22dvh,195px)]">
               <img
                 src={featuredImg}
                 alt={featuredTag}
@@ -1643,7 +1653,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
           <div className="flex-1 min-h-0 flex flex-col justify-between gap-2">
             {/* Framed Scene Recap Artwork */}
-            <div className="relative rounded-xl overflow-hidden comic-panel-frame bg-[#080a10] shrink-0 h-[100px] sm:h-[135px] lg:h-[165px]">
+            <div className="relative rounded-xl overflow-hidden comic-panel-frame bg-[#080a10] shrink-0 h-[clamp(72px,18dvh,165px)]">
               <img
                 src={ch.number === 4 ? "/images/comic-ch4-chase.jpg" : plate.imageSrc}
                 alt={`Chapter ${ch.number} key scene`}
@@ -1930,7 +1940,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             onClick={() => goToSpread(visibleSpreadIdx - 1)}
             disabled={visibleSpreadIdx === 0}
             aria-label="Previous page"
-            className={`flex shrink-0 w-8 h-12 sm:w-10 sm:h-14 items-center justify-center rounded-xl border transition shadow-lg cursor-pointer z-20 disabled:opacity-20 disabled:pointer-events-none ${
+            className={`flex shrink-0 w-8 h-12 sm:w-10 sm:h-14 items-center justify-center rounded-xl border transition shadow-lg cursor-pointer z-30 disabled:opacity-20 disabled:pointer-events-none ${
               nightMode
                 ? "bg-slate-900/90 border-slate-700 text-slate-200 hover:bg-purple-600 hover:border-purple-500 hover:text-white"
                 : "bg-white/95 border-stone-300 text-stone-800 hover:bg-purple-600 hover:border-purple-600 hover:text-white"
@@ -1947,7 +1957,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               <div
                 className={`relative w-full h-full grid ${
                   allowPortrait && isSmallPortrait
-                    ? "grid-cols-1 grid-rows-2"
+                    ? showLeftSlot && showRightSlot
+                      ? "grid-cols-1 grid-rows-2"
+                      : "grid-cols-1 grid-rows-1"
                     : "grid-cols-2"
                 }`}
               >
@@ -1960,7 +1972,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                   title={showLeftSlot ? "Click page to turn back" : undefined}
                   className={`relative h-full overflow-hidden transition-opacity duration-300 ${
                     !showLeftSlot
-                      ? "opacity-0 pointer-events-none"
+                      ? allowPortrait && isSmallPortrait
+                        ? "hidden"
+                        : "opacity-0 pointer-events-none"
                       : allowPortrait && isSmallPortrait
                       ? "rounded-t-2xl border-2 border-b"
                       : leftSpread.left.kind === "backCover"
@@ -2003,7 +2017,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                   }
                   className={`relative h-full overflow-hidden transition-opacity duration-300 ${
                     !showRightSlot
-                      ? "opacity-0 pointer-events-none"
+                      ? allowPortrait && isSmallPortrait
+                        ? "hidden"
+                        : "opacity-0 pointer-events-none"
                       : allowPortrait && isSmallPortrait
                       ? "rounded-b-2xl border-2 border-t-0"
                       : rightSpread.right.kind === "frontCover"

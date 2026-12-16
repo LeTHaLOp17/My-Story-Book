@@ -19,12 +19,12 @@ export default function DeskCoffeeCup3D({ nightMode }: DeskCoffeeCup3DProps) {
   return (
     <div
       data-no-flip="true"
-      className="fixed bottom-3 right-3 sm:bottom-5 sm:right-6 z-30 select-none flex flex-col items-end pointer-events-none"
+      className="fixed bottom-2 right-2 sm:bottom-4 sm:right-5 z-10 select-none flex flex-col items-end pointer-events-none"
     >
       {/* Forensic Exhibit Pill */}
       {showTag && (
         <div
-          className={`mb-2 px-2.5 py-1 rounded-lg border text-[10px] font-mono-dossier shadow-2xl transition-all pointer-events-auto ${
+          className={`mb-2 px-3 py-1 rounded-lg border text-[10px] sm:text-xs font-mono-dossier shadow-2xl transition-all pointer-events-auto ${
             nightMode
               ? "bg-slate-900/95 border-amber-400/55 text-amber-200"
               : "bg-white/95 border-purple-500/60 text-stone-900"
@@ -34,7 +34,7 @@ export default function DeskCoffeeCup3D({ nightMode }: DeskCoffeeCup3DProps) {
         </div>
       )}
 
-      {/* Top-View Realistic Coffee Saucer Photo + Coaster + Live Steam & Crema Ripple Overlays */}
+      {/* Top-View Realistic Coffee Saucer Photo Proportionally Scaled Beside Book */}
       <button
         type="button"
         onClick={handleCupTap}
@@ -42,7 +42,7 @@ export default function DeskCoffeeCup3D({ nightMode }: DeskCoffeeCup3DProps) {
         onMouseLeave={() => setShowTag(false)}
         aria-label="Inspect top-view 68 degree Celsius porcelain espresso on wooden table"
         title="68°C Espresso • Click to swirl & inspect"
-        className="pointer-events-auto relative w-24 h-24 sm:w-28 sm:h-28 cursor-pointer group focus:outline-none"
+        className="pointer-events-auto relative w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 xl:w-44 xl:h-44 cursor-pointer group focus:outline-none"
       >
         {/* 1. Directional Cast Shadow Across Wooden Table Planks */}
         <div
