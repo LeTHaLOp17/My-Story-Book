@@ -98,26 +98,26 @@ export function createBookSpineTexture(
   volLabel: string,
   authorLine: string
 ): THREE.CanvasTexture {
-  const w = 256;
+  const w = 384;
   const h = 1024;
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d")!;
 
-  // Rich cloth-bound indigo-plum gradient across rounded spine curvature
+  // Rich cloth-bound royal plum leather gradient across rounded spine curvature
   const grad = ctx.createLinearGradient(0, 0, w, 0);
-  grad.addColorStop(0, "#120921");
-  grad.addColorStop(0.22, "#2c144d");
-  grad.addColorStop(0.5, "#3b1c63");
-  grad.addColorStop(0.78, "#281145");
-  grad.addColorStop(1, "#0f071c");
+  grad.addColorStop(0, "#1c0a33");
+  grad.addColorStop(0.22, "#421873");
+  grad.addColorStop(0.5, "#592296");
+  grad.addColorStop(0.78, "#3e166b");
+  grad.addColorStop(1, "#18082b");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
   // Fine linen bookcloth weave lines
-  ctx.strokeStyle = "rgba(255,255,255,0.035)";
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(255,255,255,0.045)";
+  ctx.lineWidth = 1.5;
   for (let y = 0; y < h; y += 5) {
     ctx.beginPath();
     ctx.moveTo(0, y);
@@ -126,51 +126,69 @@ export function createBookSpineTexture(
   }
 
   // Gold foil raised binding ribs top & bottom
-  const drawRib = (y: number, thick = 10) => {
+  const drawRib = (y: number, thick = 14) => {
     const rGrad = ctx.createLinearGradient(0, y, w, y);
-    rGrad.addColorStop(0, "#6b4c14");
-    rGrad.addColorStop(0.35, "#f5cf76");
-    rGrad.addColorStop(0.55, "#ffe9a8");
-    rGrad.addColorStop(1, "#61420f");
+    rGrad.addColorStop(0, "#7c5816");
+    rGrad.addColorStop(0.35, "#ffd97d");
+    rGrad.addColorStop(0.55, "#fff2c2");
+    rGrad.addColorStop(1, "#704d10");
     ctx.fillStyle = rGrad;
-    ctx.fillRect(14, y, w - 28, thick);
-    ctx.fillStyle = "rgba(0,0,0,0.45)";
-    ctx.fillRect(14, y + thick, w - 28, 4);
+    ctx.fillRect(16, y, w - 32, thick);
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.fillRect(16, y + thick, w - 32, 5);
   };
 
-  drawRib(74, 10);
-  drawRib(102, 6);
-  drawRib(h - 160, 6);
-  drawRib(h - 134, 10);
+  drawRib(56, 14);
+  drawRib(88, 8);
+  drawRib(h - 148, 8);
+  drawRib(h - 118, 14);
 
-  // Volume Crest at Top of Spine
-  ctx.fillStyle = "#f5d078";
-  ctx.font = "700 28px Georgia, serif";
+  // Volume Crest Plate at Top of Spine
+  ctx.fillStyle = "#ffe59e";
+  ctx.font = "800 42px Georgia, serif";
   ctx.textAlign = "center";
-  ctx.fillText(volLabel, w / 2, 168);
+  ctx.fillText(volLabel, w / 2, 160);
 
   // Subtle gold diamond rule
-  ctx.strokeStyle = "#d9a94e";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#f2c15a";
+  ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(w / 2 - 40, 194);
-  ctx.lineTo(w / 2 + 40, 194);
+  ctx.moveTo(w / 2 - 64, 186);
+  ctx.lineTo(w / 2 + 64, 186);
   ctx.stroke();
 
-  // Lengthwise Gold-Embossed Book Title along Spine
+  // Crisp 2-line Stacked Lengthwise Gold-Embossed Title (Ultra-Legible in 3D!)
+  const words = title.toUpperCase().split(/\s+/);
+  const mid = Math.ceil(words.length / 2);
+  const line1 = words.slice(0, mid).join(" ");
+  const line2 = words.slice(mid).join(" ");
+
   ctx.save();
-  ctx.translate(w / 2 + 12, h / 2 - 20);
+  ctx.translate(w / 2, h / 2 - 8);
   ctx.rotate(Math.PI / 2);
-  ctx.fillStyle = "#f6db96";
-  ctx.font = "700 44px Georgia, serif";
   ctx.textAlign = "center";
-  ctx.fillText(title.toUpperCase(), 0, 0);
+  ctx.textBaseline = "middle";
+  ctx.shadowColor = "rgba(0,0,0,0.85)";
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetX = 3;
+  ctx.shadowOffsetY = 3;
+  ctx.fillStyle = "#fff1c1";
+  if (line2) {
+    ctx.font = "800 66px Georgia, serif";
+    ctx.fillText(line1, 0, -40);
+    ctx.font = "800 54px Georgia, serif";
+    ctx.fillStyle = "#f5cf76";
+    ctx.fillText(line2, 0, 38);
+  } else {
+    ctx.font = "800 68px Georgia, serif";
+    ctx.fillText(line1, 0, 0);
+  }
   ctx.restore();
 
-  // Author credit at bottom spine
-  ctx.fillStyle = "#d6c4e8";
-  ctx.font = "600 21px Georgia, serif";
-  ctx.fillText(authorLine.toUpperCase(), w / 2, h - 78);
+  // Crisp Author / Edition Footer at bottom spine
+  ctx.fillStyle = "#f3e8ff";
+  ctx.font = "700 32px Georgia, serif";
+  ctx.fillText(authorLine.toUpperCase(), w / 2, h - 54);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;

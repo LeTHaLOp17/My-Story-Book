@@ -3,11 +3,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
-import { Compass, Moon, RotateCcw, Smartphone, Sun } from "lucide-react";
+import { Clock, Compass, Monitor, Moon, RotateCcw, Smartphone, Sun } from "lucide-react";
 import type { BookCatalogEntry } from "@/types/book";
 import BookInspectModal from "./BookInspectModal";
 import { buildRoomScene, type BuiltRoomScene } from "./buildRoomScene";
 import { suspenseAudio } from "@/lib/suspenseAudio";
+import { useThemePreference } from "@/lib/useThemePreference";
 
 interface FppGamingRoomProps {
   books: BookCatalogEntry[];
@@ -22,7 +23,12 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
   );
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [placingBook, setPlacingBook] = useState(false);
-  const [nightRoom, setNightRoom] = useState(true);
+  const {
+    preference: themePref,
+    isDark: nightRoom,
+    clockLabel,
+    cycleThemePreference,
+  } = useThemePreference();
   const [gyroActive, setGyroActive] = useState(false);
   const [gyroSupported, setGyroSupported] = useState(false);
 
@@ -143,12 +149,12 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
 
     const initAspect = container.clientWidth / container.clientHeight;
     const camera = new THREE.PerspectiveCamera(
-      initAspect < 0.85 ? 64 : 50,
+      initAspect < 0.85 ? 68 : 54,
       initAspect,
       0.1,
       25
     );
-    const eyePos = new THREE.Vector3(0, 1.38, 2.28);
+    const eyePos = new THREE.Vector3(0, 1.36, 1.72);
     camera.position.copy(eyePos);
     cameraRef.current = camera;
 
@@ -157,7 +163,7 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
 
     const raycaster = new THREE.Raycaster();
     const shelfPullZ = new Map<string, number>();
-    books.forEach((b) => shelfPullZ.set(b.slug, 0.065));
+    books.forEach((b) => shelfPullZ.set(b.slug, 0.075));
 
     let rafId = 0;
     const baseLookDir = new THREE.Vector3(0, -0.02, -1).normalize();
@@ -218,8 +224,8 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       // Slide hovered spine subtly out of shelf toward reader
       built.bookGroupMap.forEach((group, slug) => {
         const isSelected = selectedRef.current?.slug === slug;
-        const targetZ = isSelected ? 0.25 : hitSlug === slug ? 0.135 : 0.065;
-        const curZ = shelfPullZ.get(slug) ?? 0.065;
+        const targetZ = isSelected ? 0.27 : hitSlug === slug ? 0.155 : 0.075;
+        const curZ = shelfPullZ.get(slug) ?? 0.075;
         const nextZ = curZ + (targetZ - curZ) * 0.14;
         shelfPullZ.set(slug, nextZ);
         group.position.z = nextZ;
@@ -240,7 +246,7 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       const w = container.clientWidth;
       const h = container.clientHeight;
       const asp = w / h;
-      camera.fov = asp < 0.85 ? 64 : 50;
+      camera.fov = asp < 0.85 ? 68 : 54;
       camera.aspect = asp;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -432,19 +438,30 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              setNightRoom((r) => !r);
+              cycleThemePreference();
             }}
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/75 hover:bg-slate-900 backdrop-blur-md border border-slate-700 text-[10px] sm:text-[11px] font-forensic-hud text-slate-200 transition cursor-pointer"
+            title="Cycle theme: Time-Auto, Device OS, Dark, or Light"
           >
-            {nightRoom ? (
+            {themePref === "auto" ? (
               <>
-                <Sun className="w-3 h-3 text-amber-300" />
-                <span className="hidden sm:inline">Day Light</span>
+                <Clock className="w-3 h-3 text-amber-300" />
+                <span>Auto ({clockLabel})</span>
+              </>
+            ) : themePref === "device" ? (
+              <>
+                <Monitor className="w-3 h-3 text-cyan-300" />
+                <span>Device ({nightRoom ? "Dark" : "Light"})</span>
+              </>
+            ) : nightRoom ? (
+              <>
+                <Moon className="w-3 h-3 text-purple-300" />
+                <span>Dark</span>
               </>
             ) : (
               <>
-                <Moon className="w-3 h-3 text-purple-300" />
-                <span className="hidden sm:inline">Neon Night</span>
+                <Sun className="w-3 h-3 text-amber-300" />
+                <span>Light</span>
               </>
             )}
           </button>

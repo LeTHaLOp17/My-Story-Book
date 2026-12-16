@@ -10,6 +10,15 @@ import {
   createWoodFloorTextures,
   createWovenRugTexture,
 } from "./roomTextures";
+import {
+  buildAstaFigurine,
+  buildGamepadProp,
+  buildIronAvengerFigurine,
+  buildLuffyFigurine,
+  buildNorseHammerProp,
+  buildStarShieldPlaque,
+  buildSwordsmanFigurine,
+} from "./roomFigurines";
 
 export interface BuiltRoomScene {
   scene: THREE.Scene;
@@ -68,18 +77,18 @@ export function buildRoomScene(
   gamingGlow.position.set(-1.5, 1.35, -1.45);
   scene.add(gamingGlow);
 
-  // Bookshelf warm gallery & interior shelf diffuser lighting
-  const shelfWarmLight = new THREE.PointLight(0xffcf82, initialNight ? 2.1 : 1.5, 3.2);
-  shelfWarmLight.position.set(0.04, 1.55, -1.25);
+  // Bookshelf warm gallery & direct front hero-spine illumination
+  const shelfWarmLight = new THREE.PointLight(0xffcf82, initialNight ? 2.2 : 1.6, 3.2);
+  shelfWarmLight.position.set(0.05, 1.55, -0.95);
   scene.add(shelfWarmLight);
 
-  const shelfHeroLight = new THREE.PointLight(0xffe0a3, initialNight ? 1.95 : 1.25, 1.6);
-  shelfHeroLight.position.set(0.04, 1.36, -1.52);
+  const shelfHeroLight = new THREE.PointLight(0xffe7b3, initialNight ? 2.6 : 1.7, 2.0);
+  shelfHeroLight.position.set(0.05, 1.28, -0.82);
   scene.add(shelfHeroLight);
 
   // Hover spotlight emphasizing selected shelf spine
   const hoverLight = new THREE.PointLight(0xfde68a, 0, 1.6);
-  hoverLight.position.set(0.04, 1.22, -1.35);
+  hoverLight.position.set(0.05, 1.22, -0.85);
   scene.add(hoverLight);
 
   // Reading desk brass lamp warm cone spot
@@ -246,6 +255,11 @@ export function buildRoomScene(
   coveStrip.position.set(0, 2.74, -2.14);
   scene.add(coveStrip);
 
+  // Architectural Star Shield Wall Plaque mounted above left-center acoustic wall
+  const shieldPlaque = buildStarShieldPlaque(track);
+  shieldPlaque.position.set(-0.78, 1.66, -2.14);
+  scene.add(shieldPlaque);
+
   // Plush charcoal woven wool rug grounded flush on hardwood floor
   const areaRug = new THREE.Mesh(
     track(new THREE.BoxGeometry(3.6, 0.008, 2.2)),
@@ -364,13 +378,18 @@ export function buildRoomScene(
     gamingStation.add(foot);
   });
 
-  // Subtle violet LED bar tucked under back lip of gaming desk
+  // Subtle violet LED bar tucked under back lip of gaming desk + Wireless Gamepad Prop
   const deskUnderglow = new THREE.Mesh(
     track(new THREE.BoxGeometry(1.62, 0.014, 0.014)),
     track(new THREE.MeshBasicMaterial({ color: 0x8b5cf6 }))
   );
   deskUnderglow.position.set(0, gDeskTopY - 0.04, -0.37);
   gamingStation.add(deskUnderglow);
+
+  const gamepad = buildGamepadProp(track);
+  gamepad.position.set(0.28, gDeskTopY, 0.17);
+  gamepad.rotation.y = -0.35;
+  gamingStation.add(gamepad);
 
   // Desk Mat + Mechanical Keyboard + Mouse
   const matMesh = new THREE.Mesh(
@@ -624,13 +643,13 @@ export function buildRoomScene(
   chair.add(chairAccent);
 
   // =========================================================================
-  // ZONE 2 (CENTER BACK WALL): WARM OAK BOOKSHELF + 2700K LED DIFFUSER STRIPS
+  // ZONE 2 (CENTER BACK WALL): WARM OAK BOOKSHELF + COLLECTOR FIGURINES + SPINES
   // =========================================================================
   const shelfGroup = new THREE.Group();
-  shelfGroup.position.set(0.04, 0, -1.78);
+  shelfGroup.position.set(0.04, 0, -1.46);
   scene.add(shelfGroup);
 
-  const sW = 1.32;
+  const sW = 1.38;
   const sH = 2.18;
   const sD = 0.38;
 
@@ -686,52 +705,72 @@ export function buildRoomScene(
     }
   });
 
-  // Subtle decorative ceramics & closed flat folios on lower/upper shelves
-  const vase = new THREE.Mesh(
-    track(new THREE.CylinderGeometry(0.042, 0.06, 0.18, 18)),
-    track(new THREE.MeshStandardMaterial({ color: 0x3b4754, roughness: 0.7 }))
-  );
-  vase.position.set(-0.38, 1.576 + 0.09, 0.02);
-  vase.castShadow = true;
-  shelfGroup.add(vase);
+  // UPPER SHELF (y = 1.576m): Anime & Avenger Collector Figurines (One Piece & Marvel)
+  const upperShelfY = 1.576;
+  const luffyFig = buildLuffyFigurine(track);
+  luffyFig.position.set(-0.42, upperShelfY, 0.04);
+  luffyFig.rotation.y = 0.25;
+  shelfGroup.add(luffyFig);
 
-  const deskClock = new THREE.Mesh(
-    track(new THREE.CylinderGeometry(0.056, 0.056, 0.032, 24)),
-    brassMat
-  );
-  deskClock.rotation.x = Math.PI / 2;
-  deskClock.position.set(0.36, 1.576 + 0.058, 0.04);
-  shelfGroup.add(deskClock);
+  const ironFig = buildIronAvengerFigurine(track);
+  ironFig.position.set(0.02, upperShelfY, 0.05);
+  shelfGroup.add(ironFig);
 
-  // Stacked closed flat reference notebooks on lower shelf
+  const zoroFig = buildSwordsmanFigurine(track);
+  zoroFig.position.set(0.42, upperShelfY, 0.04);
+  zoroFig.rotation.y = -0.25;
+  shelfGroup.add(zoroFig);
+
+  // LOWER SHELF (y = 0.586m): Archival Folios + Collectible Norse Hammer
   const archiveBox = new THREE.Mesh(
     track(new THREE.BoxGeometry(0.32, 0.058, 0.24)),
     charcoalClothMat
   );
-  archiveBox.position.set(-0.24, 0.586 + 0.029, 0.02);
+  archiveBox.position.set(-0.28, 0.586 + 0.029, 0.03);
   shelfGroup.add(archiveBox);
 
-  // HERO EYE-LEVEL SHELF (y = 1.066m): ONLY BOUND BOOK SPINE FACING CAMERA!
+  const hammerProp = buildNorseHammerProp(track);
+  hammerProp.position.set(0.28, 0.586, 0.05);
+  hammerProp.rotation.y = -0.35;
+  shelfGroup.add(hammerProp);
+
+  // HERO EYE-LEVEL SHELF (y = 1.066m): ASTA FIGURINE + LARGE READABLE HERO BOOK SPINE
   const heroShelfTopY = 1.066;
   const pageEdgeTex = track(createBookPagesTexture());
   const bookGroupMap = new Map<string, THREE.Group>();
   const interactiveMeshes: THREE.Object3D[] = [];
 
-  // Brushed brass left bookend
-  const bookendL = new THREE.Mesh(
-    track(new THREE.BoxGeometry(0.016, 0.17, 0.17)),
+  // Anti-Magic Asta Figurine with Demon-Slayer Sword & Grimoire on Hero Left
+  const astaFig = buildAstaFigurine(track);
+  astaFig.position.set(-0.42, heroShelfTopY, 0.04);
+  astaFig.rotation.y = 0.22;
+  shelfGroup.add(astaFig);
+
+  // Brass pocket clock display on Hero Right
+  const deskClock = new THREE.Mesh(
+    track(new THREE.CylinderGeometry(0.056, 0.056, 0.032, 24)),
     brassMat
   );
-  bookendL.position.set(-0.08, heroShelfTopY + 0.085, 0.04);
+  deskClock.rotation.x = Math.PI / 2;
+  deskClock.position.set(0.42, heroShelfTopY + 0.058, 0.04);
+  shelfGroup.add(deskClock);
+
+  // Brushed brass left bookend
+  const bookendL = new THREE.Mesh(
+    track(new THREE.BoxGeometry(0.016, 0.18, 0.18)),
+    brassMat
+  );
+  bookendL.position.set(-0.1, heroShelfTopY + 0.09, 0.04);
   shelfGroup.add(bookendL);
 
   books.forEach((book, idx) => {
     const bGroup = new THREE.Group();
-    const bW = 0.068; // Substantial readable hardcover spine width
-    const bH = 0.305; // Tall hardcover height
-    const bD = 0.22;  // Depth into shelf
+    const bW = 0.09;  // Wide embossed cloth binding for crystal-clear title legibility
+    const bH = 0.33;  // Prominent hardcover height
+    const bD = 0.23;  // Depth into shelf
 
-    bGroup.position.set(0.01 + idx * 0.082, heroShelfTopY, 0.065);
+    bGroup.position.set(-0.01 + idx * 0.1, heroShelfTopY, 0.075);
+    bGroup.rotation.y = -0.12;
     shelfGroup.add(bGroup);
 
     const spineTex = track(
@@ -739,7 +778,7 @@ export function buildRoomScene(
     );
     const clothMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0x2b154d,
+        color: 0x311457,
         roughness: 0.72,
         metalness: 0.08,
       })
@@ -747,7 +786,10 @@ export function buildRoomScene(
     const spineMat = track(
       new THREE.MeshStandardMaterial({
         map: spineTex,
-        roughness: 0.52,
+        emissive: new THREE.Color(0xffffff),
+        emissiveMap: spineTex,
+        emissiveIntensity: 0.34,
+        roughness: 0.48,
         metalness: 0.22,
       })
     );
@@ -759,7 +801,7 @@ export function buildRoomScene(
     );
 
     // Front-to-back left board & right board enclosing cream pages (real physical binding!)
-    const boardThick = 0.0065;
+    const boardThick = 0.0075;
     const leftBoard = new THREE.Mesh(
       track(new THREE.BoxGeometry(boardThick, bH, bD)),
       clothMat
@@ -776,14 +818,14 @@ export function buildRoomScene(
 
     // Cream stacked paper block slightly inset inside boards
     const pageBlock = new THREE.Mesh(
-      track(new THREE.BoxGeometry(bW - boardThick * 2 - 0.001, bH - 0.012, bD - 0.012)),
+      track(new THREE.BoxGeometry(bW - boardThick * 2 - 0.001, bH - 0.014, bD - 0.014)),
       pagesMat
     );
     pageBlock.position.set(0, bH / 2, -0.003);
 
     // Rounded spine binding facing OUT toward FPP camera (+Z)!
     const spineCap = new THREE.Mesh(
-      track(new THREE.BoxGeometry(bW, bH, 0.012)),
+      track(new THREE.BoxGeometry(bW, bH, 0.014)),
       spineMat
     );
     spineCap.position.set(0, bH / 2, bD / 2 - 0.003);
@@ -791,7 +833,7 @@ export function buildRoomScene(
 
     // Invisible slightly wider raycast hit target on the spine for responsive hover/click
     const hitMesh = new THREE.Mesh(
-      track(new THREE.BoxGeometry(bW + 0.04, bH + 0.03, bD + 0.04)),
+      track(new THREE.BoxGeometry(bW + 0.05, bH + 0.04, bD + 0.05)),
       track(new THREE.MeshBasicMaterial({ visible: false }))
     );
     hitMesh.position.set(0, bH / 2, 0);
@@ -804,10 +846,10 @@ export function buildRoomScene(
 
   // Brushed brass right bookend flanking the single stocked book cleanly
   const bookendR = new THREE.Mesh(
-    track(new THREE.BoxGeometry(0.016, 0.17, 0.17)),
+    track(new THREE.BoxGeometry(0.016, 0.18, 0.18)),
     brassMat
   );
-  bookendR.position.set(0.01 + books.length * 0.082 + 0.012, heroShelfTopY + 0.085, 0.04);
+  bookendR.position.set(-0.01 + books.length * 0.1 + 0.02, heroShelfTopY + 0.09, 0.04);
   shelfGroup.add(bookendR);
 
   // =========================================================================
@@ -1005,8 +1047,8 @@ export function buildRoomScene(
     ceilingFill.intensity = night ? 0.55 : 1.05;
 
     gamingGlow.intensity = night ? 1.55 : 0.45;
-    shelfWarmLight.intensity = night ? 2.1 : 1.5;
-    shelfHeroLight.intensity = night ? 1.95 : 1.25;
+    shelfWarmLight.intensity = night ? 2.2 : 1.6;
+    shelfHeroLight.intensity = night ? 2.6 : 1.7;
     lampSpot.intensity = night ? 4.2 : 2.8;
     winPaneMat.color.setHex(night ? 0x162442 : 0x8bb0d6);
 

@@ -6,11 +6,13 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Compass,
   Download,
   Eye,
   EyeOff,
   Library,
+  Monitor,
   Moon,
   RotateCcw,
   RotateCw,
@@ -20,6 +22,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import { useThemePreference } from "@/lib/useThemePreference";
 import InteractiveBookPlate from "./InteractiveBookPlate";
 import CaseSolverLab from "./CaseSolverLab";
 import HandwritingPracticePad from "./HandwritingPracticePad";
@@ -453,7 +456,12 @@ export default function StoryExperience({
 
   const [spreadIdx, setSpreadIdx] = useState(0);
   const [flip, setFlip] = useState<FlipState | null>(null);
-  const [nightMode, setNightMode] = useState(true);
+  const {
+    preference: themePref,
+    isDark: nightMode,
+    clockLabel,
+    cycleThemePreference,
+  } = useThemePreference();
   const [showSuspectClues, setShowSuspectClues] = useState(true);
   const [ambienceOn, setAmbienceOn] = useState(false);
   const [pageSfxOn, setPageSfxOn] = useState(true);
@@ -1813,25 +1821,34 @@ export default function StoryExperience({
 
             <button
               type="button"
-              onClick={() => setNightMode((n) => !n)}
-              aria-label={
-                nightMode ? "Switch to Dossier Light Mode" : "Switch to Noir Dark Mode"
-              }
+              onClick={cycleThemePreference}
+              title="Cycle theme: Time-Auto, Device OS, Dark, or Light"
+              aria-label="Cycle theme mode: Time Auto, Device, Dark, or Light"
               className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-forensic-hud border transition cursor-pointer ${
                 nightMode
                   ? "bg-slate-900 border-slate-700 text-slate-200 hover:border-slate-500"
                   : "bg-white border-stone-300 text-stone-800 hover:border-purple-500 shadow-xs"
               }`}
             >
-              {nightMode ? (
+              {themePref === "auto" ? (
                 <>
-                  <Sun className="w-3 h-3 text-amber-300" />
-                  <span className="hidden md:inline">Light Mode</span>
+                  <Clock className="w-3 h-3 text-amber-400" />
+                  <span className="hidden md:inline">Auto ({clockLabel})</span>
+                </>
+              ) : themePref === "device" ? (
+                <>
+                  <Monitor className="w-3 h-3 text-cyan-400" />
+                  <span className="hidden md:inline">Device</span>
+                </>
+              ) : nightMode ? (
+                <>
+                  <Moon className="w-3 h-3 text-purple-300" />
+                  <span className="hidden md:inline">Dark</span>
                 </>
               ) : (
                 <>
-                  <Moon className="w-3 h-3 text-purple-700" />
-                  <span className="hidden md:inline">Dark Mode</span>
+                  <Sun className="w-3 h-3 text-amber-500" />
+                  <span className="hidden md:inline">Light</span>
                 </>
               )}
             </button>
