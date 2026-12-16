@@ -548,3 +548,92 @@ export function createContactShadowTexture(): THREE.CanvasTexture {
 
   return new THREE.CanvasTexture(canvas);
 }
+
+/**
+ * Generates high-frequency wood grain bump relief for oak shelving & walnut slats.
+ */
+export function createOakBumpTexture(): THREE.CanvasTexture {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#808080";
+  ctx.fillRect(0, 0, size, size);
+
+  for (let i = 0; i < 160; i++) {
+    const y = (i * size) / 160;
+    const tone = i % 2 === 0 ? 105 : 150;
+    ctx.strokeStyle = `rgb(${tone},${tone},${tone})`;
+    ctx.lineWidth = 1 + (i % 2);
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.bezierCurveTo(
+      size * 0.35,
+      y + Math.sin(i * 0.6) * 4,
+      size * 0.65,
+      y - Math.cos(i * 0.4) * 4,
+      size,
+      y
+    );
+    ctx.stroke();
+  }
+
+  const bump = new THREE.CanvasTexture(canvas);
+  bump.wrapS = THREE.RepeatWrapping;
+  bump.wrapT = THREE.RepeatWrapping;
+  return bump;
+}
+
+/**
+ * Generates an architectural gallery poster with warm passe-partout mat border.
+ */
+export function createFramedArtTexture(): THREE.CanvasTexture {
+  const w = 512;
+  const h = 640;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+
+  // Matte off-white museum passe-partout border
+  ctx.fillStyle = "#ece6da";
+  ctx.fillRect(0, 0, w, h);
+
+  // Recessed abstract nocturnal alpine art window
+  const innerX = 56;
+  const innerY = 64;
+  const innerW = w - 112;
+  const innerH = h - 128;
+
+  const grad = ctx.createLinearGradient(0, innerY, 0, innerY + innerH);
+  grad.addColorStop(0, "#17142b");
+  grad.addColorStop(0.55, "#4c1d68");
+  grad.addColorStop(0.85, "#b4533b");
+  grad.addColorStop(1, "#0f101a");
+  ctx.fillStyle = grad;
+  ctx.fillRect(innerX, innerY, innerW, innerH);
+
+  // Subtle gold sun circle & layered peaks
+  ctx.fillStyle = "rgba(253, 224, 141, 0.88)";
+  ctx.beginPath();
+  ctx.arc(w / 2, innerY + innerH * 0.42, 62, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#110f1b";
+  ctx.beginPath();
+  ctx.moveTo(innerX, innerY + innerH);
+  ctx.lineTo(innerX, innerY + innerH * 0.68);
+  ctx.lineTo(w * 0.38, innerY + innerH * 0.48);
+  ctx.lineTo(w * 0.56, innerY + innerH * 0.6);
+  ctx.lineTo(w * 0.74, innerY + innerH * 0.44);
+  ctx.lineTo(innerX + innerW, innerY + innerH * 0.64);
+  ctx.lineTo(innerX + innerW, innerY + innerH);
+  ctx.closePath();
+  ctx.fill();
+
+  const artTex = new THREE.CanvasTexture(canvas);
+  artTex.colorSpace = THREE.SRGBColorSpace;
+  return artTex;
+}

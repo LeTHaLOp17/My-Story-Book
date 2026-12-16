@@ -1,13 +1,16 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { BookCatalogEntry } from "@/types/book";
 import {
   createBookPagesTexture,
   createBookSpineTexture,
   createCityWindowTexture,
   createContactShadowTexture,
+  createFramedArtTexture,
   createKeycapGridTexture,
   createMainMonitorTexture,
+  createOakBumpTexture,
   createOakCabinetTexture,
   createSideMonitorTexture,
   createWallPlasterBump,
@@ -190,10 +193,13 @@ export function buildRoomScene(
   );
 
   const oakTex = track(createOakCabinetTexture());
+  const oakBump = track(createOakBumpTexture());
   const oakCabinetMat = track(
     new THREE.MeshStandardMaterial({
       map: oakTex,
-      roughness: 0.58,
+      bumpMap: oakBump,
+      bumpScale: 0.004,
+      roughness: 0.52,
       metalness: 0.06,
     })
   );
@@ -275,20 +281,58 @@ export function buildRoomScene(
   baseboard.position.set(0, 0.055, -2.165);
   scene.add(baseboard);
 
-  // Subtle recessed architectural acoustic slat panel behind Gaming Wall
-  const slatGroup = new THREE.Group();
-  const slatMat = track(
-    new THREE.MeshStandardMaterial({ color: 0x1c202c, roughness: 0.78 })
+  // Real Oak Acoustic Wood Slat Panel over dark charcoal acoustic felt behind Gaming Wall
+  const acousticFelt = new THREE.Mesh(
+    track(new THREE.BoxGeometry(1.75, 1.45, 0.014)),
+    charcoalClothMat
   );
-  for (let i = 0; i < 16; i++) {
+  acousticFelt.position.set(-1.55, 1.56, -2.168);
+  scene.add(acousticFelt);
+
+  const slatGroup = new THREE.Group();
+  for (let i = 0; i < 18; i++) {
     const slat = new THREE.Mesh(
-      track(new THREE.BoxGeometry(0.045, 1.35, 0.025)),
-      slatMat
+      track(new RoundedBoxGeometry(0.042, 1.44, 0.024, 2, 0.004)),
+      oakCabinetMat
     );
-    slat.position.set(-2.35 + i * 0.1, 1.55, -2.155);
+    slat.position.set(-2.36 + i * 0.095, 1.56, -2.152);
+    slat.castShadow = true;
     slatGroup.add(slat);
   }
   scene.add(slatGroup);
+
+  // Recessed architectural ceiling downlight cans casting subtle warm pools
+  [-1.55, 0.05, 1.55].forEach((cx) => {
+    const canRim = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.068, 0.068, 0.015, 24)),
+      blackSteelMat
+    );
+    canRim.position.set(cx, 2.852, -0.8);
+    const canBulb = new THREE.Mesh(
+      track(new THREE.CircleGeometry(0.048, 24)),
+      track(new THREE.MeshBasicMaterial({ color: 0xffefc8 }))
+    );
+    canBulb.rotation.x = Math.PI / 2;
+    canBulb.position.set(cx, 2.842, -0.8);
+    scene.add(canRim, canBulb);
+  });
+
+  // Gallery framed art print with off-white passe-partout mat & glass reflection on wall right
+  const framedArtTex = track(createFramedArtTexture());
+  const frameGroup = new THREE.Group();
+  frameGroup.position.set(2.85, 1.62, -1.35);
+  frameGroup.rotation.y = -Math.PI / 2;
+  const frameOuter = new THREE.Mesh(
+    track(new RoundedBoxGeometry(0.54, 0.68, 0.028, 3, 0.004)),
+    walnutMat
+  );
+  const framePrint = new THREE.Mesh(
+    track(new THREE.PlaneGeometry(0.47, 0.61)),
+    track(new THREE.MeshStandardMaterial({ map: framedArtTex, roughness: 0.35 }))
+  );
+  framePrint.position.z = 0.015;
+  frameGroup.add(frameOuter, framePrint);
+  scene.add(frameGroup);
 
   // Back wall recessed warm cove strip
   const coveMat = track(
@@ -369,16 +413,26 @@ export function buildRoomScene(
   addContactShadow(scene, 0.92, 0.003, -1.72, 0.42, 0.42, 0.72);
   addContactShadow(scene, 0.04, 0.003, -1.46, 1.65, 0.65, 0.7);
 
-  // Sculptural potted Snake Plant grounded at y = 0 beside bookshelf
+  // Sculpted Lathe Ceramic Planter Pot & Curved Leaves beside Bookshelf
   const plantGroup = new THREE.Group();
   plantGroup.position.set(0.92, 0, -1.72);
   scene.add(plantGroup);
+  const potProfile = [
+    new THREE.Vector2(0, 0),
+    new THREE.Vector2(0.095, 0),
+    new THREE.Vector2(0.118, 0.1),
+    new THREE.Vector2(0.132, 0.24),
+    new THREE.Vector2(0.128, 0.285),
+    new THREE.Vector2(0.116, 0.285),
+    new THREE.Vector2(0.105, 0.23),
+    new THREE.Vector2(0, 0.23),
+  ];
   const potMesh = new THREE.Mesh(
-    track(new THREE.CylinderGeometry(0.13, 0.1, 0.28, 20)),
-    track(new THREE.MeshStandardMaterial({ color: 0x262933, roughness: 0.72 }))
+    track(new THREE.LatheGeometry(potProfile, 32)),
+    track(new THREE.MeshStandardMaterial({ color: 0x2a2e38, roughness: 0.58 }))
   );
-  potMesh.position.y = 0.14;
   potMesh.castShadow = true;
+  potMesh.receiveShadow = true;
   plantGroup.add(potMesh);
 
   const leafMat = track(
@@ -412,12 +466,12 @@ export function buildRoomScene(
 
   const gDeskTopY = 0.755;
   const gDeskTop = new THREE.Mesh(
-    track(new THREE.BoxGeometry(1.74, 0.034, 0.78)),
+    track(new RoundedBoxGeometry(1.74, 0.036, 0.78, 4, 0.008)),
     track(
       new THREE.MeshStandardMaterial({
         color: 0x161820,
-        roughness: 0.45,
-        metalness: 0.25,
+        roughness: 0.42,
+        metalness: 0.22,
       })
     )
   );
@@ -469,7 +523,7 @@ export function buildRoomScene(
 
   const kbTex = track(createKeycapGridTexture());
   const kbBase = new THREE.Mesh(
-    track(new THREE.BoxGeometry(0.36, 0.016, 0.13)),
+    track(new RoundedBoxGeometry(0.365, 0.016, 0.135, 3, 0.004)),
     blackSteelMat
   );
   kbBase.position.set(-0.2, gDeskTopY + 0.011, 0.15);
@@ -483,10 +537,49 @@ export function buildRoomScene(
   kbKeys.position.set(-0.2, gDeskTopY + 0.02, 0.15);
   gamingStation.add(kbKeys);
 
-  // Pair of compact studio speakers flanking main monitor
+  // Physical 3D Instanced Mechanical Keycaps (70 sculpted key blocks!)
+  const keyGeo = track(new RoundedBoxGeometry(0.0165, 0.007, 0.016, 2, 0.002));
+  const keyCapMat = track(
+    new THREE.MeshStandardMaterial({ color: 0x282c3a, roughness: 0.48, metalness: 0.1 })
+  );
+  const keyInst = new THREE.InstancedMesh(keyGeo, keyCapMat, 70);
+  const dummy = new THREE.Object3D();
+  let ki = 0;
+  for (let kr = 0; kr < 5; kr++) {
+    for (let kc = 0; kc < 14; kc++) {
+      dummy.position.set(
+        -0.352 + kc * 0.0235,
+        gDeskTopY + 0.022,
+        0.104 + kr * 0.022
+      );
+      dummy.updateMatrix();
+      keyInst.setMatrixAt(ki++, dummy.matrix);
+    }
+  }
+  keyInst.instanceMatrix.needsUpdate = true;
+  gamingStation.add(keyInst);
+
+  // Braided Coiled USB-C Aviator Cable running from keyboard rear onto desk pad
+  const cablePts: THREE.Vector3[] = [];
+  for (let ci = 0; ci <= 36; ci++) {
+    const u = ci / 36;
+    const tx = -0.22 - u * 0.14;
+    const coilA = u * Math.PI * 16;
+    const ty = gDeskTopY + 0.011 + Math.sin(coilA) * 0.006;
+    const tz = 0.065 + Math.cos(coilA) * 0.006 - u * 0.02;
+    cablePts.push(new THREE.Vector3(tx, ty, tz));
+  }
+  cablePts.push(new THREE.Vector3(-0.36, gDeskTopY + 0.008, -0.14));
+  const usbCable = new THREE.Mesh(
+    track(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cablePts), 64, 0.0032, 8, false)),
+    track(new THREE.MeshStandardMaterial({ color: 0x5b21b6, roughness: 0.6 }))
+  );
+  gamingStation.add(usbCable);
+
+  // Pair of compact beveled studio speakers flanking main monitor
   [-0.56, 0.28].forEach((sx) => {
     const spk = new THREE.Mesh(
-      track(new THREE.BoxGeometry(0.11, 0.19, 0.13)),
+      track(new RoundedBoxGeometry(0.11, 0.19, 0.13, 3, 0.008)),
       charcoalClothMat
     );
     spk.position.set(sx, gDeskTopY + 0.095, -0.2);
@@ -494,19 +587,32 @@ export function buildRoomScene(
     gamingStation.add(spk);
 
     const woofer = new THREE.Mesh(
-      track(new THREE.RingGeometry(0.018, 0.032, 18)),
+      track(new THREE.RingGeometry(0.018, 0.032, 24)),
       brassMat
     );
     woofer.position.set(sx, gDeskTopY + 0.075, -0.134);
     gamingStation.add(woofer);
   });
 
-  const mouseBody = new THREE.Mesh(
-    track(new THREE.BoxGeometry(0.062, 0.026, 0.105)),
+  // Sculpted Curved Ergonomic Wireless Gaming Mouse (dome arc + scroll wheel)
+  const mouseDome = new THREE.Mesh(
+    track(
+      new THREE.SphereGeometry(0.036, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.5)
+    ),
     charcoalClothMat
   );
-  mouseBody.position.set(0.11, gDeskTopY + 0.016, 0.16);
-  gamingStation.add(mouseBody);
+  mouseDome.scale.set(0.84, 0.8, 1.48);
+  mouseDome.position.set(0.11, gDeskTopY + 0.004, 0.16);
+  mouseDome.castShadow = true;
+  gamingStation.add(mouseDome);
+
+  const scrollWheel = new THREE.Mesh(
+    track(new THREE.CylinderGeometry(0.005, 0.005, 0.007, 14)),
+    brassMat
+  );
+  scrollWheel.rotation.z = Math.PI / 2;
+  scrollWheel.position.set(0.11, gDeskTopY + 0.028, 0.138);
+  gamingStation.add(scrollWheel);
 
   // Dual Gaming Monitors (Main Wide + Side Vertical)
   const mainScreenTex = track(createMainMonitorTexture());
@@ -688,20 +794,31 @@ export function buildRoomScene(
   glassPanel.position.set(-0.114, 0.23, 0);
   pcGroup.add(glassPanel);
 
-  // Anodized Headphone Stand & Over-Ear Headphones
+  // Padded Studio Headphone Stand with Oval Earcups & Cushioned Arch
   const hsStand = new THREE.Mesh(
-    track(new THREE.CylinderGeometry(0.008, 0.045, 0.26, 12)),
+    track(new THREE.CylinderGeometry(0.007, 0.045, 0.26, 16)),
     blackSteelMat
   );
   hsStand.position.set(-0.62, gDeskTopY + 0.13, 0.2);
   gamingStation.add(hsStand);
 
   const hsBand = new THREE.Mesh(
-    track(new THREE.TorusGeometry(0.055, 0.011, 8, 20, Math.PI)),
+    track(new THREE.TorusGeometry(0.056, 0.011, 10, 24, Math.PI)),
     charcoalClothMat
   );
   hsBand.position.set(-0.62, gDeskTopY + 0.23, 0.2);
   gamingStation.add(hsBand);
+
+  [-0.056, 0.056].forEach((ex) => {
+    const earCup = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.032, 0.032, 0.022, 20)),
+      charcoalClothMat
+    );
+    earCup.rotation.z = Math.PI / 2;
+    earCup.position.set(-0.62 + ex, gDeskTopY + 0.195, 0.2);
+    earCup.scale.set(1.18, 1, 0.9);
+    gamingStation.add(earCup);
+  });
 
   // Grounded Ergonomic Desk Chair at y = 0
   const chair = new THREE.Group();
@@ -1035,7 +1152,7 @@ export function buildRoomScene(
 
   const rDeskTopY = 0.74;
   const rSlab = new THREE.Mesh(
-    track(new THREE.BoxGeometry(1.16, 0.038, 0.72)),
+    track(new RoundedBoxGeometry(1.16, 0.04, 0.72, 4, 0.008)),
     readingTopMat
   );
   rSlab.position.set(0, rDeskTopY - 0.019, 0);
@@ -1060,14 +1177,32 @@ export function buildRoomScene(
     readingStation.add(leg);
   });
 
-  // Subtle dark leather reading desk blotter ready for placing selected book
+  // Subtle dark leather reading desk blotter + closed journal + fountain pen ready for book
   const blotter = new THREE.Mesh(
-    track(new THREE.BoxGeometry(0.56, 0.004, 0.4)),
-    track(new THREE.MeshStandardMaterial({ color: 0x18151d, roughness: 0.82 }))
+    track(new RoundedBoxGeometry(0.56, 0.005, 0.4, 2, 0.002)),
+    track(new THREE.MeshStandardMaterial({ color: 0x18151d, roughness: 0.78 }))
   );
-  blotter.position.set(-0.14, rDeskTopY + 0.002, 0.04);
+  blotter.position.set(-0.14, rDeskTopY + 0.0025, 0.04);
   blotter.receiveShadow = true;
   readingStation.add(blotter);
+
+  const fieldJournal = new THREE.Mesh(
+    track(new RoundedBoxGeometry(0.14, 0.014, 0.2, 2, 0.003)),
+    track(new THREE.MeshStandardMaterial({ color: 0x3b1f2b, roughness: 0.75 }))
+  );
+  fieldJournal.position.set(-0.34, rDeskTopY + 0.012, 0.06);
+  fieldJournal.rotation.y = 0.24;
+  fieldJournal.castShadow = true;
+  readingStation.add(fieldJournal);
+
+  const fountainPen = new THREE.Mesh(
+    track(new THREE.CylinderGeometry(0.005, 0.004, 0.135, 12)),
+    brassMat
+  );
+  fountainPen.rotation.z = Math.PI / 2;
+  fountainPen.rotation.y = 0.52;
+  fountainPen.position.set(-0.22, rDeskTopY + 0.009, 0.14);
+  readingStation.add(fountainPen);
 
   // Brass Articulated Desk Lamp (right rear of reading table)
   const lampGroup = new THREE.Group();
@@ -1097,58 +1232,92 @@ export function buildRoomScene(
   lArm.rotation.y = 0.4;
   lampGroup.add(lArm);
 
+  // Spun Lathe Brass Banker/Architect Shade
+  const shadeProfile = [
+    new THREE.Vector2(0.016, 0.1),
+    new THREE.Vector2(0.038, 0.078),
+    new THREE.Vector2(0.072, 0.032),
+    new THREE.Vector2(0.088, 0),
+    new THREE.Vector2(0.084, 0),
+    new THREE.Vector2(0.068, 0.03),
+    new THREE.Vector2(0.016, 0.095),
+  ];
   const lShade = new THREE.Mesh(
-    track(new THREE.ConeGeometry(0.082, 0.1, 24, 1, false)),
+    track(new THREE.LatheGeometry(shadeProfile, 36)),
     brassMat
   );
-  lShade.position.set(-0.16, 0.39, 0.1);
+  lShade.position.set(-0.16, 0.34, 0.1);
   lShade.rotation.z = 0.42;
+  lShade.castShadow = true;
   lampGroup.add(lShade);
 
   const bulbGlow = new THREE.Mesh(
-    track(new THREE.SphereGeometry(0.025, 12, 12)),
+    track(new THREE.SphereGeometry(0.025, 16, 16)),
     track(new THREE.MeshBasicMaterial({ color: 0xffe4a0 }))
   );
   bulbGlow.position.set(-0.17, 0.35, 0.1);
   lampGroup.add(bulbGlow);
 
-  // Realistic 3D Porcelain Coffee Cup & Saucer with Top-View Espresso Surface
+  // Realistic 48-seg Lathe Porcelain Coffee Cup & Curved Rim Saucer
   const coffeeGroup = new THREE.Group();
   coffeeGroup.position.set(0.32, rDeskTopY, 0.11);
   readingStation.add(coffeeGroup);
 
   const coaster = new THREE.Mesh(
-    track(new THREE.CylinderGeometry(0.068, 0.068, 0.005, 28)),
+    track(new THREE.CylinderGeometry(0.068, 0.068, 0.005, 36)),
     track(new THREE.MeshStandardMaterial({ color: 0x261a14, roughness: 0.85 }))
   );
   coaster.position.y = 0.0025;
   coffeeGroup.add(coaster);
 
   const ceramicMat = track(
-    new THREE.MeshStandardMaterial({
+    new THREE.MeshPhysicalMaterial({
       color: 0xf6f3ee,
-      roughness: 0.18,
-      metalness: 0.05,
+      roughness: 0.12,
+      metalness: 0.04,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.1,
     })
   );
+
+  const saucerPts = [
+    new THREE.Vector2(0, 0),
+    new THREE.Vector2(0.034, 0),
+    new THREE.Vector2(0.056, 0.009),
+    new THREE.Vector2(0.064, 0.016),
+    new THREE.Vector2(0.06, 0.017),
+    new THREE.Vector2(0.035, 0.006),
+    new THREE.Vector2(0, 0.005),
+  ];
   const saucer = new THREE.Mesh(
-    track(new THREE.CylinderGeometry(0.062, 0.036, 0.012, 28)),
+    track(new THREE.LatheGeometry(saucerPts, 48)),
     ceramicMat
   );
-  saucer.position.y = 0.011;
+  saucer.position.y = 0.005;
   saucer.castShadow = true;
+  saucer.receiveShadow = true;
   coffeeGroup.add(saucer);
 
+  const cupPts = [
+    new THREE.Vector2(0, 0.006),
+    new THREE.Vector2(0.026, 0.006),
+    new THREE.Vector2(0.034, 0.025),
+    new THREE.Vector2(0.041, 0.062),
+    new THREE.Vector2(0.037, 0.064),
+    new THREE.Vector2(0.031, 0.028),
+    new THREE.Vector2(0.022, 0.012),
+    new THREE.Vector2(0, 0.012),
+  ];
   const cupBody = new THREE.Mesh(
-    track(new THREE.CylinderGeometry(0.04, 0.029, 0.058, 28)),
+    track(new THREE.LatheGeometry(cupPts, 48)),
     ceramicMat
   );
-  cupBody.position.y = 0.044;
+  cupBody.position.y = 0.006;
   cupBody.castShadow = true;
   coffeeGroup.add(cupBody);
 
   const cupHandle = new THREE.Mesh(
-    track(new THREE.TorusGeometry(0.018, 0.005, 8, 18, Math.PI)),
+    track(new THREE.TorusGeometry(0.018, 0.005, 12, 24, Math.PI)),
     ceramicMat
   );
   cupHandle.rotation.z = -Math.PI / 2;
@@ -1158,16 +1327,17 @@ export function buildRoomScene(
   const coffeeTex = track(texLoader.load("/images/coffee-topview.jpg"));
   coffeeTex.colorSpace = THREE.SRGBColorSpace;
   const coffeeLiquid = new THREE.Mesh(
-    track(new THREE.CircleGeometry(0.037, 28)),
+    track(new THREE.CircleGeometry(0.037, 36)),
     track(
-      new THREE.MeshStandardMaterial({
+      new THREE.MeshPhysicalMaterial({
         map: coffeeTex,
-        roughness: 0.25,
+        roughness: 0.16,
+        clearcoat: 0.7,
       })
     )
   );
   coffeeLiquid.rotation.x = -Math.PI / 2;
-  coffeeLiquid.position.y = 0.0735;
+  coffeeLiquid.position.y = 0.065;
   coffeeGroup.add(coffeeLiquid);
 
   // Delicate translucent 3D steam wisps rising above cup

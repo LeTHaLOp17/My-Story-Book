@@ -3,6 +3,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { Clock, Compass, Monitor, Moon, RotateCcw, Smartphone, Sun } from "lucide-react";
 import type { BookCatalogEntry } from "@/types/book";
 import BookInspectModal from "./BookInspectModal";
@@ -161,6 +165,27 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
     const built = buildRoomScene(books, nightRef.current, renderer);
     roomRef.current = built;
 
+    // HDR EffectComposer with subtle UnrealBloom + ACES OutputPass
+    const rt = new THREE.WebGLRenderTarget(
+      container.clientWidth,
+      container.clientHeight,
+      { type: THREE.HalfFloatType, samples: 4 }
+    );
+    const composer = new EffectComposer(renderer, rt);
+    composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    composer.setSize(container.clientWidth, container.clientHeight);
+    const renderPass = new RenderPass(built.scene, camera);
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(container.clientWidth, container.clientHeight),
+      0.22,
+      0.45,
+      0.88
+    );
+    const outputPass = new OutputPass();
+    composer.addPass(renderPass);
+    composer.addPass(bloomPass);
+    composer.addPass(outputPass);
+
     const raycaster = new THREE.Raycaster();
     const shelfPullZ = new Map<string, number>();
     books.forEach((b) => shelfPullZ.set(b.slug, 0.075));
@@ -236,7 +261,7 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       built.hoverLight.intensity +=
         (targetHoverIntensity - built.hoverLight.intensity) * 0.14;
 
-      renderer.render(built.scene, camera);
+      composer.render();
     };
 
     rafId = window.requestAnimationFrame(animate);
@@ -250,6 +275,8 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       camera.aspect = asp;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      composer.setSize(w, h);
+      bloomPass.resolution.set(w, h);
     };
     window.addEventListener("resize", onResize);
 
@@ -257,6 +284,8 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
       if (navTimerRef.current) window.clearTimeout(navTimerRef.current);
+      composer.dispose();
+      rt.dispose();
       built.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
