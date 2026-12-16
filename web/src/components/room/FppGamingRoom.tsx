@@ -158,7 +158,7 @@ export default function FppGamingRoom({ books }: FppGamingRoomProps) {
     camera.position.copy(eyePos);
     cameraRef.current = camera;
 
-    const built = buildRoomScene(books, nightRef.current);
+    const built = buildRoomScene(books, nightRef.current, renderer);
     roomRef.current = built;
 
     const raycaster = new THREE.Raycaster();

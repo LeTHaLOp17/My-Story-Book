@@ -1,8 +1,8 @@
 import * as THREE from "three";
 
 /**
- * Creates a tileable hardwood plank texture + roughness map using Canvas2D
- * so floor planks catch room lighting and lamp reflections realistically.
+ * Tileable hardwood plank color + roughness maps so floor boards catch
+ * lamp reflections and desk shadow gradients naturally.
  */
 export function createWoodFloorTextures(night: boolean): {
   map: THREE.CanvasTexture;
@@ -48,7 +48,6 @@ export function createWoodFloorTextures(night: boolean): {
       rCtx.fillStyle = `rgb(${roughTone},${roughTone},${roughTone})`;
       rCtx.fillRect(x + 2, y + 2, w - 4, plankH - 4);
 
-      // Subtle wood grain fibers along plank length
       for (let g = 0; g < 18; g++) {
         const gy = y + 6 + ((g * 7.3 + row * 11) % (plankH - 12));
         cCtx.strokeStyle =
@@ -67,7 +66,6 @@ export function createWoodFloorTextures(night: boolean): {
         cCtx.stroke();
       }
     }
-    // Horizontal plank seam
     cCtx.fillStyle = "rgba(0,0,0,0.55)";
     cCtx.fillRect(0, y, size, 3);
     rCtx.fillStyle = "#e0e0e0";
@@ -90,8 +88,8 @@ export function createWoodFloorTextures(night: boolean): {
 }
 
 /**
- * Generates an authentic hardcover cloth book spine texture with gold foil ribs
- * and lengthwise serif spine typography so on the shelf only the binding faces out.
+ * High-contrast 384x1024 gold-embossed cloth spine texture so the book binding
+ * is crisp and readable on the walnut/oak shelf.
  */
 export function createBookSpineTexture(
   title: string,
@@ -105,7 +103,6 @@ export function createBookSpineTexture(
   canvas.height = h;
   const ctx = canvas.getContext("2d")!;
 
-  // Rich cloth-bound royal plum leather gradient across rounded spine curvature
   const grad = ctx.createLinearGradient(0, 0, w, 0);
   grad.addColorStop(0, "#1c0a33");
   grad.addColorStop(0.22, "#421873");
@@ -115,7 +112,6 @@ export function createBookSpineTexture(
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  // Fine linen bookcloth weave lines
   ctx.strokeStyle = "rgba(255,255,255,0.045)";
   ctx.lineWidth = 1.5;
   for (let y = 0; y < h; y += 5) {
@@ -125,7 +121,6 @@ export function createBookSpineTexture(
     ctx.stroke();
   }
 
-  // Gold foil raised binding ribs top & bottom
   const drawRib = (y: number, thick = 14) => {
     const rGrad = ctx.createLinearGradient(0, y, w, y);
     rGrad.addColorStop(0, "#7c5816");
@@ -143,13 +138,11 @@ export function createBookSpineTexture(
   drawRib(h - 148, 8);
   drawRib(h - 118, 14);
 
-  // Volume Crest Plate at Top of Spine
   ctx.fillStyle = "#ffe59e";
   ctx.font = "800 42px Georgia, serif";
   ctx.textAlign = "center";
   ctx.fillText(volLabel, w / 2, 160);
 
-  // Subtle gold diamond rule
   ctx.strokeStyle = "#f2c15a";
   ctx.lineWidth = 3;
   ctx.beginPath();
@@ -157,7 +150,6 @@ export function createBookSpineTexture(
   ctx.lineTo(w / 2 + 64, 186);
   ctx.stroke();
 
-  // Crisp 2-line Stacked Lengthwise Gold-Embossed Title (Ultra-Legible in 3D!)
   const words = title.toUpperCase().split(/\s+/);
   const mid = Math.ceil(words.length / 2);
   const line1 = words.slice(0, mid).join(" ");
@@ -185,19 +177,18 @@ export function createBookSpineTexture(
   }
   ctx.restore();
 
-  // Crisp Author / Edition Footer at bottom spine
   ctx.fillStyle = "#f3e8ff";
   ctx.font = "700 32px Georgia, serif";
   ctx.fillText(authorLine.toUpperCase(), w / 2, h - 54);
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
+  const spineTex = new THREE.CanvasTexture(canvas);
+  spineTex.colorSpace = THREE.SRGBColorSpace;
+  spineTex.anisotropy = 8;
+  return spineTex;
 }
 
 /**
- * Generates realistic cream stacked paper edge texture for hardcover fore-edge & top.
+ * Cream stacked paper edge texture for hardcover page block edges.
  */
 export function createBookPagesTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
@@ -214,14 +205,13 @@ export function createBookPagesTexture(): THREE.CanvasTexture {
     ctx.fillRect(x, 0, 1.5, 512);
   }
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+  const pagesTex = new THREE.CanvasTexture(canvas);
+  pagesTex.colorSpace = THREE.SRGBColorSpace;
+  return pagesTex;
 }
 
 /**
- * Generates an understated dark ultrawide monitor screen UI texture
- * (tactical radar & ambient code workspace — clean, non-cartoonish).
+ * Understated dark ultrawide monitor desktop texture (topographic contour + workspace).
  */
 export function createMainMonitorTexture(): THREE.CanvasTexture {
   const w = 1024;
@@ -238,7 +228,6 @@ export function createMainMonitorTexture(): THREE.CanvasTexture {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  // Soft purple-blue desktop ambient orb
   const glow = ctx.createRadialGradient(w * 0.6, h * 0.45, 20, w * 0.6, h * 0.45, 360);
   glow.addColorStop(0, "rgba(139, 92, 246, 0.34)");
   glow.addColorStop(0.5, "rgba(56, 189, 248, 0.12)");
@@ -246,7 +235,6 @@ export function createMainMonitorTexture(): THREE.CanvasTexture {
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
 
-  // Clean topographic contour rings
   ctx.strokeStyle = "rgba(167, 139, 250, 0.14)";
   ctx.lineWidth = 1.5;
   for (let r = 60; r <= 300; r += 44) {
@@ -255,13 +243,11 @@ export function createMainMonitorTexture(): THREE.CanvasTexture {
     ctx.stroke();
   }
 
-  // Dark window frame left side (code/notes workspace)
   ctx.fillStyle = "rgba(15, 20, 34, 0.88)";
   ctx.fillRect(46, 52, 410, 420);
   ctx.strokeStyle = "rgba(148, 163, 184, 0.18)";
   ctx.strokeRect(46, 52, 410, 420);
 
-  // Subtle muted syntax bars
   const lineCols = ["#a78bfa", "#38bdf8", "#94a3b8", "#fbbf24", "#cbd5e1"];
   for (let i = 0; i < 14; i++) {
     ctx.fillStyle = lineCols[i % lineCols.length];
@@ -272,18 +258,17 @@ export function createMainMonitorTexture(): THREE.CanvasTexture {
   }
   ctx.globalAlpha = 1;
 
-  // Minimal dock taskbar
   ctx.fillStyle = "rgba(10, 14, 24, 0.92)";
   ctx.fillRect(w * 0.25, h - 42, w * 0.5, 26);
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
+  const mainMonTex = new THREE.CanvasTexture(canvas);
+  mainMonTex.colorSpace = THREE.SRGBColorSpace;
+  mainMonTex.anisotropy = 8;
+  return mainMonTex;
 }
 
 /**
- * Generates vertical secondary monitor screen (subtle frequency & telemetry display).
+ * Vertical secondary monitor texture (audio spectrum & system telemetry).
  */
 export function createSideMonitorTexture(): THREE.CanvasTexture {
   const w = 512;
@@ -304,7 +289,6 @@ export function createSideMonitorTexture(): THREE.CanvasTexture {
     ctx.stroke();
   }
 
-  // Subtle audio spectrum & system load bars
   for (let i = 0; i < 16; i++) {
     const barH = 40 + ((i * 67) % 190);
     const g = ctx.createLinearGradient(0, 340, 0, 340 - barH);
@@ -314,21 +298,19 @@ export function createSideMonitorTexture(): THREE.CanvasTexture {
     ctx.fillRect(48 + i * 26, 340 - barH, 16, barH);
   }
 
-  // Lower log lines
   for (let j = 0; j < 11; j++) {
     ctx.fillStyle = j % 4 === 0 ? "rgba(167, 139, 250, 0.6)" : "rgba(148, 163, 184, 0.35)";
     ctx.fillRect(44, 410 + j * 28, 180 + ((j * 47) % 210), 8);
   }
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
+  const sideMonTex = new THREE.CanvasTexture(canvas);
+  sideMonTex.colorSpace = THREE.SRGBColorSpace;
+  sideMonTex.anisotropy = 8;
+  return sideMonTex;
 }
 
 /**
- * Generates warm smoked white/red oak millwork texture for the bookshelf
- * so 2700K shelf LED strips highlight crisp wood grain instead of dark silhouettes.
+ * Smoked white/red oak millwork texture for the bookshelf.
  */
 export function createOakCabinetTexture(): THREE.CanvasTexture {
   const size = 512;
@@ -362,16 +344,16 @@ export function createOakCabinetTexture(): THREE.CanvasTexture {
     ctx.stroke();
   }
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
+  const oakTex = new THREE.CanvasTexture(canvas);
+  oakTex.wrapS = THREE.RepeatWrapping;
+  oakTex.wrapT = THREE.RepeatWrapping;
+  oakTex.colorSpace = THREE.SRGBColorSpace;
+  oakTex.anisotropy = 8;
+  return oakTex;
 }
 
 /**
- * Generates a plush woven wool rug texture for grounding the workspace.
+ * Woven charcoal wool rug texture.
  */
 export function createWovenRugTexture(): THREE.CanvasTexture {
   const size = 512;
@@ -392,20 +374,19 @@ export function createWovenRugTexture(): THREE.CanvasTexture {
     }
   }
 
-  // Subtle woven inner border frame
   ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
   ctx.lineWidth = 6;
   ctx.strokeRect(18, 18, size - 36, size - 36);
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+  const rugTex = new THREE.CanvasTexture(canvas);
+  rugTex.wrapS = THREE.RepeatWrapping;
+  rugTex.wrapT = THREE.RepeatWrapping;
+  rugTex.colorSpace = THREE.SRGBColorSpace;
+  return rugTex;
 }
 
 /**
- * Generates realistic mechanical keyboard keycaps + warm soft underglow spacing.
+ * Sculpted mechanical keycap deck texture.
  */
 export function createKeycapGridTexture(): THREE.CanvasTexture {
   const w = 512;
@@ -439,8 +420,131 @@ export function createKeycapGridTexture(): THREE.CanvasTexture {
     }
   }
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
+  const keyTex = new THREE.CanvasTexture(canvas);
+  keyTex.colorSpace = THREE.SRGBColorSpace;
+  keyTex.anisotropy = 8;
+  return keyTex;
+}
+
+/**
+ * Subtle matte micro-plaster bump relief so walls catch oblique light naturally.
+ */
+export function createWallPlasterBump(): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#808080";
+  ctx.fillRect(0, 0, size, size);
+
+  for (let i = 0; i < 2400; i++) {
+    const x = (i * 73) % size;
+    const y = (i * 137) % size;
+    const shade = 112 + (i % 32);
+    ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+    ctx.fillRect(x, y, 2, 2);
+  }
+
+  const bumpTex = new THREE.CanvasTexture(canvas);
+  bumpTex.wrapS = THREE.RepeatWrapping;
+  bumpTex.wrapT = THREE.RepeatWrapping;
+  bumpTex.repeat.set(4, 2);
+  return bumpTex;
+}
+
+/**
+ * Atmospheric lakeside window glass texture (night city bokeh or soft daytime mist).
+ */
+export function createCityWindowTexture(night: boolean): THREE.CanvasTexture {
+  const w = 512;
+  const h = 768;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  if (night) {
+    sky.addColorStop(0, "#070b18");
+    sky.addColorStop(0.55, "#111b36");
+    sky.addColorStop(0.75, "#1b2848");
+    sky.addColorStop(1, "#090f20");
+  } else {
+    sky.addColorStop(0, "#6d9ac9");
+    sky.addColorStop(0.55, "#b7d3ea");
+    sky.addColorStop(0.78, "#dce8f2");
+    sky.addColorStop(1, "#87a4bf");
+  }
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+
+  const orb = ctx.createRadialGradient(w * 0.72, h * 0.24, 6, w * 0.72, h * 0.24, 110);
+  orb.addColorStop(0, night ? "rgba(226, 232, 240, 0.9)" : "rgba(255, 249, 224, 0.95)");
+  orb.addColorStop(0.25, night ? "rgba(147, 197, 253, 0.3)" : "rgba(254, 240, 138, 0.4)");
+  orb.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = orb;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.fillStyle = night ? "#080c17" : "#647d96";
+  ctx.beginPath();
+  ctx.moveTo(0, h * 0.68);
+  const heights = [0.62, 0.56, 0.64, 0.52, 0.59, 0.63, 0.55, 0.61, 0.65];
+  heights.forEach((hf, idx) => {
+    ctx.lineTo((idx / (heights.length - 1)) * w, h * hf);
+  });
+  ctx.lineTo(w, h * 0.76);
+  ctx.lineTo(0, h * 0.76);
+  ctx.closePath();
+  ctx.fill();
+
+  if (night) {
+    for (let i = 0; i < 42; i++) {
+      const bx = ((i * 59) % (w - 40)) + 20;
+      const by = h * 0.64 + ((i * 17) % 36);
+      ctx.fillStyle = i % 3 === 0 ? "rgba(251, 191, 36, 0.8)" : "rgba(186, 230, 253, 0.7)";
+      ctx.beginPath();
+      ctx.arc(bx, by, i % 4 === 0 ? 2.4 : 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  const glass = ctx.createLinearGradient(0, 0, w, h);
+  glass.addColorStop(0, "rgba(255,255,255,0.06)");
+  glass.addColorStop(0.5, "rgba(255,255,255,0)");
+  glass.addColorStop(1, "rgba(255,255,255,0.08)");
+  ctx.fillStyle = glass;
+  ctx.fillRect(0, 0, w, h);
+
+  const winTex = new THREE.CanvasTexture(canvas);
+  winTex.colorSpace = THREE.SRGBColorSpace;
+  return winTex;
+}
+
+/**
+ * Radial soft contact ambient occlusion shadow plane for grounded realism.
+ */
+export function createContactShadowTexture(): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+
+  const grad = ctx.createRadialGradient(
+    size / 2,
+    size / 2,
+    size * 0.06,
+    size / 2,
+    size / 2,
+    size * 0.48
+  );
+  grad.addColorStop(0, "rgba(0,0,0,0.68)");
+  grad.addColorStop(0.55, "rgba(0,0,0,0.28)");
+  grad.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  return new THREE.CanvasTexture(canvas);
 }

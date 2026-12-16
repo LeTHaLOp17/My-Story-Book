@@ -1,12 +1,16 @@
 import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { BookCatalogEntry } from "@/types/book";
 import {
   createBookPagesTexture,
   createBookSpineTexture,
+  createCityWindowTexture,
+  createContactShadowTexture,
   createKeycapGridTexture,
   createMainMonitorTexture,
   createOakCabinetTexture,
   createSideMonitorTexture,
+  createWallPlasterBump,
   createWoodFloorTextures,
   createWovenRugTexture,
 } from "./roomTextures";
@@ -33,17 +37,28 @@ export interface BuiltRoomScene {
 
 export function buildRoomScene(
   books: BookCatalogEntry[],
-  initialNight: boolean
+  initialNight: boolean,
+  renderer: THREE.WebGLRenderer
 ): BuiltRoomScene {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(initialNight ? 0x07080f : 0x261f1a);
-  scene.fog = new THREE.FogExp2(initialNight ? 0x07080f : 0x261f1a, 0.075);
+  scene.fog = new THREE.FogExp2(initialNight ? 0x07080f : 0x261f1a, 0.065);
 
   const disposables: Array<{ dispose: () => void }> = [];
   const track = <T extends { dispose: () => void }>(res: T): T => {
     disposables.push(res);
     return res;
   };
+
+  // Physically based interior Image-Based Lighting (makes brass, glass, ceramic, gold foil gleam!)
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envSrc = new RoomEnvironment();
+  const envRT = pmrem.fromScene(envSrc, 0.04);
+  envSrc.dispose();
+  pmrem.dispose();
+  track(envRT);
+  scene.environment = envRT.texture;
+  scene.environmentIntensity = initialNight ? 0.45 : 0.85;
 
   const texLoader = new THREE.TextureLoader();
 
@@ -62,7 +77,9 @@ export function buildRoomScene(
   );
   ceilingFill.position.set(-0.5, 2.75, 1.4);
   ceilingFill.castShadow = true;
-  ceilingFill.shadow.mapSize.set(1024, 1024);
+  ceilingFill.shadow.mapSize.set(2048, 2048);
+  ceilingFill.shadow.normalBias = 0.02;
+  ceilingFill.shadow.radius = 3;
   ceilingFill.shadow.camera.near = 0.5;
   ceilingFill.shadow.camera.far = 7;
   ceilingFill.shadow.camera.left = -3.2;
@@ -127,13 +144,42 @@ export function buildRoomScene(
     })
   );
 
+  const plasterBump = track(createWallPlasterBump());
   const wallMat = track(
     new THREE.MeshStandardMaterial({
       color: initialNight ? 0x121521 : 0x3b332d,
-      roughness: 0.92,
-      metalness: 0.04,
+      bumpMap: plasterBump,
+      bumpScale: 0.008,
+      roughness: 0.9,
+      metalness: 0.03,
     })
   );
+
+  const contactTex = track(createContactShadowTexture());
+  const addContactShadow = (
+    parent: THREE.Object3D,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    d: number,
+    opacity = 0.65
+  ) => {
+    const sh = new THREE.Mesh(
+      track(new THREE.PlaneGeometry(w, d)),
+      track(
+        new THREE.MeshBasicMaterial({
+          map: contactTex,
+          transparent: true,
+          opacity,
+          depthWrite: false,
+        })
+      )
+    );
+    sh.rotation.x = -Math.PI / 2;
+    sh.position.set(x, y, z);
+    parent.add(sh);
+  };
 
   const trimMat = track(
     new THREE.MeshStandardMaterial({
@@ -269,38 +315,59 @@ export function buildRoomScene(
   areaRug.receiveShadow = true;
   scene.add(areaRug);
 
-  // Architectural blackout window & velvet drapes behind right reading studio corner
+  // Architectural skyline window & multi-fold pleated blackout velvet drapes
+  const winTexNight = track(createCityWindowTexture(true));
+  const winTexDay = track(createCityWindowTexture(false));
   const winPaneMat = track(
     new THREE.MeshBasicMaterial({
-      color: initialNight ? 0x162442 : 0x8bb0d6,
+      map: initialNight ? winTexNight : winTexDay,
     })
   );
   const winPane = new THREE.Mesh(
-    track(new THREE.PlaneGeometry(1.12, 1.55)),
+    track(new THREE.PlaneGeometry(1.16, 1.58)),
     winPaneMat
   );
   winPane.position.set(1.74, 1.56, -2.162);
   scene.add(winPane);
 
-  const winFrame = new THREE.Mesh(
-    track(new THREE.BoxGeometry(1.2, 0.04, 0.04)),
+  // Dark aluminum window mullions + center crossbar
+  const mullionV = new THREE.Mesh(
+    track(new THREE.BoxGeometry(0.025, 1.58, 0.035)),
     trimMat
   );
-  winFrame.position.set(1.74, 2.34, -2.15);
+  mullionV.position.set(1.74, 1.56, -2.145);
+  const mullionH = new THREE.Mesh(
+    track(new THREE.BoxGeometry(1.16, 0.025, 0.035)),
+    trimMat
+  );
+  mullionH.position.set(1.74, 1.56, -2.145);
+  scene.add(mullionV, mullionH);
+
+  const winFrame = new THREE.Mesh(
+    track(new THREE.BoxGeometry(1.24, 0.04, 0.05)),
+    trimMat
+  );
+  winFrame.position.set(1.74, 2.36, -2.145);
   scene.add(winFrame);
 
   const drapeMat = track(
-    new THREE.MeshStandardMaterial({ color: 0x1d222e, roughness: 0.9 })
+    new THREE.MeshStandardMaterial({ color: 0x1c212d, roughness: 0.92 })
   );
-  [1.08, 2.4].forEach((dx) => {
-    const drape = new THREE.Mesh(
-      track(new THREE.BoxGeometry(0.28, 2.52, 0.075)),
-      drapeMat
-    );
-    drape.position.set(dx, 1.26, -2.12);
-    drape.castShadow = true;
-    scene.add(drape);
+  [1.06, 2.42].forEach((dx) => {
+    for (let fold = -2; fold <= 2; fold++) {
+      const cylinderFold = new THREE.Mesh(
+        track(new THREE.CylinderGeometry(0.048, 0.052, 2.54, 12)),
+        drapeMat
+      );
+      cylinderFold.position.set(dx + fold * 0.055, 1.27, -2.12 + (fold % 2) * 0.015);
+      cylinderFold.castShadow = true;
+      scene.add(cylinderFold);
+    }
   });
+
+  // Ground contact ambient shadows under potted plant & main shelf
+  addContactShadow(scene, 0.92, 0.003, -1.72, 0.42, 0.42, 0.72);
+  addContactShadow(scene, 0.04, 0.003, -1.46, 1.65, 0.65, 0.7);
 
   // Sculptural potted Snake Plant grounded at y = 0 beside bookshelf
   const plantGroup = new THREE.Group();
@@ -471,6 +538,19 @@ export function buildRoomScene(
   mainScreen.position.set(-0.14, gDeskTopY + 0.31, -0.176);
   gamingStation.add(mainScreen);
 
+  // Monitor Top LED Task Light Bar casting warm downward wash onto keyboard
+  const lightBarBody = new THREE.Mesh(
+    track(new THREE.CylinderGeometry(0.011, 0.011, 0.42, 12)),
+    blackSteelMat
+  );
+  lightBarBody.rotation.z = Math.PI / 2;
+  lightBarBody.position.set(-0.14, gDeskTopY + 0.515, -0.15);
+  gamingStation.add(lightBarBody);
+
+  const monitorKeySpot = new THREE.PointLight(0xffedd5, 0.65, 1.1);
+  monitorKeySpot.position.set(-0.16, gDeskTopY + 0.46, -0.05);
+  gamingStation.add(monitorKeySpot);
+
   // Vertical Left Monitor angled inward
   const sideMonitorGroup = new THREE.Group();
   sideMonitorGroup.position.set(-0.62, gDeskTopY + 0.32, -0.11);
@@ -544,14 +624,60 @@ export function buildRoomScene(
     pcGroup.add(bladeCross);
   }
 
-  // Tempered Glass Side Panel
+  // Interior Motherboard, GPU shroud, illuminated RAM sticks & curved AIO Liquid Tubes
+  const moboPlate = new THREE.Mesh(
+    track(new THREE.BoxGeometry(0.015, 0.34, 0.28)),
+    track(new THREE.MeshStandardMaterial({ color: 0x0b0e14, roughness: 0.5, metalness: 0.4 }))
+  );
+  moboPlate.position.set(0.02, 0.24, -0.04);
+  pcGroup.add(moboPlate);
+
+  const gpuShroud = new THREE.Mesh(
+    track(new THREE.BoxGeometry(0.11, 0.044, 0.24)),
+    track(new THREE.MeshStandardMaterial({ color: 0x262936, roughness: 0.32, metalness: 0.78 }))
+  );
+  gpuShroud.position.set(-0.045, 0.19, -0.02);
+  pcGroup.add(gpuShroud);
+
+  const gpuEdgeLed = new THREE.Mesh(
+    track(new THREE.BoxGeometry(0.008, 0.01, 0.2)),
+    track(new THREE.MeshBasicMaterial({ color: 0xa855f7 }))
+  );
+  gpuEdgeLed.position.set(-0.1, 0.195, -0.02);
+  pcGroup.add(gpuEdgeLed);
+
+  [-0.03, -0.015].forEach((rz) => {
+    const ramStick = new THREE.Mesh(
+      track(new THREE.BoxGeometry(0.02, 0.085, 0.006)),
+      track(new THREE.MeshBasicMaterial({ color: 0x38bdf8 }))
+    );
+    ramStick.position.set(-0.015, 0.295, rz);
+    pcGroup.add(ramStick);
+  });
+
+  const aioCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.02, 0.28, -0.06),
+    new THREE.Vector3(-0.06, 0.34, 0.02),
+    new THREE.Vector3(-0.06, 0.36, 0.12),
+  ]);
+  const aioTube = new THREE.Mesh(
+    track(new THREE.TubeGeometry(aioCurve, 12, 0.006, 8, false)),
+    charcoalClothMat
+  );
+  pcGroup.add(aioTube);
+
+  // Tempered Glass Side Panel (realistic IOR physical sheen)
   const glassMat = track(
     new THREE.MeshPhysicalMaterial({
       color: 0x1e293b,
       transparent: true,
-      opacity: 0.36,
-      roughness: 0.08,
-      metalness: 0.15,
+      opacity: 0.28,
+      roughness: 0.06,
+      metalness: 0.08,
+      clearcoat: 1,
+      clearcoatRoughness: 0.06,
+      ior: 1.5,
+      reflectivity: 0.9,
     })
   );
   const glassPanel = new THREE.Mesh(
@@ -623,6 +749,23 @@ export function buildRoomScene(
   seatCushion.position.set(0, 0.46, 0);
   seatCushion.castShadow = true;
   chair.add(seatCushion);
+
+  // Padded Armrests + Lumbar Bolster + Floor Contact Shadow
+  [-0.27, 0.27].forEach((ax) => {
+    const post = new THREE.Mesh(
+      track(new THREE.BoxGeometry(0.028, 0.22, 0.036)),
+      blackSteelMat
+    );
+    post.position.set(ax, 0.56, -0.02);
+    const pad = new THREE.Mesh(
+      track(new THREE.BoxGeometry(0.06, 0.025, 0.24)),
+      charcoalClothMat
+    );
+    pad.position.set(ax, 0.67, -0.04);
+    chair.add(post, pad);
+  });
+  addContactShadow(chair, 0, 0.004, 0, 0.72, 0.72, 0.72);
+  addContactShadow(gamingStation, 0, 0.004, 0, 1.9, 0.95, 0.6);
 
   const backrest = new THREE.Mesh(
     track(new THREE.BoxGeometry(0.46, 0.72, 0.075)),
@@ -823,12 +966,24 @@ export function buildRoomScene(
     );
     pageBlock.position.set(0, bH / 2, -0.003);
 
-    // Rounded spine binding facing OUT toward FPP camera (+Z)!
+    // Genuine curved cylindrical cloth spine facing OUT toward FPP camera (+Z)!
     const spineCap = new THREE.Mesh(
-      track(new THREE.BoxGeometry(bW, bH, 0.014)),
+      track(
+        new THREE.CylinderGeometry(
+          bW / 2,
+          bW / 2,
+          bH,
+          20,
+          1,
+          true,
+          -Math.PI / 2,
+          Math.PI
+        )
+      ),
       spineMat
     );
-    spineCap.position.set(0, bH / 2, bD / 2 - 0.003);
+    spineCap.position.set(0, bH / 2, bD / 2 - bW * 0.28);
+    spineCap.scale.set(1, 1, 0.45);
     spineCap.castShadow = true;
 
     // Invisible slightly wider raycast hit target on the spine for responsive hover/click
@@ -860,6 +1015,8 @@ export function buildRoomScene(
   readingStation.rotation.y = -0.34;
   scene.add(readingStation);
 
+  // Contact shadows grounding reading desk & coaster
+  addContactShadow(readingStation, 0, 0.004, 0, 1.35, 0.9, 0.62);
   const darkDeskTex = track(texLoader.load("/images/desk-wood-dark.jpg"));
   darkDeskTex.colorSpace = THREE.SRGBColorSpace;
   darkDeskTex.anisotropy = 8;
@@ -1050,7 +1207,9 @@ export function buildRoomScene(
     shelfWarmLight.intensity = night ? 2.2 : 1.6;
     shelfHeroLight.intensity = night ? 2.6 : 1.7;
     lampSpot.intensity = night ? 4.2 : 2.8;
-    winPaneMat.color.setHex(night ? 0x162442 : 0x8bb0d6);
+    winPaneMat.map = night ? winTexNight : winTexDay;
+    winPaneMat.needsUpdate = true;
+    scene.environmentIntensity = night ? 0.45 : 0.85;
 
     wallMat.color.setHex(night ? 0x121521 : 0x3b332d);
     coveMat.color.setHex(night ? 0x6d28d9 : 0xfde68a);
