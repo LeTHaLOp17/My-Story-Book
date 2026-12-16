@@ -20,6 +20,7 @@ import InteractiveBookPlate, { type ClueHotspot } from "./InteractiveBookPlate";
 import CaseSolverLab from "./CaseSolverLab";
 import HandwritingPracticePad from "./HandwritingPracticePad";
 import CaseVisualizations from "./CaseVisualizations";
+import SuspectAvatar from "./SuspectAvatar";
 import {
   SCENE_AUDIO_LABELS,
   suspenseAudio,
@@ -82,6 +83,9 @@ const CHAPTER_PLATES: Record<
     comicSrc: string;
     comicSfx: string;
     comicCaption: string;
+    midComicSrc: string;
+    midComicSfx: string;
+    midComicCaption: string;
     sceneId: StorySceneId;
     plateTitle: string;
     caption: string;
@@ -93,6 +97,9 @@ const CHAPTER_PLATES: Record<
     comicSrc: "/images/comic-ch1-storm.jpg",
     comicSfx: "KRAAK-BOOM!",
     comicCaption: "12:08 AM • Speedboat storm crossing & 68°C espresso forensics",
+    midComicSrc: "/images/comic-ch1-watch.jpg",
+    midComicSfx: "68°C & GLASS!",
+    midComicCaption: "Ayush inspects the cracked Swiss watch, thermometer & cloudy glass stone",
     sceneId: "chapter-1",
     plateTitle: "Plate I • Sub-Level Vault",
     caption: "The 14-ton titanium door remained sealed while Box 09 stood empty.",
@@ -125,6 +132,9 @@ const CHAPTER_PLATES: Record<
     comicSrc: "/images/comic-ch2-library.jpg",
     comicSfx: "ZOOM 400%!",
     comicCaption: "11:42 PM • Ayush freezes Camera 4 and exposes the dry fountain",
+    midComicSrc: "/images/comic-ch2-dust.jpg",
+    midComicSfx: "GYPSUM DUST!",
+    midComicCaption: "Ayush traps Chief Mayank Patel with white ceiling powder in his boot tread",
     sceneId: "chapter-2",
     plateTitle: "Plate II • The Mansion Library",
     caption: "Four suspects wait beside the fireplace while Camera 4 betrays a dry fountain.",
@@ -157,6 +167,9 @@ const CHAPTER_PLATES: Record<
     comicSrc: "/images/comic-ch3-cryo.jpg",
     comicSfx: "45s PURGE!",
     comicCaption: "CRYO TRAP • Blast doors slam as Ayush rips the thermal sensor wire",
+    midComicSrc: "/images/comic-ch3-cipher.jpg",
+    midComicSfx: "D → A UNLOCKED!",
+    midComicCaption: "Frost coats the glass as Ayush cracks GENEVA DOCK FOUR in seconds",
     sceneId: "chapter-3",
     plateTitle: "Plate III • 18cm Cryo Shaft",
     caption: "No human could fit inside 18 centimeters—so Rook sent a silent machine.",
@@ -189,6 +202,9 @@ const CHAPTER_PLATES: Record<
     comicSrc: "/images/comic-ch4-dock.jpg",
     comicSfx: "PIER STANDOFF!",
     comicCaption: "12:38 AM • Rain-soaked showdown beside the torpedo capsule",
+    midComicSrc: "/images/comic-ch4-capsule.jpg",
+    midComicSfx: "CHIMERA DRIVE!",
+    midComicCaption: "Inside the waterproof capsule: the crimson Red Drive & Mahek's warning note",
     sceneId: "chapter-4",
     plateTitle: "Plate IV • Geneva Dock Four",
     caption: "Where the underground lake cooling outflow pipe meets the midnight rain.",
@@ -214,6 +230,9 @@ const CHAPTER_PLATES: Record<
     comicSrc: "/images/comic-ch5-reveal.jpg",
     comicSfx: "CASE CLOSED!",
     comicCaption: "1:15 AM • Four clues shatter Ashish's lie—Mahek leaves one jasmine",
+    midComicSrc: "/images/comic-ch5-jasmine.jpg",
+    midComicSfx: "PICTURE ABHI BAAKI HAI!",
+    midComicCaption: "Cruiser three stands empty—only a single white jasmine flower remains",
     sceneId: "chapter-5",
     plateTitle: "Plate V • Evidence on Mahogany",
     caption: "Two separate crimes solved by coffee heat and a half-turned watch date.",
@@ -726,15 +745,20 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                         : "bg-white/85 border-purple-200"
                     }`}
                   >
-                    <div className="font-serif-display text-xl font-bold">
-                      {s.name}
-                    </div>
-                    <div
-                      className={`font-mono-dossier text-[10px] tracking-wider uppercase mb-2 ${
-                        nightMode ? "text-purple-300" : "text-purple-700"
-                      }`}
-                    >
-                      {s.role}
+                    <div className="flex items-center gap-3 mb-2.5">
+                      <SuspectAvatar id={s.id} name={s.name} />
+                      <div className="min-w-0">
+                        <div className="font-serif-display text-xl font-bold leading-tight">
+                          {s.name}
+                        </div>
+                        <div
+                          className={`font-mono-dossier text-[10px] tracking-wider uppercase mt-0.5 ${
+                            nightMode ? "text-purple-300" : "text-purple-700"
+                          }`}
+                        >
+                          {s.role}
+                        </div>
+                      </div>
                     </div>
                     <p className="text-xs leading-relaxed opacity-85">
                       {s.alibi}
@@ -871,24 +895,41 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
                       <div className="space-y-4 font-serif-display text-base sm:text-[17.5px] lg:text-[18.5px] leading-[1.7] tracking-[0.005em]">
                         {ch.paragraphs.map((p, idx) => (
-                          <p
-                            key={idx}
-                            className={
-                              idx === 0
-                                ? `border-l-4 ${
-                                    nightMode
-                                      ? "border-purple-500/70 bg-purple-950/20"
-                                      : "border-purple-600/70 bg-purple-50/70"
-                                  } pl-3.5 py-2 rounded-r-lg first-letter:float-left first-letter:text-4xl sm:first-letter:text-5xl first-letter:font-bold ${
-                                    nightMode
-                                      ? "first-letter:text-purple-400"
-                                      : "first-letter:text-purple-700"
-                                  } first-letter:pr-2.5 sm:first-letter:pr-3 first-letter:leading-[0.86]`
-                                : ""
-                            }
-                          >
-                            {p}
-                          </p>
+                          <React.Fragment key={idx}>
+                            <p
+                              className={
+                                idx === 0
+                                  ? `border-l-4 ${
+                                      nightMode
+                                        ? "border-purple-500/70 bg-purple-950/20"
+                                        : "border-purple-600/70 bg-purple-50/70"
+                                    } pl-3.5 py-2 rounded-r-lg first-letter:float-left first-letter:text-4xl sm:first-letter:text-5xl first-letter:font-bold ${
+                                      nightMode
+                                        ? "first-letter:text-purple-400"
+                                        : "first-letter:text-purple-700"
+                                    } first-letter:pr-2.5 sm:first-letter:pr-3 first-letter:leading-[0.86]`
+                                  : ""
+                              }
+                            >
+                              {p}
+                            </p>
+                            {idx === 3 && (
+                              <div className="my-5 relative rounded-xl overflow-hidden comic-panel-frame bg-[#080511] not-italic">
+                                <img
+                                  src={plate.midComicSrc}
+                                  alt={`Chapter ${ch.number} climax panel: ${plate.midComicCaption}`}
+                                  className="w-full aspect-video object-cover"
+                                />
+                                <div className="absolute inset-0 comic-halftone pointer-events-none opacity-45" />
+                                <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded bg-fuchsia-600 text-white font-mono-dossier text-[10px] font-bold tracking-wider rotate-1 shadow-lg">
+                                  {plate.midComicSfx}
+                                </div>
+                                <div className="bg-[#0d081a]/95 border-t-2 border-purple-500/60 px-3.5 py-2 text-[11px] font-mono-dossier text-purple-100">
+                                  {plate.midComicCaption}
+                                </div>
+                              </div>
+                            )}
+                          </React.Fragment>
                         ))}
                       </div>
                     </div>
