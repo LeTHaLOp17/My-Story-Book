@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --paper-dossier: #f6f2fb;
-  --paper-aged: #ebe3f5;
-  --ink-charcoal: #1e1b2e;
-  --obsidian-noir: #080511;
-  --mystery-purple: #9333ea;
+  --paper-dossier: #faf7f2;
+  --paper-aged: #efe9de;
+  --ink-charcoal: #181a22;
+  --obsidian-noir: #0b0d13;
+  --mystery-purple: #8b5cf6;
   --orchid-glow: #c084fc;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6.5rem;
-  background-color: #080511;
+  background-color: #0b0d13;
   color: var(--ink-charcoal);
 }
 
 body {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  background-color: #080511;
+  background-color: #0b0d13;
   overflow-x: hidden;
 }
 
@@ -71,56 +71,56 @@ body {
 
 /* Book paper texture & realistic open-book center spine shadow */
 .book-page-paper {
-  background-color: #f6f2fb;
+  background-color: #faf7f2;
   background-image:
-    radial-gradient(rgba(126, 34, 206, 0.045) 1px, transparent 0),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(232, 222, 246, 0.45) 100%);
+    radial-gradient(rgba(30, 41, 59, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(235, 228, 215, 0.5) 100%);
   background-size: 24px 24px, 100% 100%;
 }
 
 .book-page-paper-dark {
-  background-color: #0e0a1a;
+  background-color: #11141d;
   background-image:
-    radial-gradient(rgba(168, 85, 247, 0.065) 1px, transparent 0),
-    linear-gradient(180deg, rgba(24, 16, 44, 0.94) 0%, rgba(11, 7, 22, 0.99) 100%);
+    radial-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 0),
+    linear-gradient(180deg, rgba(22, 26, 38, 0.94) 0%, rgba(14, 17, 26, 0.99) 100%);
   background-size: 24px 24px, 100% 100%;
 }
 
 .book-spine-left {
-  box-shadow: inset -26px 0 38px -22px rgba(30, 16, 48, 0.25);
+  box-shadow: inset -26px 0 38px -22px rgba(15, 23, 42, 0.25);
 }
 
 .book-spine-right {
-  box-shadow: inset 26px 0 38px -22px rgba(30, 16, 48, 0.25);
+  box-shadow: inset 26px 0 38px -22px rgba(15, 23, 42, 0.25);
 }
 
 .book-spine-left-dark {
-  box-shadow: inset -28px 0 42px -20px rgba(4, 2, 10, 0.82);
+  box-shadow: inset -28px 0 42px -20px rgba(3, 5, 10, 0.85);
 }
 
 .book-spine-right-dark {
-  box-shadow: inset 28px 0 42px -20px rgba(4, 2, 10, 0.82);
+  box-shadow: inset 28px 0 42px -20px rgba(3, 5, 10, 0.85);
 }
 
-/* Midnight amethyst thriller desk backdrop */
+/* Midnight slate desk backdrop with subtle amethyst reading-lamp glow */
 .desk-cloth-bg {
-  background-color: #080511;
+  background-color: #090b10;
   background-image:
-    radial-gradient(circle at 50% 14%, rgba(147, 51, 234, 0.2) 0%, transparent 52%),
-    radial-gradient(circle at 82% 52%, rgba(217, 70, 239, 0.09) 0%, transparent 45%),
-    linear-gradient(to right, rgba(192, 132, 252, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(192, 132, 252, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    radial-gradient(circle at 50% 16%, rgba(139, 92, 246, 0.13) 0%, transparent 50%),
+    radial-gradient(circle at 84% 78%, rgba(234, 179, 8, 0.045) 0%, transparent 45%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
 }
 
-/* Comic-book graphic novel halftone & ink-panel treatment */
+/* Comic-book graphic novel ink-panel frame with purple-obsidian shadow */
 .comic-panel-frame {
-  border: 3px solid rgba(168, 85, 247, 0.72);
-  box-shadow: 6px 6px 0px rgba(109, 40, 217, 0.55);
+  border: 2.5px solid #334155;
+  box-shadow: 5px 5px 0px rgba(126, 34, 206, 0.45);
 }
 
 .comic-halftone {
-  background-image: radial-gradient(rgba(192, 132, 252, 0.14) 1px, transparent 0);
+  background-image: radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 0);
   background-size: 7px 7px;
 }
 

@@ -143,10 +143,10 @@ export default function InteractiveBookPlate({
 
       {/* Directly Attached Clue Selector & Detailed Detective Note */}
       <div
-        className={`rounded-xl border transition-all ${compact ? "p-2" : "p-3.5"} ${
+        className={`rounded-xl border transition-all ${compact ? "p-2.5" : "p-3.5"} ${
           nightMode
-            ? "bg-[#120c24]/95 border-purple-500/35 text-slate-100"
-            : "bg-purple-50/95 border-purple-300 text-slate-900"
+            ? "bg-[#151923]/95 border-slate-700/80 text-slate-100"
+            : "bg-white/95 border-stone-300 text-stone-900"
         }`}
       >
         <div
@@ -166,8 +166,8 @@ export default function InteractiveBookPlate({
                     isActive
                       ? "bg-purple-600 text-white shadow-sm"
                       : nightMode
-                      ? "bg-[#1b1333] text-purple-200 border border-purple-500/30 hover:border-purple-400"
-                      : "bg-white text-purple-800 border border-purple-300 hover:border-purple-500"
+                      ? "bg-[#1c2130] text-slate-200 border border-slate-700 hover:border-purple-400"
+                      : "bg-stone-100 text-stone-800 border border-stone-300 hover:border-purple-600"
                   }`}
                 >
                   <span>#{idx + 1}</span>
