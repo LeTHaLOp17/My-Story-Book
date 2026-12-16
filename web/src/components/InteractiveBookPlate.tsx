@@ -61,9 +61,11 @@ export default function InteractiveBookPlate({
         </span>
       </div>
 
-      {/* Framed 2D Book Illustration with Interactive Clue Pins + Live Pop-up Card */}
+      {/* Framed 2D Book Illustration with Exact 3:4 Proportions so Nothing Crops & Pins Align */}
       <div
-        className={`relative rounded-xl overflow-hidden border-2 shadow-xl ${
+        className={`relative mx-auto rounded-xl overflow-hidden border-2 shadow-xl ${
+          compact ? "h-[clamp(165px,42dvh,325px)] w-auto aspect-[3/4]" : "w-full aspect-[3/4]"
+        } ${
           nightMode
             ? "border-purple-500/40 bg-[#080612]"
             : "border-purple-900/25 bg-slate-900"
@@ -72,9 +74,7 @@ export default function InteractiveBookPlate({
         <img
           src={imageSrc}
           alt={caption}
-          className={`w-full object-cover ${
-            compact ? "h-[clamp(115px,27dvh,225px)]" : "aspect-[3/4]"
-          }`}
+          className="w-full h-full object-cover"
         />
 
         {/* Subtle vignette for pin & popup readability */}
