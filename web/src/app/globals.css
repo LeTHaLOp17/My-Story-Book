@@ -74,6 +74,17 @@ body {
   background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
+/* Comic-book graphic novel halftone & ink-panel treatment */
+.comic-panel-frame {
+  border: 3px solid rgba(168, 85, 247, 0.72);
+  box-shadow: 6px 6px 0px rgba(109, 40, 217, 0.55);
+}
+
+.comic-halftone {
+  background-image: radial-gradient(rgba(192, 132, 252, 0.14) 1px, transparent 0);
+  background-size: 7px 7px;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 9px;

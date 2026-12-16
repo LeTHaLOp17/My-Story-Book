@@ -19,7 +19,12 @@ import ScrollGap from "./ScrollGap";
 import InteractiveBookPlate, { type ClueHotspot } from "./InteractiveBookPlate";
 import CaseSolverLab from "./CaseSolverLab";
 import HandwritingPracticePad from "./HandwritingPracticePad";
-import { suspenseAudio } from "@/lib/suspenseAudio";
+import CaseVisualizations from "./CaseVisualizations";
+import {
+  SCENE_AUDIO_LABELS,
+  suspenseAudio,
+  type StorySceneId,
+} from "@/lib/suspenseAudio";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,6 +79,10 @@ const CHAPTER_PLATES: Record<
   number,
   {
     imageSrc: string;
+    comicSrc: string;
+    comicSfx: string;
+    comicCaption: string;
+    sceneId: StorySceneId;
     plateTitle: string;
     caption: string;
     hotspots: ClueHotspot[];
@@ -81,6 +90,10 @@ const CHAPTER_PLATES: Record<
 > = {
   1: {
     imageSrc: "/images/plate-vault.jpg",
+    comicSrc: "/images/comic-ch1-storm.jpg",
+    comicSfx: "KRAAK-BOOM!",
+    comicCaption: "12:08 AM • Speedboat storm crossing & 68°C espresso forensics",
+    sceneId: "chapter-1",
     plateTitle: "Plate I • Sub-Level Vault",
     caption: "The 14-ton titanium door remained sealed while Box 09 stood empty.",
     hotspots: [
@@ -109,6 +122,10 @@ const CHAPTER_PLATES: Record<
   },
   2: {
     imageSrc: "/images/plate-library.jpg",
+    comicSrc: "/images/comic-ch2-library.jpg",
+    comicSfx: "ZOOM 400%!",
+    comicCaption: "11:42 PM • Ayush freezes Camera 4 and exposes the dry fountain",
+    sceneId: "chapter-2",
     plateTitle: "Plate II • The Mansion Library",
     caption: "Four suspects wait beside the fireplace while Camera 4 betrays a dry fountain.",
     hotspots: [
@@ -137,6 +154,10 @@ const CHAPTER_PLATES: Record<
   },
   3: {
     imageSrc: "/images/plate-shaft.jpg",
+    comicSrc: "/images/comic-ch3-cryo.jpg",
+    comicSfx: "45s PURGE!",
+    comicCaption: "CRYO TRAP • Blast doors slam as Ayush rips the thermal sensor wire",
+    sceneId: "chapter-3",
     plateTitle: "Plate III • 18cm Cryo Shaft",
     caption: "No human could fit inside 18 centimeters—so Rook sent a silent machine.",
     hotspots: [
@@ -165,6 +186,10 @@ const CHAPTER_PLATES: Record<
   },
   4: {
     imageSrc: "/images/plate-dock.jpg",
+    comicSrc: "/images/comic-ch4-dock.jpg",
+    comicSfx: "PIER STANDOFF!",
+    comicCaption: "12:38 AM • Rain-soaked showdown beside the torpedo capsule",
+    sceneId: "chapter-4",
     plateTitle: "Plate IV • Geneva Dock Four",
     caption: "Where the underground lake cooling outflow pipe meets the midnight rain.",
     hotspots: [
@@ -186,6 +211,10 @@ const CHAPTER_PLATES: Record<
   },
   5: {
     imageSrc: "/images/plate-evidence.jpg",
+    comicSrc: "/images/comic-ch5-reveal.jpg",
+    comicSfx: "CASE CLOSED!",
+    comicCaption: "1:15 AM • Four clues shatter Ashish's lie—Mahek leaves one jasmine",
+    sceneId: "chapter-5",
     plateTitle: "Plate V • Evidence on Mahogany",
     caption: "Two separate crimes solved by coffee heat and a half-turned watch date.",
     hotspots: [
@@ -218,6 +247,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
   const [nightMode, setNightMode] = useState(true);
   const [showSuspectClues, setShowSuspectClues] = useState(false);
   const [ambienceOn, setAmbienceOn] = useState(false);
+  const [activeScene, setActiveScene] = useState<StorySceneId>("cover");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeChapterLabel, setActiveChapterLabel] = useState("Hardcover Cover");
   const mainRef = useRef<HTMLDivElement>(null);
@@ -226,7 +256,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
     setAmbienceOn((prev) => {
       const next = !prev;
       if (next) {
-        suspenseAudio.start();
+        suspenseAudio.start(activeScene);
       } else {
         suspenseAudio.stop();
       }
@@ -234,8 +264,22 @@ export default function StoryExperience({ data }: { data: StoryData }) {
     });
   };
 
+  const playSceneAudio = (scene: StorySceneId) => {
+    setActiveScene(scene);
+    if (!ambienceOn) {
+      setAmbienceOn(true);
+      suspenseAudio.start(scene);
+    } else {
+      suspenseAudio.setScene(scene);
+    }
+  };
+
   useEffect(() => {
+    const unsub = suspenseAudio.subscribeScene((scene) => {
+      setActiveScene(scene);
+    });
     return () => {
+      unsub();
       suspenseAudio.stop();
     };
   }, []);
@@ -274,13 +318,20 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         );
 
         const label = spread.dataset.bookLabel;
-        if (label) {
+        const scene = spread.dataset.sceneId as StorySceneId | undefined;
+        if (label || scene) {
           ScrollTrigger.create({
             trigger: spread,
             start: "top 55%",
             end: "bottom 45%",
-            onEnter: () => setActiveChapterLabel(label),
-            onEnterBack: () => setActiveChapterLabel(label),
+            onEnter: () => {
+              if (label) setActiveChapterLabel(label);
+              if (scene) suspenseAudio.setScene(scene);
+            },
+            onEnterBack: () => {
+              if (label) setActiveChapterLabel(label);
+              if (scene) suspenseAudio.setScene(scene);
+            },
           });
         }
       });
@@ -353,12 +404,14 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               {ambienceOn ? (
                 <>
                   <Volume2 className="w-3.5 h-3.5 text-fuchsia-400" />
-                  <span className="hidden sm:inline">Suspense On</span>
+                  <span className="hidden sm:inline">
+                    {SCENE_AUDIO_LABELS[activeScene]}
+                  </span>
                 </>
               ) : (
                 <>
                   <VolumeX className="w-3.5 h-3.5 text-slate-400" />
-                  <span className="hidden sm:inline">Ambience</span>
+                  <span className="hidden sm:inline">Story Audio</span>
                 </>
               )}
             </button>
@@ -439,6 +492,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         {/* HARDCOVER BOOK COVER HERO */}
         <section
           data-book-label="Hardcover Edition"
+          data-scene-id="cover"
           className="book-spread max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 md:py-14"
         >
           <div className="relative rounded-2xl overflow-hidden shadow-[0_28px_90px_rgba(0,0,0,0.85)] border border-purple-500/40 bg-gradient-to-br from-[#1b102d] via-[#0e0a1a] to-[#07050e] grid grid-cols-1 md:grid-cols-12">
@@ -519,18 +573,30 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                   <Compass className="w-4 h-4 text-fuchsia-300" />
                   Chapter 1
                 </a>
+                <button
+                  type="button"
+                  onClick={() => playSceneAudio("cover")}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#140e26] hover:bg-[#1d1436] border border-fuchsia-500/40 text-fuchsia-200 text-sm transition cursor-pointer"
+                >
+                  <Volume2 className="w-4 h-4 text-fuchsia-400" />
+                  Hear Storm Audio
+                </button>
               </div>
             </div>
 
-            {/* Cover Frontispiece 2D Illustration */}
+            {/* Cover Frontispiece Comic Graphic-Novel Illustration */}
             <div className="md:col-span-5 p-6 sm:p-8 flex items-center justify-center bg-[#080511]/85">
-              <div className="relative rounded-xl overflow-hidden border-2 border-purple-500/45 shadow-2xl max-w-xs w-full">
+              <div className="relative rounded-xl overflow-hidden comic-panel-frame max-w-xs w-full">
                 <img
-                  src="/images/plate-vault.jpg"
-                  alt="Cover illustration: Ayush Kumar Patel before the Meridian Vault"
+                  src="/images/comic-cover.jpg"
+                  alt="Comic book cover: Ayush Kumar Patel before the Meridian Vault"
                   className="w-full aspect-[3/4] object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 to-transparent text-center">
+                <div className="absolute inset-0 comic-halftone pointer-events-none opacity-60" />
+                <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-purple-600 text-white font-mono-dossier text-[10px] font-bold tracking-wider -rotate-2 shadow-lg">
+                  ISSUE #01 • GENEVA STORM
+                </div>
+                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/95 to-transparent text-center">
                   <span className="font-mono-dossier text-[10px] tracking-widest text-purple-200 uppercase">
                     Protagonist: Ayush Kumar Patel
                   </span>
@@ -544,6 +610,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         <section
           id="brief"
           data-book-label="Prologue • Case Brief"
+          data-scene-id="brief"
           className="scroll-mt-28 lg:scroll-mt-20 book-spread max-w-6xl mx-auto px-3 sm:px-6 my-8 sm:my-12"
         >
           <div
@@ -561,9 +628,23 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                   : "border-purple-200 book-spine-left"
               }`}
             >
-              <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-65 mb-4">
-                <span>Prologue • Crime Scene Brief</span>
-                <span>Page 01</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-dossier uppercase tracking-widest mb-4">
+                <span className="opacity-65">Prologue • Crime Scene Brief</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => playSceneAudio("brief")}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold transition cursor-pointer ${
+                      nightMode
+                        ? "bg-purple-600/25 border border-purple-400/45 text-purple-200 hover:bg-purple-600/40"
+                        : "bg-purple-100 border border-purple-300 text-purple-800 hover:bg-purple-200"
+                    }`}
+                  >
+                    <Volume2 className="w-3 h-3" />
+                    Thunder &amp; Watch SFX
+                  </button>
+                  <span className="opacity-65">Page 01</span>
+                </div>
               </div>
               <h2 className="font-serif-display text-2xl sm:text-4xl mb-4">
                 Four Impossible Facts
@@ -679,7 +760,10 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           </div>
         </section>
 
-        {/* CHAPTERS 1–5 AS ILLUSTRATED TWO-PAGE BOOK SPREADS WITH SCROLL GAPS */}
+        {/* INTERACTIVE CRIME VISUALIZATIONS (CUTAWAY, TIMELINE & FORENSIC CHARTS) */}
+        <CaseVisualizations nightMode={nightMode} />
+
+        {/* CHAPTERS 1–5 AS ILLUSTRATED TWO-PAGE COMIC & BOOK SPREADS WITH SCROLL GAPS */}
         {data.chapters.map((ch) => {
           const plate = CHAPTER_PLATES[ch.number];
           const leftPageNum = ch.number * 2 + 1;
@@ -692,13 +776,14 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 index={`Chapter 0${ch.number}`}
                 chapterTitle={ch.title}
                 quote={ch.gapQuote}
-                imageSrc={plate.imageSrc}
+                imageSrc={plate.comicSrc}
               />
 
-              {/* Two-Page Open Book Spread */}
+              {/* Two-Page Open Book & Comic Spread */}
               <section
                 id={`chapter-${ch.number}`}
                 data-book-label={`Chapter 0${ch.number} • ${ch.title}`}
+                data-scene-id={plate.sceneId}
                 className="scroll-mt-28 lg:scroll-mt-20 book-spread max-w-6xl mx-auto px-3 sm:px-6 my-6 sm:my-10"
               >
                 <div
@@ -708,14 +793,39 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                       : "border-purple-900/20 book-page-paper text-slate-900"
                   }`}
                 >
-                  {/* LEFT PAGE: 2D Illustrated Book Plate with Clickable Clue Pins */}
+                  {/* LEFT PAGE: Graphic-Novel Action Comic Panel + Interactive Forensic Clue Plate */}
                   <div
-                    className={`lg:col-span-5 p-5 sm:p-8 lg:p-9 border-b lg:border-b-0 lg:border-r ${
+                    className={`lg:col-span-5 p-5 sm:p-8 lg:p-9 border-b lg:border-b-0 lg:border-r flex flex-col gap-6 ${
                       nightMode
                         ? "border-purple-900/50 book-spine-left-dark"
                         : "border-purple-200 book-spine-left"
                     }`}
                   >
+                    {/* Comic Visualization Panel */}
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono-dossier uppercase tracking-wider opacity-80">
+                        <span className="text-fuchsia-400 font-bold">
+                          Comic Panel 0{ch.number}
+                        </span>
+                        <span>Graphic Novel Scene</span>
+                      </div>
+                      <div className="relative rounded-xl overflow-hidden comic-panel-frame bg-[#080511]">
+                        <img
+                          src={plate.comicSrc}
+                          alt={`Chapter ${ch.number} comic panel: ${ch.title}`}
+                          className="w-full aspect-video object-cover"
+                        />
+                        <div className="absolute inset-0 comic-halftone pointer-events-none opacity-55" />
+                        <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-purple-600 text-white font-mono-dossier text-[10px] font-bold tracking-wider -rotate-2 shadow-lg">
+                          {plate.comicSfx}
+                        </div>
+                        <div className="bg-[#0d081a]/95 border-t-2 border-purple-500/60 px-3 py-2 text-[11px] font-mono-dossier text-purple-100">
+                          {plate.comicCaption}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Interactive Forensic Plate with 1-2-3 Clue Markers */}
                     <InteractiveBookPlate
                       imageSrc={plate.imageSrc}
                       plateNumber={`${plate.plateTitle} • Page ${String(
@@ -734,9 +844,25 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-65 mb-4">
-                        <span>Chapter 0{ch.number}</span>
-                        <span>Page {String(rightPageNum).padStart(2, "0")}</span>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-dossier uppercase tracking-widest mb-4">
+                        <span className="opacity-65">Chapter 0{ch.number}</span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => playSceneAudio(plate.sceneId)}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold transition cursor-pointer ${
+                              nightMode
+                                ? "bg-purple-600/25 border border-purple-400/45 text-purple-200 hover:bg-purple-600/40"
+                                : "bg-purple-100 border border-purple-300 text-purple-800 hover:bg-purple-200"
+                            }`}
+                          >
+                            <Volume2 className="w-3 h-3" />
+                            {SCENE_AUDIO_LABELS[plate.sceneId]}
+                          </button>
+                          <span className="opacity-65">
+                            Page {String(rightPageNum).padStart(2, "0")}
+                          </span>
+                        </div>
                       </div>
 
                       <h2 className="font-serif-display text-2xl sm:text-4xl mb-5 sm:mb-6 pb-3 border-b border-current/15">
@@ -749,7 +875,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                             key={idx}
                             className={
                               idx === 0
-                                ? `first-letter:float-left first-letter:text-4xl sm:first-letter:text-5xl first-letter:font-bold ${
+                                ? `border-l-4 ${
+                                    nightMode
+                                      ? "border-purple-500/70 bg-purple-950/20"
+                                      : "border-purple-600/70 bg-purple-50/70"
+                                  } pl-3.5 py-2 rounded-r-lg first-letter:float-left first-letter:text-4xl sm:first-letter:text-5xl first-letter:font-bold ${
                                     nightMode
                                       ? "first-letter:text-purple-400"
                                       : "first-letter:text-purple-700"
@@ -802,13 +932,18 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           imageSrc="/images/plate-evidence.jpg"
         />
 
-        <div data-book-label="Appendix A • Cipher Solver" className="book-spread">
+        <div
+          data-book-label="Appendix A • Cipher Solver"
+          data-scene-id="solver"
+          className="book-spread"
+        >
           <CaseSolverLab nightMode={nightMode} />
         </div>
 
         {/* LITERATURE CRAFT & HANDWRITING WORKBOOK */}
         <div
           data-book-label="Part II • Craft & Handwriting"
+          data-scene-id="workbook"
           className="book-spread"
         >
           <HandwritingPracticePad

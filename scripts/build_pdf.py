@@ -156,6 +156,14 @@ def generate_html(data: dict) -> str:
         </div>
         """
 
+    comic_map = {
+        1: "comic-ch1-storm.jpg",
+        2: "comic-ch2-library.jpg",
+        3: "comic-ch3-cryo.jpg",
+        4: "comic-ch4-dock.jpg",
+        5: "comic-ch5-reveal.jpg",
+    }
+
     chapters_html = ""
     for ch in chapters:
         paras = ""
@@ -167,6 +175,13 @@ def generate_html(data: dict) -> str:
         for v in ch["vocab"]:
             vocab_items += f'<li><strong>{html.escape(v["word"])}:</strong> {html.escape(v["meaning"])}</li>'
 
+        comic_img = ROOT / "web" / "public" / "images" / comic_map[ch["number"]]
+        comic_block = (
+            f'<div class="comic-strip"><img src="{comic_img.as_uri()}" alt="Chapter {ch["number"]} comic scene" /></div>'
+            if comic_img.exists()
+            else ""
+        )
+
         chapters_html += f"""
         <section class="chapter-page">
           <div class="chapter-header">
@@ -174,6 +189,7 @@ def generate_html(data: dict) -> str:
             <h2>{html.escape(ch['title'])}</h2>
             <blockquote class="epigraph">“{html.escape(ch['gapQuote'])}”</blockquote>
           </div>
+          {comic_block}
           <div class="chapter-body">
             {paras}
           </div>
@@ -456,10 +472,23 @@ def generate_html(data: dict) -> str:
     font-size: 9.4pt;
     color: #475569;
   }}
+  .comic-strip {{
+    margin-bottom: 9px;
+    border: 2px solid #7e22ce;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 3px 3px 0 #d8b4fe;
+  }}
+  .comic-strip img {{
+    display: block;
+    width: 100%;
+    height: 36mm;
+    object-fit: cover;
+  }}
   .chapter-body p {{
-    margin: 0 0 7.5pt 0;
-    font-size: 10pt;
-    line-height: 1.52;
+    margin: 0 0 5.5pt 0;
+    font-size: 9.2pt;
+    line-height: 1.44;
     text-align: justify;
   }}
   .chapter-body p.first-para::first-letter {{
