@@ -374,10 +374,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
   const goToSpread = useCallback(
     (targetIdx: number) => {
+      const currentSpread = flip ? flip.to : spreadIdx;
       const clamped = Math.max(0, Math.min(SPREAD_META.length - 1, targetIdx));
-      if (clamped === spreadIdx) return;
+      if (clamped === currentSpread) return;
 
-      const dir: "next" | "prev" = clamped > spreadIdx ? "next" : "prev";
+      const dir: "next" | "prev" = clamped > currentSpread ? "next" : "prev";
       if (pageSfxOn) {
         suspenseAudio.playPageTurn(dir);
       }
@@ -390,20 +391,47 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         window.clearTimeout(flipTimerRef.current);
       }
 
-      const id = ++flipCounterRef.current;
-      setFlip({ dir, from: spreadIdx, to: clamped, id });
-      setSpreadIdx(clamped);
+      if (isSmallPortrait && allowPortrait) {
+        setFlip(null);
+        setSpreadIdx(clamped);
+        return;
+      }
 
-      // Reset scroll inside pages to top on page flip
-      leftPageRef.current?.scrollTo({ top: 0 });
-      rightPageRef.current?.scrollTo({ top: 0 });
+      // If another flip was mid-flight, snap base to its finished page before starting the next
+      if (flip) {
+        setSpreadIdx(flip.to);
+      }
+
+      const id = ++flipCounterRef.current;
+      setFlip({ dir, from: currentSpread, to: clamped, id });
 
       flipTimerRef.current = window.setTimeout(() => {
+        setSpreadIdx(clamped);
         setFlip((current) => (current?.id === id ? null : current));
-      }, 690);
+      }, 760);
     },
-    [pageSfxOn, spreadIdx]
+    [allowPortrait, flip, isSmallPortrait, pageSfxOn, spreadIdx]
   );
+
+  const visibleSpreadIdx = flip ? flip.to : spreadIdx;
+  const leftDisplayIdx = flip
+    ? flip.dir === "next"
+      ? flip.from
+      : flip.to
+    : spreadIdx;
+  const rightDisplayIdx = flip
+    ? flip.dir === "next"
+      ? flip.to
+      : flip.from
+    : spreadIdx;
+
+  useEffect(() => {
+    leftPageRef.current?.scrollTo({ top: 0 });
+  }, [leftDisplayIdx]);
+
+  useEffect(() => {
+    rightPageRef.current?.scrollTo({ top: 0 });
+  }, [rightDisplayIdx]);
 
   // Keyboard arrow navigation
   useEffect(() => {
@@ -412,15 +440,15 @@ export default function StoryExperience({ data }: { data: StoryData }) {
       if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
       if (e.key === "ArrowRight") {
         e.preventDefault();
-        goToSpread(spreadIdx + 1);
+        goToSpread(visibleSpreadIdx + 1);
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        goToSpread(spreadIdx - 1);
+        goToSpread(visibleSpreadIdx - 1);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [goToSpread, spreadIdx]);
+  }, [goToSpread, visibleSpreadIdx]);
 
   // Touch swipe page-turn handlers (ignoring interactive canvas/inputs)
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -444,9 +472,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
     touchStartRef.current = null;
     if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.3) {
       if (dx < 0) {
-        goToSpread(spreadIdx + 1);
+        goToSpread(visibleSpreadIdx + 1);
       } else {
-        goToSpread(spreadIdx - 1);
+        goToSpread(visibleSpreadIdx - 1);
       }
     }
   };
@@ -935,9 +963,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
     );
   };
 
-  const currentMeta = SPREAD_META[spreadIdx];
+  const currentMeta = SPREAD_META[visibleSpreadIdx];
   const progressPct = Math.round(
-    (spreadIdx / (SPREAD_META.length - 1)) * 100
+    (visibleSpreadIdx / (SPREAD_META.length - 1)) * 100
   );
 
   return (
@@ -997,7 +1025,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 type="button"
                 onClick={() => goToSpread(i)}
                 className={`px-2 py-1 rounded-md transition cursor-pointer ${
-                  spreadIdx === i
+                  visibleSpreadIdx === i
                     ? "bg-purple-600 text-white font-semibold"
                     : "text-slate-300 hover:text-purple-300 hover:bg-purple-950/60"
                 }`}
@@ -1098,8 +1126,8 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           {/* Desktop Left Page-Turn Arrow Button */}
           <button
             type="button"
-            onClick={() => goToSpread(spreadIdx - 1)}
-            disabled={spreadIdx === 0}
+            onClick={() => goToSpread(visibleSpreadIdx - 1)}
+            disabled={visibleSpreadIdx === 0}
             aria-label="Previous page"
             className="hidden sm:flex shrink-0 w-10 h-14 items-center justify-center rounded-xl bg-[#130c24]/90 border border-purple-500/40 text-purple-200 hover:bg-purple-600 hover:text-white disabled:opacity-25 disabled:pointer-events-none transition shadow-xl cursor-pointer"
           >
@@ -1108,21 +1136,19 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
           {/* 3D Perspective Book Container */}
           <div className="book-stage relative flex-1 h-full min-h-0">
-            <div
-              className={`book-3d-shell relative w-full h-full rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.88)] border-2 ${
-                spreadIdx === 0
-                  ? "border-purple-500/45 bg-gradient-to-br from-[#1b102d] via-[#0e0a1a] to-[#07050e]"
-                  : nightMode
-                  ? "border-purple-500/35 book-page-paper-dark text-slate-100"
-                  : "border-purple-900/25 book-page-paper text-slate-900"
-              }`}
-            >
-              {/* Two-Page Grid (side-by-side in landscape / desktop, stacked only if user forced portrait) */}
+            <div className="book-3d-shell relative w-full h-full">
+              {/* Static Two-Page Spread (clipped cleanly while keeping 3D sibling unbroken) */}
               <div
-                className={`relative w-full h-full grid ${
+                className={`relative w-full h-full rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.88)] border-2 grid ${
                   allowPortrait && isSmallPortrait
                     ? "grid-cols-1 grid-rows-2"
                     : "grid-cols-2"
+                } ${
+                  leftDisplayIdx === 0 && rightDisplayIdx === 0
+                    ? "border-purple-500/45 bg-gradient-to-br from-[#1b102d] via-[#0e0a1a] to-[#07050e]"
+                    : nightMode
+                    ? "border-purple-500/35 book-page-paper-dark text-slate-100"
+                    : "border-purple-900/25 book-page-paper text-slate-900"
                 }`}
               >
                 {/* Left Page */}
@@ -1133,28 +1159,28 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                       ? "border-b"
                       : "border-r"
                   } ${
-                    spreadIdx === 0
-                      ? "border-purple-500/25"
+                    leftDisplayIdx === 0
+                      ? "border-purple-500/25 bg-gradient-to-br from-[#1b102d] via-[#0e0a1a] to-[#07050e] text-slate-100"
                       : nightMode
-                      ? "border-purple-900/60 book-spine-left-dark"
-                      : "border-purple-200 book-spine-left"
+                      ? "border-purple-900/60 book-spine-left-dark book-page-paper-dark text-slate-100"
+                      : "border-purple-200 book-spine-left book-page-paper text-slate-900"
                   }`}
                 >
-                  {renderSpreadLeft(spreadIdx)}
+                  {renderSpreadLeft(leftDisplayIdx)}
                 </div>
 
                 {/* Right Page */}
                 <div
                   ref={rightPageRef}
                   className={`page-scroll h-full overflow-y-auto p-4 sm:p-6 lg:p-8 ${
-                    spreadIdx === 0
-                      ? ""
+                    rightDisplayIdx === 0
+                      ? "bg-gradient-to-br from-[#1b102d] via-[#0e0a1a] to-[#07050e] text-slate-100"
                       : nightMode
-                      ? "book-spine-right-dark"
-                      : "book-spine-right"
+                      ? "book-spine-right-dark book-page-paper-dark text-slate-100"
+                      : "book-spine-right book-page-paper text-slate-900"
                   }`}
                 >
-                  {renderSpreadRight(spreadIdx)}
+                  {renderSpreadRight(rightDisplayIdx)}
                 </div>
 
                 {/* Realistic Center Book Spine Crease */}
@@ -1163,46 +1189,58 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 )}
               </div>
 
-              {/* 3D ANIMATED TURNING PAGE LEAF */}
+              {/* 3D ANIMATED TURNING PAGE LEAF (lifted in preserve-3d Z space above spread) */}
               {flip && !(allowPortrait && isSmallPortrait) && (
                 <div
-                  key={flip.id}
-                  className={`pointer-events-none absolute top-0 bottom-0 w-1/2 z-30 ${
-                    flip.dir === "next"
-                      ? "left-1/2 flip-leaf-next"
-                      : "left-0 flip-leaf-prev"
-                  }`}
+                  className="pointer-events-none absolute inset-0 z-30"
+                  style={{
+                    transform: "translateZ(6px)",
+                    transformStyle: "preserve-3d",
+                  }}
                 >
-                  {/* Front face of the turning leaf (outgoing page) */}
                   <div
-                    className={`flip-face-front absolute inset-0 overflow-hidden p-4 sm:p-6 lg:p-8 border ${
-                      flip.from === 0
-                        ? "border-purple-500/40 bg-gradient-to-br from-[#1b102d] to-[#080511] text-slate-100"
-                        : nightMode
-                        ? "border-purple-500/35 book-page-paper-dark text-slate-100"
-                        : "border-purple-200 book-page-paper text-slate-900"
+                    key={flip.id}
+                    className={`pointer-events-none absolute top-0 bottom-0 w-1/2 ${
+                      flip.dir === "next"
+                        ? "left-1/2 flip-leaf-next"
+                        : "left-0 flip-leaf-prev"
                     }`}
                   >
-                    {flip.dir === "next"
-                      ? renderSpreadRight(flip.from)
-                      : renderSpreadLeft(flip.from)}
-                    <div className="absolute inset-0 bg-gradient-to-l from-black/25 via-transparent to-black/35 pointer-events-none" />
-                  </div>
+                    {/* Front face of the turning leaf (outgoing page) */}
+                    <div
+                      className={`flip-face-front absolute inset-0 overflow-hidden p-4 sm:p-6 lg:p-8 border ${
+                        flip.dir === "next" ? "rounded-r-2xl" : "rounded-l-2xl"
+                      } ${
+                        flip.from === 0
+                          ? "border-purple-500/40 bg-gradient-to-br from-[#1b102d] via-[#0e0a1a] to-[#080511] text-slate-100"
+                          : nightMode
+                          ? "border-purple-500/35 book-page-paper-dark text-slate-100"
+                          : "border-purple-200 book-page-paper text-slate-900"
+                      }`}
+                    >
+                      {flip.dir === "next"
+                        ? renderSpreadRight(flip.from)
+                        : renderSpreadLeft(flip.from)}
+                      <div className="absolute inset-0 bg-gradient-to-l from-black/25 via-transparent to-black/35 pointer-events-none" />
+                    </div>
 
-                  {/* Back face of the turning leaf (incoming opposite page) */}
-                  <div
-                    className={`flip-face-back absolute inset-0 overflow-hidden p-4 sm:p-6 lg:p-8 border ${
-                      flip.to === 0
-                        ? "border-purple-500/40 bg-gradient-to-br from-[#1b102d] to-[#080511] text-slate-100"
-                        : nightMode
-                        ? "border-purple-500/35 book-page-paper-dark text-slate-100"
-                        : "border-purple-200 book-page-paper text-slate-900"
-                    }`}
-                  >
-                    {flip.dir === "next"
-                      ? renderSpreadLeft(flip.to)
-                      : renderSpreadRight(flip.to)}
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-transparent to-black/35 pointer-events-none" />
+                    {/* Back face of the turning leaf (incoming opposite page) */}
+                    <div
+                      className={`flip-face-back absolute inset-0 overflow-hidden p-4 sm:p-6 lg:p-8 border ${
+                        flip.dir === "next" ? "rounded-l-2xl" : "rounded-r-2xl"
+                      } ${
+                        flip.to === 0
+                          ? "border-purple-500/40 bg-gradient-to-br from-[#1b102d] via-[#0e0a1a] to-[#080511] text-slate-100"
+                          : nightMode
+                          ? "border-purple-500/35 book-page-paper-dark text-slate-100"
+                          : "border-purple-200 book-page-paper text-slate-900"
+                      }`}
+                    >
+                      {flip.dir === "next"
+                        ? renderSpreadLeft(flip.to)
+                        : renderSpreadRight(flip.to)}
+                      <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-transparent to-black/35 pointer-events-none" />
+                    </div>
                   </div>
                 </div>
               )}
@@ -1212,8 +1250,8 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           {/* Desktop Right Page-Turn Arrow Button */}
           <button
             type="button"
-            onClick={() => goToSpread(spreadIdx + 1)}
-            disabled={spreadIdx === SPREAD_META.length - 1}
+            onClick={() => goToSpread(visibleSpreadIdx + 1)}
+            disabled={visibleSpreadIdx === SPREAD_META.length - 1}
             aria-label="Next page"
             className="hidden sm:flex shrink-0 w-10 h-14 items-center justify-center rounded-xl bg-[#130c24]/90 border border-purple-500/40 text-purple-200 hover:bg-purple-600 hover:text-white disabled:opacity-25 disabled:pointer-events-none transition shadow-xl cursor-pointer"
           >
@@ -1227,8 +1265,8 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           <button
             type="button"
-            onClick={() => goToSpread(spreadIdx - 1)}
-            disabled={spreadIdx === 0}
+            onClick={() => goToSpread(visibleSpreadIdx - 1)}
+            disabled={visibleSpreadIdx === 0}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#160f2b] hover:bg-purple-600 border border-purple-500/40 text-xs font-forensic-hud font-semibold text-purple-100 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -1242,7 +1280,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 type="button"
                 onClick={() => goToSpread(i)}
                 className={`shrink-0 px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-forensic-hud transition cursor-pointer ${
-                  spreadIdx === i
+                  visibleSpreadIdx === i
                     ? "bg-purple-600 text-white font-bold"
                     : "bg-[#140e26] text-purple-200/80 hover:text-white border border-purple-900/50"
                 }`}
@@ -1254,8 +1292,8 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
           <button
             type="button"
-            onClick={() => goToSpread(spreadIdx + 1)}
-            disabled={spreadIdx === SPREAD_META.length - 1}
+            onClick={() => goToSpread(visibleSpreadIdx + 1)}
+            disabled={visibleSpreadIdx === SPREAD_META.length - 1}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-forensic-hud font-semibold text-white disabled:opacity-30 disabled:pointer-events-none transition shadow-md shadow-purple-950/60 cursor-pointer"
           >
             <span>Next Page</span>

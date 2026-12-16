@@ -126,7 +126,7 @@ body {
 
 /* 3D Real Book Stage & Page Flip Physics */
 .book-stage {
-  perspective: 2400px;
+  perspective: 2200px;
   perspective-origin: 50% 48%;
 }
 
@@ -138,9 +138,6 @@ body {
   0% {
     transform: rotateY(0deg);
   }
-  45% {
-    transform: rotateY(-88deg) scale(1.015);
-  }
   100% {
     transform: rotateY(-180deg);
   }
@@ -150,45 +147,35 @@ body {
   0% {
     transform: rotateY(0deg);
   }
-  45% {
-    transform: rotateY(88deg) scale(1.015);
-  }
   100% {
     transform: rotateY(180deg);
-  }
-}
-
-@keyframes bookCoverOpen {
-  0% {
-    transform: rotateY(0deg);
-  }
-  100% {
-    transform: rotateY(-170deg);
-    opacity: 0;
   }
 }
 
 .flip-leaf-next {
   transform-origin: left center;
   transform-style: preserve-3d;
-  animation: bookFlipNext 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  will-change: transform;
+  animation: bookFlipNext 760ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
 .flip-leaf-prev {
   transform-origin: right center;
   transform-style: preserve-3d;
-  animation: bookFlipPrev 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  will-change: transform;
+  animation: bookFlipPrev 760ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
 .flip-face-front {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg) translateZ(1px);
 }
 
 .flip-face-back {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
 }
 
 /* Subtle thin scrollbar inside individual open book pages */
