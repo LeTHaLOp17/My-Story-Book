@@ -292,6 +292,34 @@ body {
   animation: coffeeRipple 2.4s ease-out infinite;
 }
 
+/* FPP Gaming Room floating book inspection & PC fan animations */
+@keyframes fppBookFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotateY(-8deg) rotateX(2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateY(-3deg) rotateX(4deg);
+  }
+}
+
+@keyframes pcFanSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fpp-book-float {
+  animation: fppBookFloat 3.6s ease-in-out infinite;
+}
+
+.animate-pc-fan {
+  animation: pcFanSpin 1.8s linear infinite;
+}
+
 /* Subtle thin scrollbar inside individual open book pages */
 .page-scroll::-webkit-scrollbar {
   width: 5px;

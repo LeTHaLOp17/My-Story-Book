@@ -84,9 +84,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Midnight at Meridian (Working Title) — Illustrated Interactive Detective Thriller & Writing Workbook",
+  title: "Reading Studio & Bookshelf — Interactive 3D Novels",
   description:
-    "An illustrated interactive detective, heist & espionage thriller in clear English, with clickable forensic plates, interactive cipher wheel, and handwriting workbook.",
+    "Explore a first-person gaming and reading studio bookshelf, inspect hardcover thrillers, and read them on your wooden coffee desk.",
 };
 
 export default function RootLayout({

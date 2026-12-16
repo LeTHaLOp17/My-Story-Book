@@ -1,6 +1,6 @@
-import storyData from "@/data/story-content.json";
-import StoryExperience, { type StoryData } from "@/components/StoryExperience";
+import FppGamingRoom from "@/components/room/FppGamingRoom";
+import { BOOK_CATALOG } from "@/data/books";
 
 export default function HomePage() {
-  return <StoryExperience data={storyData as StoryData} />;
+  return <FppGamingRoom books={BOOK_CATALOG} />;
 }

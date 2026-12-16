@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   BookOpen,
   ChevronLeft,
@@ -9,6 +10,7 @@ import {
   Download,
   Eye,
   EyeOff,
+  Library,
   Moon,
   RotateCcw,
   RotateCw,
@@ -18,7 +20,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import InteractiveBookPlate, { type ClueHotspot } from "./InteractiveBookPlate";
+import InteractiveBookPlate from "./InteractiveBookPlate";
 import CaseSolverLab from "./CaseSolverLab";
 import HandwritingPracticePad from "./HandwritingPracticePad";
 import CaseVisualizations from "./CaseVisualizations";
@@ -29,277 +31,10 @@ import {
   suspenseAudio,
   type StorySceneId,
 } from "@/lib/suspenseAudio";
+import type { ChapterPlateConfig, StoryData } from "@/types/book";
+import { MIDNIGHT_CHAPTER_PLATES } from "@/data/books/midnight-at-meridian/plates";
 
-export interface StoryData {
-  meta: {
-    title: string;
-    subtitle: string;
-    author: string;
-    protagonist: string;
-    readingLevel: string;
-    inspiredBy: string[];
-  };
-  protagonistProfile?: {
-    id: string;
-    name: string;
-    title: string;
-    hometown: string;
-    fatherName: string;
-    specialty: string;
-    bio: string;
-    signatureGear: string[];
-  };
-  partnerProfile?: {
-    id: string;
-    name: string;
-    title: string;
-    hometown: string;
-    diplomaticStatus: string;
-    specialty: string;
-    bio: string;
-    signatureAssets: string[];
-  };
-  caseBrief: {
-    location: string;
-    timeOfCrime: string;
-    storySetup?: { question: string; answer: string }[];
-    impossibleFacts: string[];
-    cipherChallenge: {
-      etchedText: string;
-      hint: string;
-      solution: string;
-    };
-  };
-  suspects: {
-    id: string;
-    name: string;
-    role: string;
-    alibi: string;
-    clue: string;
-  }[];
-  supportingCast?: {
-    id: string;
-    name: string;
-    relation: string;
-    backstory: string;
-  }[];
-  chapters: {
-    number: number;
-    title: string;
-    scene3d: string;
-    gapQuote: string;
-    paragraphs: string[];
-    vocab: { word: string; meaning: string }[];
-  }[];
-  craftLessons: {
-    title: string;
-    badExample: string;
-    goodExample: string;
-    rule: string;
-  }[];
-  handwritingSheets: {
-    sheetTitle: string;
-    instruction: string;
-    lines: string[];
-  }[];
-}
-
-const CHAPTER_PLATES: Record<
-  number,
-  {
-    imageSrc: string;
-    comicSrc: string;
-    comicSfx: string;
-    comicCaption: string;
-    midComicSrc: string;
-    midComicSfx: string;
-    midComicCaption: string;
-    sceneId: StorySceneId;
-    plateTitle: string;
-    caption: string;
-    hotspots: ClueHotspot[];
-  }
-> = {
-  1: {
-    imageSrc: "/images/plate-vault.jpg",
-    comicSrc: "/images/comic-ch1-storm.jpg",
-    comicSfx: "KRAAK-BOOM!",
-    comicCaption: "12:08 AM • Speedboat storm crossing & 68°C espresso forensics",
-    midComicSrc: "/images/comic-ch1-watch.jpg",
-    midComicSfx: "68°C & GLASS!",
-    midComicCaption:
-      "Ayush inspects the cracked Swiss watch, thermometer & cloudy glass stone",
-    sceneId: "chapter-1",
-    plateTitle: "Plate I • Sub-Level Vault",
-    caption: "The 14-ton titanium door remained sealed while Box 09 stood empty.",
-    hotspots: [
-      {
-        id: "door",
-        xPercent: 52,
-        yPercent: 38,
-        label: "14-Ton Titanium Door",
-        note: "Zero biometric openings recorded between 9:00 PM and 12:15 AM.",
-      },
-      {
-        id: "lasers",
-        xPercent: 72,
-        yPercent: 55,
-        label: "Crimson Laser Matrix",
-        note: "Every floor beam stayed unbroken—proving nobody walked through the doorway.",
-      },
-      {
-        id: "pedestal",
-        xPercent: 50,
-        yPercent: 84,
-        label: "Box 09 Scale (1,600.0 g)",
-        note: "The total weight stayed locked at 1,600 grams using cut glass + 400g lead.",
-      },
-    ],
-  },
-  2: {
-    imageSrc: "/images/plate-library.jpg",
-    comicSrc: "/images/comic-ch2-library.jpg",
-    comicSfx: "ZOOM 400%!",
-    comicCaption: "11:42 PM • Ayush freezes Camera 4 and exposes the dry fountain",
-    midComicSrc: "/images/comic-ch2-dust.jpg",
-    midComicSfx: "GYPSUM DUST!",
-    midComicCaption:
-      "Ayush traps Chief Mayank Patel with white ceiling powder in his boot tread",
-    sceneId: "chapter-2",
-    plateTitle: "Plate II • The Mansion Library",
-    caption:
-      "Four suspects wait beside the fireplace while Camera 4 betrays a dry fountain.",
-    hotspots: [
-      {
-        id: "monitor",
-        xPercent: 48,
-        yPercent: 46,
-        label: "Camera 4 Courtyard Feed",
-        note: "The stone fountain behind Mahek is OFF—proving the footage was looped from 10:25 PM.",
-      },
-      {
-        id: "violinist",
-        xPercent: 72,
-        yPercent: 52,
-        label: "Mahek Kapoor",
-        note: "Former cyber-operative posing as tonight’s concert violinist.",
-      },
-      {
-        id: "chief",
-        xPercent: 84,
-        yPercent: 60,
-        label: "Chief Mayank Patel",
-        note: "Fine white gypsum ceiling dust hides in his left sleeve cuff and shoe tread.",
-      },
-    ],
-  },
-  3: {
-    imageSrc: "/images/plate-shaft.jpg",
-    comicSrc: "/images/comic-ch3-cryo.jpg",
-    comicSfx: "45s PURGE!",
-    comicCaption:
-      "CRYO TRAP • Blast doors slam as Ayush rips the thermal sensor wire",
-    midComicSrc: "/images/comic-ch3-cipher.jpg",
-    midComicSfx: "D → A UNLOCKED!",
-    midComicCaption:
-      "Frost coats the glass as Ayush cracks GENEVA DOCK FOUR in seconds",
-    sceneId: "chapter-3",
-    plateTitle: "Plate III • 18cm Cryo Shaft",
-    caption:
-      "No human could fit inside 18 centimeters—so Rook sent a silent machine.",
-    hotspots: [
-      {
-        id: "cable",
-        xPercent: 50,
-        yPercent: 22,
-        label: "Carbon-Fiber Winch Line",
-        note: "Fresh micro-scratches on the upper rim match a thin tether lowered during fireworks.",
-      },
-      {
-        id: "crawler",
-        xPercent: 50,
-        yPercent: 52,
-        label: "Magnetic Micro-Crawler",
-        note: "Guided down the freezing pipe straight into Box 09’s roof service chute.",
-      },
-      {
-        id: "drive",
-        xPercent: 50,
-        yPercent: 72,
-        label: "Project Chimera Red Drive",
-        note: "400 grams—swapped smoothly for a 400-gram lead counterweight cylinder.",
-      },
-    ],
-  },
-  4: {
-    imageSrc: "/images/plate-dock.jpg",
-    comicSrc: "/images/comic-ch4-dock.jpg",
-    comicSfx: "PIER STANDOFF!",
-    comicCaption: "12:38 AM • Rain-soaked showdown beside the torpedo capsule",
-    midComicSrc: "/images/comic-ch4-capsule.jpg",
-    midComicSfx: "CHIMERA DRIVE!",
-    midComicCaption:
-      "Inside the waterproof capsule: the crimson Red Drive & Mahek's warning note",
-    sceneId: "chapter-4",
-    plateTitle: "Plate IV • Geneva Dock Four",
-    caption:
-      "Where the underground lake cooling outflow pipe meets the midnight rain.",
-    hotspots: [
-      {
-        id: "lantern",
-        xPercent: 68,
-        yPercent: 24,
-        label: "Dock Four Lantern",
-        note: "Decoded from JHQHYD GRFN IRXU using the +3 East cipher ring.",
-      },
-      {
-        id: "capsule",
-        xPercent: 56,
-        yPercent: 74,
-        label: "Waterproof Torpedo Capsule",
-        note: "Flushed through the lake outflow pipe carrying the untouched Red Drive and a note for Ayush.",
-      },
-    ],
-  },
-  5: {
-    imageSrc: "/images/plate-evidence.jpg",
-    comicSrc: "/images/comic-ch5-reveal.jpg",
-    comicSfx: "CASE CLOSED!",
-    comicCaption:
-      "1:15 AM • Four clues shatter Ashish's lie—Mahek leaves one jasmine",
-    midComicSrc: "/images/comic-ch5-jasmine.jpg",
-    midComicSfx: "PICTURE ABHI BAAKI HAI!",
-    midComicCaption:
-      "Cruiser three stands empty—only a single white jasmine flower remains",
-    sceneId: "chapter-5",
-    plateTitle: "Plate V • Evidence on Mahogany",
-    caption:
-      "Two separate crimes solved by coffee heat and a half-turned watch date.",
-    hotspots: [
-      {
-        id: "watch",
-        xPercent: 32,
-        yPercent: 56,
-        label: "Swiss Watch (11:39 PM)",
-        note: "Hands wound back to 11:39, but the date wheel is halfway between 14 and 15 (11:55–12:05 AM!).",
-      },
-      {
-        id: "espresso",
-        xPercent: 68,
-        yPercent: 44,
-        label: "68°C Porcelain Espresso",
-        note: "Still piping hot at 12:15 AM—brewed minutes before midnight, not at 11:35 PM.",
-      },
-      {
-        id: "gems",
-        xPercent: 45,
-        yPercent: 74,
-        label: "Cloudy Cut-Glass Stones",
-        note: "Real diamonds shine crisply under water. Ashish replaced them with glass 6 months ago.",
-      },
-    ],
-  },
-};
+export type { ChapterPlateConfig, StoryData };
 
 type BookPageDef =
   | { kind: "empty"; bg: string; cover?: boolean }
@@ -353,7 +88,12 @@ function packParagraphChunks(paragraphs: string[], maxChars = 840): string[][] {
   return chunks;
 }
 
-function buildBookSpreads(data: StoryData): BookSpreadDef[] {
+function buildBookSpreads(
+  data: StoryData,
+  platesMap: Record<number, ChapterPlateConfig>,
+  coverImage: string,
+  backCoverImage: string
+): BookSpreadDef[] {
   const spreads: BookSpreadDef[] = [];
   let pageCounter = 1;
   const nextPageNo = () => pageCounter++;
@@ -363,8 +103,8 @@ function buildBookSpreads(data: StoryData): BookSpreadDef[] {
     id: "front-cover",
     label: "Front Cover",
     scene: "cover",
-    left: { kind: "empty", bg: "/images/comic-cover.jpg", cover: true },
-    right: { kind: "frontCover", bg: "/images/comic-cover.jpg", cover: true },
+    left: { kind: "empty", bg: coverImage, cover: true },
+    right: { kind: "frontCover", bg: coverImage, cover: true },
   });
 
   // 1: Prologue (Setup & Impossible Facts)
@@ -414,7 +154,7 @@ function buildBookSpreads(data: StoryData): BookSpreadDef[] {
 
   // Chapters 1..5 cleanly balanced into uncropped 16:9 comics, 3:4 plates & pure literary prose spreads
   data.chapters.forEach((ch, chIndex) => {
-    const plate = CHAPTER_PLATES[ch.number];
+    const plate = platesMap[ch.number];
     const chunks = packParagraphChunks(ch.paragraphs, 1080);
 
     const chPages: BookPageDef[] = [];
@@ -621,8 +361,8 @@ function buildBookSpreads(data: StoryData): BookSpreadDef[] {
     id: "back-cover",
     label: "Back Cover",
     scene: "backcover",
-    left: { kind: "backCover", bg: "/images/comic-ch5-jasmine.jpg", cover: true },
-    right: { kind: "empty", bg: "/images/comic-ch5-jasmine.jpg", cover: true },
+    left: { kind: "backCover", bg: backCoverImage, cover: true },
+    right: { kind: "empty", bg: backCoverImage, cover: true },
   });
 
   return spreads;
@@ -690,8 +430,25 @@ const isInteractiveTarget = (target: EventTarget | null) => {
   );
 };
 
-export default function StoryExperience({ data }: { data: StoryData }) {
-  const spreads = useMemo(() => buildBookSpreads(data), [data]);
+interface StoryExperienceProps {
+  data: StoryData;
+  plates?: Record<number, ChapterPlateConfig>;
+  coverImage?: string;
+  backCoverImage?: string;
+  shelfHref?: string;
+}
+
+export default function StoryExperience({
+  data,
+  plates = MIDNIGHT_CHAPTER_PLATES,
+  coverImage = "/images/comic-cover.jpg",
+  backCoverImage = "/images/comic-ch5-jasmine.jpg",
+  shelfHref = "/",
+}: StoryExperienceProps) {
+  const spreads = useMemo(
+    () => buildBookSpreads(data, plates, coverImage, backCoverImage),
+    [data, plates, coverImage, backCoverImage]
+  );
   const backCoverIdx = spreads.length - 1;
 
   const [spreadIdx, setSpreadIdx] = useState(0);
@@ -1577,7 +1334,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
     if (page.kind === "chapterHeroComic") {
       const ch = data.chapters[page.chIndex];
-      const plate = CHAPTER_PLATES[ch.number];
+      const plate = plates[ch.number];
       return (
         <div className="relative z-10 h-full flex flex-col justify-between gap-2.5">
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-typewriter uppercase tracking-wider">
@@ -1723,7 +1480,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
     if (page.kind === "chapterPlate") {
       const ch = data.chapters[page.chIndex];
-      const plate = CHAPTER_PLATES[ch.number];
+      const plate = plates[ch.number];
       return (
         <div className="relative z-10 h-full flex flex-col justify-between gap-2">
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-typewriter uppercase tracking-wider opacity-75">
@@ -1751,7 +1508,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
     if (page.kind === "chapterMidComic") {
       const ch = data.chapters[page.chIndex];
-      const plate = CHAPTER_PLATES[ch.number];
+      const plate = plates[ch.number];
       return (
         <div className="relative z-10 h-full flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-forensic-hud uppercase tracking-wider opacity-85">
@@ -1961,9 +1718,22 @@ export default function StoryExperience({ data }: { data: StoryData }) {
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
+            <Link
+              href={shelfHref}
+              onClick={() => suspenseAudio.stop()}
+              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-forensic-hud font-semibold border transition shrink-0 ${
+                nightMode
+                  ? "bg-purple-600/25 border-purple-500/50 text-purple-200 hover:bg-purple-600/45"
+                  : "bg-purple-100 border-purple-300 text-purple-900 hover:bg-purple-200"
+              }`}
+              title="Return to Gaming Room Bookshelf"
+            >
+              <Library className="w-3 h-3" />
+              <span className="hidden xs:inline">Shelf</span>
+            </Link>
             <BookOpen className={`w-4 h-4 shrink-0 ${nightMode ? "text-purple-400" : "text-purple-700"}`} />
             <span className="font-cover-title font-bold text-xs sm:text-sm tracking-wider truncate">
-              Midnight at Meridian
+              {data.meta.title}
             </span>
             <select
               aria-label="Jump to book spread"
