@@ -1,0 +1,309 @@
+import * as THREE from "three";
+
+/**
+ * Creates a tileable hardwood plank texture + roughness map using Canvas2D
+ * so floor planks catch room lighting and lamp reflections realistically.
+ */
+export function createWoodFloorTextures(night: boolean): {
+  map: THREE.CanvasTexture;
+  roughnessMap: THREE.CanvasTexture;
+} {
+  const size = 1024;
+  const colorCanvas = document.createElement("canvas");
+  colorCanvas.width = size;
+  colorCanvas.height = size;
+  const cCtx = colorCanvas.getContext("2d")!;
+
+  const roughCanvas = document.createElement("canvas");
+  roughCanvas.width = size;
+  roughCanvas.height = size;
+  const rCtx = roughCanvas.getContext("2d")!;
+
+  cCtx.fillStyle = night ? "#1b1410" : "#5c402c";
+  cCtx.fillRect(0, 0, size, size);
+  rCtx.fillStyle = "#888888";
+  rCtx.fillRect(0, 0, size, size);
+
+  const plankRows = 8;
+  const plankH = size / plankRows;
+
+  for (let row = 0; row < plankRows; row++) {
+    const y = row * plankH;
+    const cols = 3;
+    const offset = (row % 2) * (size / (cols * 2));
+
+    for (let col = -1; col <= cols; col++) {
+      const x = col * (size / cols) + offset;
+      const w = size / cols;
+      const shadeJitter = ((row * 37 + col * 19) % 18) - 9;
+
+      const baseR = (night ? 36 : 98) + shadeJitter;
+      const baseG = (night ? 26 : 69) + Math.round(shadeJitter * 0.7);
+      const baseB = (night ? 21 : 47) + Math.round(shadeJitter * 0.5);
+
+      cCtx.fillStyle = `rgb(${baseR},${baseG},${baseB})`;
+      cCtx.fillRect(x + 2, y + 2, w - 4, plankH - 4);
+
+      const roughTone = 115 + ((row * 23 + col * 11) % 35);
+      rCtx.fillStyle = `rgb(${roughTone},${roughTone},${roughTone})`;
+      rCtx.fillRect(x + 2, y + 2, w - 4, plankH - 4);
+
+      // Subtle wood grain fibers along plank length
+      for (let g = 0; g < 18; g++) {
+        const gy = y + 6 + ((g * 7.3 + row * 11) % (plankH - 12));
+        cCtx.strokeStyle =
+          g % 2 === 0 ? "rgba(0,0,0,0.16)" : "rgba(255,215,175,0.045)";
+        cCtx.lineWidth = 1 + (g % 2);
+        cCtx.beginPath();
+        cCtx.moveTo(x + 3, gy);
+        cCtx.bezierCurveTo(
+          x + w * 0.35,
+          gy + ((g % 3) - 1) * 3,
+          x + w * 0.68,
+          gy - ((g % 3) - 1) * 3,
+          x + w - 3,
+          gy
+        );
+        cCtx.stroke();
+      }
+    }
+    // Horizontal plank seam
+    cCtx.fillStyle = "rgba(0,0,0,0.55)";
+    cCtx.fillRect(0, y, size, 3);
+    rCtx.fillStyle = "#e0e0e0";
+    rCtx.fillRect(0, y, size, 3);
+  }
+
+  const map = new THREE.CanvasTexture(colorCanvas);
+  map.wrapS = THREE.RepeatWrapping;
+  map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(3.2, 3.2);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+
+  const roughnessMap = new THREE.CanvasTexture(roughCanvas);
+  roughnessMap.wrapS = THREE.RepeatWrapping;
+  roughnessMap.wrapT = THREE.RepeatWrapping;
+  roughnessMap.repeat.set(3.2, 3.2);
+
+  return { map, roughnessMap };
+}
+
+/**
+ * Generates an authentic hardcover cloth book spine texture with gold foil ribs
+ * and lengthwise serif spine typography so on the shelf only the binding faces out.
+ */
+export function createBookSpineTexture(
+  title: string,
+  volLabel: string,
+  authorLine: string
+): THREE.CanvasTexture {
+  const w = 256;
+  const h = 1024;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+
+  // Rich cloth-bound indigo-plum gradient across rounded spine curvature
+  const grad = ctx.createLinearGradient(0, 0, w, 0);
+  grad.addColorStop(0, "#120921");
+  grad.addColorStop(0.22, "#2c144d");
+  grad.addColorStop(0.5, "#3b1c63");
+  grad.addColorStop(0.78, "#281145");
+  grad.addColorStop(1, "#0f071c");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Fine linen bookcloth weave lines
+  ctx.strokeStyle = "rgba(255,255,255,0.035)";
+  ctx.lineWidth = 1;
+  for (let y = 0; y < h; y += 5) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+
+  // Gold foil raised binding ribs top & bottom
+  const drawRib = (y: number, thick = 10) => {
+    const rGrad = ctx.createLinearGradient(0, y, w, y);
+    rGrad.addColorStop(0, "#6b4c14");
+    rGrad.addColorStop(0.35, "#f5cf76");
+    rGrad.addColorStop(0.55, "#ffe9a8");
+    rGrad.addColorStop(1, "#61420f");
+    ctx.fillStyle = rGrad;
+    ctx.fillRect(14, y, w - 28, thick);
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    ctx.fillRect(14, y + thick, w - 28, 4);
+  };
+
+  drawRib(74, 10);
+  drawRib(102, 6);
+  drawRib(h - 160, 6);
+  drawRib(h - 134, 10);
+
+  // Volume Crest at Top of Spine
+  ctx.fillStyle = "#f5d078";
+  ctx.font = "700 28px Georgia, serif";
+  ctx.textAlign = "center";
+  ctx.fillText(volLabel, w / 2, 168);
+
+  // Subtle gold diamond rule
+  ctx.strokeStyle = "#d9a94e";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(w / 2 - 40, 194);
+  ctx.lineTo(w / 2 + 40, 194);
+  ctx.stroke();
+
+  // Lengthwise Gold-Embossed Book Title along Spine
+  ctx.save();
+  ctx.translate(w / 2 + 12, h / 2 - 20);
+  ctx.rotate(Math.PI / 2);
+  ctx.fillStyle = "#f6db96";
+  ctx.font = "700 44px Georgia, serif";
+  ctx.textAlign = "center";
+  ctx.fillText(title.toUpperCase(), 0, 0);
+  ctx.restore();
+
+  // Author credit at bottom spine
+  ctx.fillStyle = "#d6c4e8";
+  ctx.font = "600 21px Georgia, serif";
+  ctx.fillText(authorLine.toUpperCase(), w / 2, h - 78);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/**
+ * Generates realistic cream stacked paper edge texture for hardcover fore-edge & top.
+ */
+export function createBookPagesTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#ece3d0";
+  ctx.fillRect(0, 0, 256, 512);
+
+  for (let x = 0; x < 256; x += 4) {
+    ctx.fillStyle =
+      x % 8 === 0 ? "rgba(92,74,52,0.12)" : "rgba(255,255,255,0.22)";
+    ctx.fillRect(x, 0, 1.5, 512);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * Generates an understated dark ultrawide monitor screen UI texture
+ * (tactical radar & ambient code workspace — clean, non-cartoonish).
+ */
+export function createMainMonitorTexture(): THREE.CanvasTexture {
+  const w = 1024;
+  const h = 576;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#090c16");
+  bg.addColorStop(0.55, "#111629");
+  bg.addColorStop(1, "#070a12");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Soft purple-blue desktop ambient orb
+  const glow = ctx.createRadialGradient(w * 0.6, h * 0.45, 20, w * 0.6, h * 0.45, 360);
+  glow.addColorStop(0, "rgba(139, 92, 246, 0.34)");
+  glow.addColorStop(0.5, "rgba(56, 189, 248, 0.12)");
+  glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Clean topographic contour rings
+  ctx.strokeStyle = "rgba(167, 139, 250, 0.14)";
+  ctx.lineWidth = 1.5;
+  for (let r = 60; r <= 300; r += 44) {
+    ctx.beginPath();
+    ctx.ellipse(w * 0.6, h * 0.48, r * 1.45, r * 0.72, -0.15, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // Dark window frame left side (code/notes workspace)
+  ctx.fillStyle = "rgba(15, 20, 34, 0.88)";
+  ctx.fillRect(46, 52, 410, 420);
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.18)";
+  ctx.strokeRect(46, 52, 410, 420);
+
+  // Subtle muted syntax bars
+  const lineCols = ["#a78bfa", "#38bdf8", "#94a3b8", "#fbbf24", "#cbd5e1"];
+  for (let i = 0; i < 14; i++) {
+    ctx.fillStyle = lineCols[i % lineCols.length];
+    ctx.globalAlpha = 0.55;
+    const indent = (i % 3) * 18;
+    const barW = 90 + ((i * 53) % 210);
+    ctx.fillRect(72 + indent, 92 + i * 24, barW, 6);
+  }
+  ctx.globalAlpha = 1;
+
+  // Minimal dock taskbar
+  ctx.fillStyle = "rgba(10, 14, 24, 0.92)";
+  ctx.fillRect(w * 0.25, h - 42, w * 0.5, 26);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/**
+ * Generates vertical secondary monitor screen (subtle frequency & telemetry display).
+ */
+export function createSideMonitorTexture(): THREE.CanvasTexture {
+  const w = 512;
+  const h = 800;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#080c14";
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+  for (let y = 60; y < 740; y += 46) {
+    ctx.beginPath();
+    ctx.moveTo(36, y);
+    ctx.lineTo(w - 36, y);
+    ctx.stroke();
+  }
+
+  // Subtle audio spectrum & system load bars
+  for (let i = 0; i < 16; i++) {
+    const barH = 40 + ((i * 67) % 190);
+    const g = ctx.createLinearGradient(0, 340, 0, 340 - barH);
+    g.addColorStop(0, "rgba(139, 92, 246, 0.8)");
+    g.addColorStop(1, "rgba(56, 189, 248, 0.9)");
+    ctx.fillStyle = g;
+    ctx.fillRect(48 + i * 26, 340 - barH, 16, barH);
+  }
+
+  // Lower log lines
+  for (let j = 0; j < 11; j++) {
+    ctx.fillStyle = j % 4 === 0 ? "rgba(167, 139, 250, 0.6)" : "rgba(148, 163, 184, 0.35)";
+    ctx.fillRect(44, 410 + j * 28, 180 + ((j * 47) % 210), 8);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}

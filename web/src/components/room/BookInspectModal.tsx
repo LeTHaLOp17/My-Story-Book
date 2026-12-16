@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { BookOpen, Coffee, RotateCcw, Sparkles } from "lucide-react";
 import type { BookCatalogEntry } from "@/types/book";
 
@@ -17,12 +17,25 @@ export default function BookInspectModal({
   onSelectUse,
   onCancelReturn,
 }: BookInspectModalProps) {
+  const [tilt, setTilt] = useState({ rx: 3, ry: -10 });
+
+  const handleCardMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (placing) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: Math.max(-10, Math.min(10, -ny * 14)),
+      ry: Math.max(-20, Math.min(8, -10 + nx * 16)),
+    });
+  };
+
   return (
     <div
       className={`fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 transition-all duration-500 ${
         placing
           ? "bg-[#05060b]/25 backdrop-blur-xs"
-          : "bg-[#05060b]/68 backdrop-blur-md"
+          : "bg-[#05060b]/62 backdrop-blur-md"
       }`}
       onClick={() => {
         if (!placing) onCancelReturn();
@@ -33,63 +46,107 @@ export default function BookInspectModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative max-w-3xl w-full flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-8 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        onMouseMove={handleCardMove}
+        onMouseLeave={() => setTilt({ rx: 3, ry: -10 })}
+        className={`relative max-w-3xl w-full flex flex-col md:flex-row items-center justify-center gap-7 sm:gap-10 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           placing
-            ? "translate-x-[24vw] translate-y-[22vh] scale-[0.38] rotate-[-6deg] opacity-0"
+            ? "translate-x-[24vw] translate-y-[20vh] scale-[0.35] rotate-[-8deg] opacity-0"
             : "translate-x-0 translate-y-0 scale-100 opacity-100"
         }`}
       >
-        {/* Floating 3D Hardcover Book Front Cover */}
-        <div className="relative shrink-0" style={{ perspective: "1400px" }}>
-          <div className="animate-fpp-book-float relative w-52 sm:w-64 md:w-72 aspect-[3/4] rounded-r-2xl rounded-l-md overflow-hidden border-2 border-amber-400/45 shadow-[0_32px_90px_rgba(0,0,0,0.95),0_0_55px_rgba(147,51,234,0.35)] bg-[#0b0e17]">
-            {/* Realistic Book Spine Edge on Left */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/85 via-slate-900/70 to-transparent z-20 border-r border-amber-400/25" />
-
-            {/* Uncropped 3:4 Front Cover Artwork */}
-            <img
-              src={book.coverImage}
-              alt={`${book.title} hardcover front cover`}
-              className="w-full h-full object-cover"
-            />
+        {/* Realistic 3D Hardcover Book (Front Cover + Left Cloth Binding + Right Paper Block) */}
+        <div
+          className="relative shrink-0 py-2"
+          style={{ perspective: "1500px" }}
+        >
+          <div className="animate-fpp-book-float" style={{ transformStyle: "preserve-3d" }}>
             <div
-              className="absolute inset-0 z-10"
+              className="relative w-52 sm:w-64 md:w-72 aspect-[3/4] transition-transform duration-200 ease-out"
               style={{
-                background:
-                  "linear-gradient(180deg, rgba(8,10,18,0.45) 0%, rgba(12,15,26,0.18) 45%, rgba(7,9,15,0.88) 100%)",
+                transformStyle: "preserve-3d",
+                transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
               }}
-            />
-
-            {/* Hardcover Cover Overlay Details */}
-            <div className="absolute inset-0 z-20 p-4 sm:p-5 flex flex-col justify-between">
-              <div className="pl-2 flex items-center justify-between gap-2">
-                <span className="px-2 py-0.5 rounded-full bg-slate-950/85 border border-purple-500/50 text-[9px] font-mono-dossier tracking-wider text-purple-200 uppercase">
-                  {book.volumeNumber} • HARDCOVER
+            >
+              {/* Left Cloth Hardcover Spine Depth (3D Thickness Face) */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-9 origin-left border-y border-l border-amber-400/40 rounded-l-sm flex flex-col items-center justify-between py-4 shadow-inner"
+                style={{
+                  transform: "rotateY(-90deg)",
+                  background: book.spineBg,
+                }}
+              >
+                <span className="w-6 h-0.5 bg-amber-300/80" />
+                <span
+                  className="text-[9px] font-cover-title tracking-[0.22em] text-amber-200 uppercase"
+                  style={{ writingMode: "vertical-rl" }}
+                >
+                  {book.title}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-purple-600 text-white font-comic-sfx text-[10px] tracking-wider -rotate-2 shadow">
-                  {book.chaptersCount} CH
-                </span>
+                <span className="w-6 h-0.5 bg-amber-300/80" />
               </div>
 
-              <div className="pl-2 space-y-1">
-                <div className="font-epigraph italic text-xs text-amber-300">
-                  {book.tagline}
-                </div>
-                <h2 className="font-cover-title font-bold text-2xl sm:text-3xl text-white leading-none drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)]">
-                  {book.title}
-                </h2>
-                <div className="font-typewriter text-[9.5px] tracking-widest uppercase text-slate-200/90">
-                  {book.subtitle}
+              {/* Right Recessed Cream Stacked Paper Edge Block */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-y-[5px] right-0 w-8 origin-right border-y border-stone-400/40"
+                style={{
+                  transform: "rotateY(90deg) translateZ(1px)",
+                  background:
+                    "repeating-linear-gradient(90deg, #ede5d4 0px, #ede5d4 2px, #cbbca2 2px, #cbbca2 3px)",
+                }}
+              />
+
+              {/* Front Cover Board Face */}
+              <div className="relative w-full h-full rounded-r-xl rounded-l-[3px] overflow-hidden border-2 border-amber-400/40 shadow-[0_32px_90px_rgba(0,0,0,0.92),0_0_50px_rgba(147,51,234,0.28)] bg-[#0b0e17]">
+                {/* Spine Binding Hinge Crease */}
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/80 via-slate-900/50 to-transparent z-20 border-r border-amber-400/20" />
+
+                <img
+                  src={book.coverImage}
+                  alt={`${book.title} hardcover front cover`}
+                  className="w-full h-full object-cover"
+                />
+                <div
+                  className="absolute inset-0 z-10"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(8,10,18,0.42) 0%, rgba(12,15,26,0.14) 46%, rgba(7,9,15,0.88) 100%)",
+                  }}
+                />
+
+                {/* Cover Embossed Foil Typography */}
+                <div className="absolute inset-0 z-20 p-4 sm:p-5 flex flex-col justify-between">
+                  <div className="pl-2 flex items-center justify-between gap-2">
+                    <span className="px-2 py-0.5 rounded-full bg-slate-950/85 border border-purple-500/50 text-[9px] font-mono-dossier tracking-wider text-purple-200 uppercase">
+                      {book.volumeNumber} • HARDCOVER
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-purple-600 text-white font-comic-sfx text-[10px] tracking-wider -rotate-2 shadow">
+                      {book.chaptersCount} CH
+                    </span>
+                  </div>
+
+                  <div className="pl-2 space-y-1">
+                    <div className="font-epigraph italic text-xs text-amber-300">
+                      {book.tagline}
+                    </div>
+                    <h2 className="font-cover-title font-bold text-2xl sm:text-3xl text-white leading-none drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)]">
+                      {book.title}
+                    </h2>
+                    <div className="font-typewriter text-[9.5px] tracking-widest uppercase text-slate-200/90">
+                      {book.subtitle}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Soft Grounded Ambient Float Shadow */}
-          <div className="mx-auto mt-3 w-44 sm:w-56 h-3 rounded-full bg-purple-950/60 blur-md" />
+          <div className="mx-auto mt-4 w-44 sm:w-56 h-3 rounded-full bg-black/75 blur-md" />
         </div>
 
-        {/* Cover Details & Mandatory 2 Action Buttons (Use vs Not Now) */}
-        <div className="max-w-sm w-full rounded-2xl border border-purple-500/35 bg-[#0e111b]/88 backdrop-blur-xl p-5 sm:p-6 shadow-2xl text-slate-100 space-y-4">
+        {/* Floating Info & Mandatory 2 Buttons (Select/Use vs Not Now/Return) */}
+        <div className="max-w-sm w-full rounded-2xl border border-purple-500/35 bg-[#0e111b]/90 backdrop-blur-xl p-5 sm:p-6 shadow-2xl text-slate-100 space-y-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-950/80 border border-purple-500/45 text-[10px] font-mono-dossier uppercase tracking-wider text-amber-300">
               <Sparkles className="w-3 h-3 text-purple-400" />
@@ -106,9 +163,9 @@ export default function BookInspectModal({
           <div className="rounded-xl border border-slate-700/80 bg-[#141926]/85 px-3 py-2 flex items-center gap-2.5 text-[11px] font-forensic-hud text-amber-200/90">
             <Coffee className="w-4 h-4 text-amber-400 shrink-0" />
             <span>
-              Places hardcover on your separate{" "}
+              Places book onto the separate{" "}
               <strong className="text-white">Wood Reading Table</strong> beside
-              68°C espresso.
+              your steaming 68°C espresso.
             </span>
           </div>
 
@@ -120,7 +177,7 @@ export default function BookInspectModal({
               className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-forensic-hud font-semibold text-xs sm:text-sm shadow-[0_10px_28px_rgba(147,51,234,0.45)] transition cursor-pointer disabled:opacity-60"
             >
               <BookOpen className="w-4 h-4" />
-              <span>{placing ? "Placing on Desk..." : "Use Me • Read on Table"}</span>
+              <span>{placing ? "Placing on Table..." : "Select • Read on Table"}</span>
             </button>
 
             <button
