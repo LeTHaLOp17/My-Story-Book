@@ -951,36 +951,51 @@ class SuspenseAudioEngine {
 
     const trigger = () => {
       this.ensureBuffers(ctx);
-      if (!this.whiteBuffer) return;
+      if (!this.whiteBuffer || !this.brownBuffer) return;
       const t = ctx.currentTime;
 
-      const whoosh = ctx.createBufferSource();
-      whoosh.buffer = this.whiteBuffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.Q.value = 1.1;
-      filter.frequency.setValueAtTime(action === "open" ? 420 : 950, t);
-      filter.frequency.exponentialRampToValueAtTime(action === "open" ? 1350 : 320, t + 0.34);
+      // 1. Matte linen/leather board friction lift
+      const rub = ctx.createBufferSource();
+      rub.buffer = this.whiteBuffer;
+      const rubFilter = ctx.createBiquadFilter();
+      rubFilter.type = "bandpass";
+      rubFilter.frequency.setValueAtTime(action === "open" ? 540 : 880, t);
+      rubFilter.frequency.exponentialRampToValueAtTime(action === "open" ? 1150 : 380, t + 0.24);
+      rubFilter.Q.value = 0.85;
+      const rubGain = ctx.createGain();
+      rubGain.gain.setValueAtTime(0.0001, t);
+      rubGain.gain.exponentialRampToValueAtTime(0.16, t + 0.08);
+      rubGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      rub.connect(rubFilter).connect(rubGain).connect(ctx.destination);
+      rub.start(t, Math.random() * 0.4, 0.3);
 
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.28, t + 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
-      whoosh.connect(filter).connect(gain).connect(ctx.destination);
-      whoosh.start(t, Math.random() * 0.5, 0.44);
+      // 2. Dry inner paper sheaf rustle right as cover opens/settles
+      const sheaf = ctx.createBufferSource();
+      sheaf.buffer = this.whiteBuffer;
+      const sheafFilter = ctx.createBiquadFilter();
+      sheafFilter.type = "highpass";
+      sheafFilter.frequency.value = 2100;
+      const sheafGain = ctx.createGain();
+      sheafGain.gain.setValueAtTime(0.0001, t + 0.06);
+      sheafGain.gain.exponentialRampToValueAtTime(0.09, t + 0.14);
+      sheafGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      sheaf.connect(sheafFilter).connect(sheafGain).connect(ctx.destination);
+      sheaf.start(t + 0.06, Math.random() * 0.5, 0.25);
 
-      const thudTime = t + (action === "open" ? 0.36 : 0.32);
-      const thud = ctx.createOscillator();
+      // 3. Organic damped cardboard-on-wood thud (noise transient, zero synthetic sine beep!)
+      const thudTime = t + (action === "open" ? 0.28 : 0.24);
+      const thud = ctx.createBufferSource();
+      thud.buffer = this.brownBuffer;
+      const thudFilter = ctx.createBiquadFilter();
+      thudFilter.type = "lowpass";
+      thudFilter.frequency.setValueAtTime(action === "close" ? 210 : 165, thudTime);
+      thudFilter.frequency.exponentialRampToValueAtTime(65, thudTime + 0.08);
       const thudGain = ctx.createGain();
-      thud.type = "triangle";
-      thud.frequency.setValueAtTime(action === "close" ? 115 : 95, thudTime);
-      thud.frequency.exponentialRampToValueAtTime(36, thudTime + 0.14);
       thudGain.gain.setValueAtTime(0.0001, thudTime);
-      thudGain.gain.exponentialRampToValueAtTime(action === "close" ? 0.22 : 0.16, thudTime + 0.015);
-      thudGain.gain.exponentialRampToValueAtTime(0.0001, thudTime + 0.18);
-      thud.connect(thudGain).connect(ctx.destination);
-      thud.start(thudTime);
-      thud.stop(thudTime + 0.2);
+      thudGain.gain.exponentialRampToValueAtTime(action === "close" ? 0.42 : 0.28, thudTime + 0.008);
+      thudGain.gain.exponentialRampToValueAtTime(0.0001, thudTime + 0.095);
+      thud.connect(thudFilter).connect(thudGain).connect(ctx.destination);
+      thud.start(thudTime, Math.random() * 0.8, 0.11);
     };
 
     if (ctx.state === "suspended") {
@@ -1003,52 +1018,71 @@ class SuspenseAudioEngine {
 
     const trigger = () => {
       this.ensureBuffers(ctx);
-      if (!this.whiteBuffer || !this.pinkBuffer) return;
+      if (!this.whiteBuffer || !this.brownBuffer) return;
+
+      // Build granular organic paper-crinkle buffer per turn for hyper-natural acoustic paper realism
+      const dur = 0.42;
+      const sampleRate = ctx.sampleRate;
+      const len = Math.floor(sampleRate * dur);
+      const paperBuf = ctx.createBuffer(1, len, sampleRate);
+      const ch = paperBuf.getChannelData(0);
+
+      for (let i = 0; i < len; i++) {
+        const u = i / len; // 0..1 progress
+        // Natural 3-phase paper envelope: quick corner flick -> soft airy slide -> matte rest
+        const phase1 = Math.exp(-Math.pow((u - 0.06) / 0.035, 2)) * 0.72;
+        const phase2 = Math.exp(-Math.pow((u - 0.48) / 0.24, 2)) * (0.82 + 0.18 * Math.sin(u * 48));
+        const phase3 = Math.exp(-Math.pow((u - 0.86) / 0.06, 2)) * 0.48;
+        const env = phase1 + phase2 + phase3;
+
+        // Granular paper fiber crinkles (sporadic crisp micro-impulses over dry noise)
+        const grain = Math.random() < 0.045 ? (Math.random() * 2 - 1) * 1.45 : (Math.random() * 2 - 1) * 0.52;
+        ch[i] = Math.max(-0.95, Math.min(0.95, grain * env * 0.65));
+      }
 
       const t = ctx.currentTime;
 
-      const flick = ctx.createBufferSource();
-      flick.buffer = this.whiteBuffer;
-      const flickFilter = ctx.createBiquadFilter();
-      flickFilter.type = "highpass";
-      flickFilter.frequency.value = 2400;
-      const flickGain = ctx.createGain();
-      flickGain.gain.setValueAtTime(0.0001, t);
-      flickGain.gain.exponentialRampToValueAtTime(0.2, t + 0.012);
-      flickGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
-      flick.connect(flickFilter).connect(flickGain).connect(ctx.destination);
-      flick.start(t, Math.random() * 0.6, 0.09);
+      // Band 1: Dry crisp paper edge sheen (2.2kHz -> 4.6kHz)
+      const edgeSrc = ctx.createBufferSource();
+      edgeSrc.buffer = paperBuf;
+      const edgeFilter = ctx.createBiquadFilter();
+      edgeFilter.type = "bandpass";
+      edgeFilter.Q.value = 0.9;
+      edgeFilter.frequency.setValueAtTime(direction === "next" ? 2600 : 3100, t);
+      edgeFilter.frequency.linearRampToValueAtTime(direction === "next" ? 3900 : 2800, t + 0.22);
+      edgeFilter.frequency.linearRampToValueAtTime(1900, t + dur);
+      const edgeGain = ctx.createGain();
+      edgeGain.gain.value = 0.62;
+      edgeSrc.connect(edgeFilter).connect(edgeGain).connect(ctx.destination);
+      edgeSrc.start(t);
 
-      const swoosh = ctx.createBufferSource();
-      swoosh.buffer = this.pinkBuffer;
-      const swooshFilter = ctx.createBiquadFilter();
-      swooshFilter.type = "bandpass";
-      swooshFilter.Q.value = 1.25;
-      const startFreq = direction === "next" ? 900 : 1200;
-      const peakFreq = direction === "next" ? 2800 : 2200;
-      swooshFilter.frequency.setValueAtTime(startFreq, t + 0.03);
-      swooshFilter.frequency.exponentialRampToValueAtTime(peakFreq, t + 0.22);
-      swooshFilter.frequency.exponentialRampToValueAtTime(650, t + 0.44);
+      // Band 2: Warm papery mid-body (950Hz -> 1300Hz, NO tonal resonance!)
+      const bodySrc = ctx.createBufferSource();
+      bodySrc.buffer = paperBuf;
+      const bodyFilter = ctx.createBiquadFilter();
+      bodyFilter.type = "bandpass";
+      bodyFilter.Q.value = 0.65;
+      bodyFilter.frequency.setValueAtTime(950, t);
+      bodyFilter.frequency.linearRampToValueAtTime(1350, t + 0.2);
+      bodyFilter.frequency.linearRampToValueAtTime(720, t + dur);
+      const bodyGain = ctx.createGain();
+      bodyGain.gain.value = 0.48;
+      bodySrc.connect(bodyFilter).connect(bodyGain).connect(ctx.destination);
+      bodySrc.start(t);
 
-      const swooshGain = ctx.createGain();
-      swooshGain.gain.setValueAtTime(0.0001, t + 0.025);
-      swooshGain.gain.exponentialRampToValueAtTime(0.38, t + 0.17);
-      swooshGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
-
-      swoosh.connect(swooshFilter).connect(swooshGain).connect(ctx.destination);
-      swoosh.start(t + 0.025, Math.random() * 1.2, 0.48);
-
-      const settle = ctx.createOscillator();
+      // Band 3: Whisper-soft matte page settle tap (filtered noise, NOT an oscillator!)
+      const settleTime = t + 0.31;
+      const settle = ctx.createBufferSource();
+      settle.buffer = this.brownBuffer;
+      const settleFilter = ctx.createBiquadFilter();
+      settleFilter.type = "lowpass";
+      settleFilter.frequency.value = 260;
       const settleGain = ctx.createGain();
-      settle.type = "sine";
-      settle.frequency.setValueAtTime(105, t + 0.38);
-      settle.frequency.exponentialRampToValueAtTime(42, t + 0.48);
-      settleGain.gain.setValueAtTime(0.0001, t + 0.38);
-      settleGain.gain.exponentialRampToValueAtTime(0.1, t + 0.4);
-      settleGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
-      settle.connect(settleGain).connect(ctx.destination);
-      settle.start(t + 0.38);
-      settle.stop(t + 0.52);
+      settleGain.gain.setValueAtTime(0.0001, settleTime);
+      settleGain.gain.exponentialRampToValueAtTime(0.18, settleTime + 0.012);
+      settleGain.gain.exponentialRampToValueAtTime(0.0001, settleTime + 0.065);
+      settle.connect(settleFilter).connect(settleGain).connect(ctx.destination);
+      settle.start(settleTime, Math.random() * 1.1, 0.075);
     };
 
     if (ctx.state === "suspended") {
