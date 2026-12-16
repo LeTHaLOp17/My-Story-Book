@@ -23,6 +23,7 @@ import CaseSolverLab from "./CaseSolverLab";
 import HandwritingPracticePad from "./HandwritingPracticePad";
 import CaseVisualizations from "./CaseVisualizations";
 import SuspectAvatar from "./SuspectAvatar";
+import DeskCoffeeCup3D from "./DeskCoffeeCup3D";
 import {
   SCENE_AUDIO_LABELS,
   suspenseAudio,
@@ -37,6 +38,16 @@ export interface StoryData {
     protagonist: string;
     readingLevel: string;
     inspiredBy: string[];
+  };
+  protagonistProfile?: {
+    id: string;
+    name: string;
+    title: string;
+    hometown: string;
+    fatherName: string;
+    specialty: string;
+    bio: string;
+    signatureGear: string[];
   };
   caseBrief: {
     location: string;
@@ -287,6 +298,7 @@ type BookPageDef =
   | { kind: "prologueSetup"; bg: string; pageNo: number }
   | { kind: "prologueFacts"; bg: string; pageNo: number }
   | { kind: "suspectPair"; bg: string; pageNo: number; start: number }
+  | { kind: "protagonistDossier"; bg: string; pageNo: number }
   | { kind: "alliesList"; bg: string; pageNo: number; start: number; end: number; showStakes?: boolean }
   | { kind: "caseOverview"; bg: string; pageNo: number }
   | { kind: "caseVisuals"; bg: string; pageNo: number }
@@ -361,21 +373,30 @@ function buildBookSpreads(data: StoryData): BookSpreadDef[] {
     right: { kind: "suspectPair", bg: "/images/plate-library.jpg", pageNo: nextPageNo(), start: 2 },
   });
 
-  // 3: Supporting Cast & Backstory (Full Cards, zero line-clamp)
+  // 3: Protagonist Ayush Kumar Patel & Inner Circle (Vijay Kumar, Rohan, Kabir)
   spreads.push({
-    id: "allies",
-    label: "Cast • Allies & Backstory",
+    id: "protagonist",
+    label: "Hero • Ayush Kumar Patel & Family",
     scene: "cast",
-    left: { kind: "alliesList", bg: "/images/comic-ch1-watch.jpg", pageNo: nextPageNo(), start: 0, end: 3 },
-    right: { kind: "alliesList", bg: "/images/plate-evidence.jpg", pageNo: nextPageNo(), start: 3, end: 5, showStakes: true },
+    left: { kind: "protagonistDossier", bg: "/images/comic-cover.jpg", pageNo: nextPageNo() },
+    right: { kind: "alliesList", bg: "/images/comic-ch1-watch.jpg", pageNo: nextPageNo(), start: 0, end: 3 },
   });
 
-  // 4: Forensic Case Board Diagrams
+  // 4: Geneva Task Force Allies & Case Architecture Overview
+  spreads.push({
+    id: "allies-overview",
+    label: "Allies • Monica, Meera & Meridian Vault",
+    scene: "cast",
+    left: { kind: "alliesList", bg: "/images/plate-library.jpg", pageNo: nextPageNo(), start: 3, end: 5, showStakes: true },
+    right: { kind: "caseOverview", bg: "/images/plate-shaft.jpg", pageNo: nextPageNo() },
+  });
+
+  // 5: Forensic Case Board Diagrams (Left: Visual Plate Evidence Summary, Right: Interactive Case Board)
   spreads.push({
     id: "diagrams",
     label: "Forensics • Vault Case Board",
     scene: "diagrams",
-    left: { kind: "caseOverview", bg: "/images/plate-shaft.jpg", pageNo: nextPageNo() },
+    left: { kind: "chapterPlate", bg: "/images/plate-vault.jpg", pageNo: nextPageNo(), chIndex: 0 },
     right: { kind: "caseVisuals", bg: "/images/plate-dock.jpg", pageNo: nextPageNo() },
   });
 
@@ -766,7 +787,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
       flipTimerRef.current = window.setTimeout(() => {
         setSpreadIdx(clamped);
         setFlip((current) => (current?.id === id ? null : current));
-      }, 760);
+      }, 820);
     },
     [
       allowPortrait,
@@ -919,7 +940,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               <p className="font-novel-prose text-[11px] sm:text-xs text-slate-200 leading-relaxed">
                 In one storm-swept midnight beneath Lake Geneva,{" "}
                 <strong>Ayush Kumar Patel</strong> honored watchmaker{" "}
-                <strong>Ramesh Patel&apos;s</strong> craft, cleared{" "}
+                <strong>Vijay Kumar&apos;s</strong> craft, cleared{" "}
                 <strong>Kabir Verma&apos;s</strong> name alongside{" "}
                 <strong>Dr. Ankita Verma</strong>, and unmasked{" "}
                 <strong>Ashish Patel&apos;s</strong> deception.
@@ -1156,6 +1177,86 @@ export default function StoryExperience({ data }: { data: StoryData }) {
       );
     }
 
+    if (page.kind === "protagonistDossier") {
+      const hero = data.protagonistProfile;
+      return (
+        <div className="relative z-10 h-full flex flex-col justify-between gap-2">
+          <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-typewriter uppercase tracking-wider opacity-80">
+            <span className={nightMode ? "text-purple-300 font-semibold" : "text-purple-700 font-bold"}>
+              Lead Investigator Dossier
+            </span>
+            <span>Page {pgStr}</span>
+          </div>
+
+          <div className="flex-1 flex flex-col justify-center gap-2.5">
+            <div
+              className={`rounded-xl border p-3 sm:p-3.5 ${
+                nightMode
+                  ? "bg-[#161a24]/92 border-slate-700/80"
+                  : "bg-white/95 border-stone-300 shadow-sm"
+              }`}
+            >
+              <div className="flex items-center gap-3 mb-2">
+                <SuspectAvatar id="ayush" name={hero?.name ?? "Ayush Kumar Patel"} />
+                <div className="min-w-0">
+                  <h2 className="font-chapter-heading font-bold text-lg sm:text-xl leading-tight">
+                    {hero?.name ?? "Ayush Kumar Patel"}
+                  </h2>
+                  <p
+                    className={`font-forensic-hud text-[10px] font-semibold uppercase tracking-wider mt-0.5 ${
+                      nightMode ? "text-amber-300" : "text-amber-800"
+                    }`}
+                  >
+                    {hero?.title ?? "Independent Case Solver"}
+                  </p>
+                  <p className="text-[10px] font-mono-dossier opacity-75 mt-0.5">
+                    {hero?.hometown ?? "Ahmedabad & Mumbai"} • Son of{" "}
+                    <strong>{hero?.fatherName ?? "Vijay Kumar"}</strong>
+                  </p>
+                </div>
+              </div>
+              <p className="font-novel-prose text-[11px] sm:text-xs leading-relaxed opacity-95">
+                {hero?.bio}
+              </p>
+              <div className="flex flex-wrap gap-1.5 mt-2.5">
+                {hero?.signatureGear.map((gear, gi) => (
+                  <span
+                    key={gi}
+                    className={`px-2 py-0.5 rounded-md text-[9.5px] font-mono-dossier border ${
+                      nightMode
+                        ? "bg-slate-900 border-purple-500/40 text-purple-200"
+                        : "bg-purple-50 border-purple-300 text-purple-900"
+                    }`}
+                  >
+                    {gear}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative rounded-xl overflow-hidden comic-panel-frame bg-[#080a10] flex items-center gap-3 p-2">
+              <img
+                src="/images/comic-ch1-watch.jpg"
+                alt="Ayush examining watchmaker clues under UV light"
+                className="w-24 sm:w-28 h-16 sm:h-20 rounded-lg object-cover shrink-0 border border-slate-600"
+              />
+              <div className="text-[10.5px] sm:text-xs font-forensic-hud text-slate-200 leading-snug">
+                <div className="text-amber-300 font-bold uppercase text-[9.5px] mb-0.5">
+                  Vijay Kumar&apos;s Rule
+                </div>
+                “People panic and tell lies. Mechanical gears only tell the
+                truth.”
+              </div>
+            </div>
+          </div>
+
+          <div className="text-[10px] font-typewriter opacity-65">
+            Specialty: {hero?.specialty ?? "Mechanical Timing & Ciphers"}
+          </div>
+        </div>
+      );
+    }
+
     if (page.kind === "alliesList") {
       const group = data.supportingCast?.slice(page.start, page.end) ?? [];
       return (
@@ -1352,6 +1453,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
     if (page.kind === "chapterProse") {
       const ch = data.chapters[page.chIndex];
+      const plate = CHAPTER_PLATES[ch.number];
+      const insetImg =
+        page.pageNo % 2 === 0 ? plate.imageSrc : plate.midComicSrc;
+      const insetCaption =
+        page.pageNo % 2 === 0 ? plate.plateTitle : plate.midComicSfx;
       return (
         <div className="relative z-10 h-full flex flex-col justify-between gap-2">
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-typewriter uppercase tracking-wider opacity-75">
@@ -1361,7 +1467,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             <span>Page {pgStr}</span>
           </div>
 
-          <div className="flex-1 flex flex-col justify-center space-y-3 sm:space-y-4 font-novel-prose text-[12.5px] sm:text-[14px] lg:text-[15px] leading-[1.6] sm:leading-[1.74]">
+          <div className="flex-1 flex flex-col justify-center space-y-2.5 sm:space-y-3 font-novel-prose text-[12px] sm:text-[13.5px] lg:text-[14.5px] leading-[1.58] sm:leading-[1.7]">
             {page.paragraphs.map((p, i) => (
               <p
                 key={i}
@@ -1384,9 +1490,31 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             ))}
           </div>
 
-          <div className="flex items-center justify-between text-[10px] font-typewriter opacity-55 pt-1 border-t border-current/10">
-            <span>Midnight at Meridian</span>
-            <span>Click page to turn</span>
+          {/* Small Framed Visual Exhibit Strip to Enrich Page Balance */}
+          <div
+            className={`shrink-0 flex items-center gap-2.5 rounded-xl border p-1.5 ${
+              nightMode
+                ? "bg-[#151923]/90 border-slate-700/80"
+                : "bg-white/90 border-stone-300 shadow-xs"
+            }`}
+          >
+            <img
+              src={insetImg}
+              alt={insetCaption}
+              className="w-16 sm:w-20 h-11 sm:h-12 rounded-lg object-cover shrink-0 border border-purple-500/40"
+            />
+            <div className="min-w-0 flex-1">
+              <div
+                className={`font-forensic-hud text-[9.5px] font-bold uppercase tracking-wider truncate ${
+                  nightMode ? "text-amber-300" : "text-purple-700"
+                }`}
+              >
+                {insetCaption}
+              </div>
+              <div className="text-[10px] font-typewriter opacity-75 truncate">
+                Midnight at Meridian • Evidence Visual Log
+              </div>
+            </div>
           </div>
         </div>
       );
@@ -1755,7 +1883,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           {/* 3D Perspective Book Container */}
           <div className="book-stage relative flex-1 h-full min-h-0">
             <div
-              className={`book-3d-shell relative w-full h-full transition-transform duration-[760ms] ease-[cubic-bezier(0.645,0.045,0.355,1)] ${shellOffsetClass}`}
+              className={`book-3d-shell relative w-full h-full transition-transform duration-[820ms] ease-[cubic-bezier(0.45,0.05,0.25,1)] ${shellOffsetClass}`}
             >
               <div
                 className={`relative w-full h-full grid ${
@@ -1778,7 +1906,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                       ? "rounded-t-2xl border-2 border-b"
                       : leftSpread.left.kind === "backCover"
                       ? "rounded-2xl border-2 border-slate-600/80 shadow-[0_24px_75px_rgba(0,0,0,0.92)] cursor-pointer"
-                      : "rounded-l-2xl border-2 border-r cursor-pointer shadow-[-14px_20px_50px_rgba(0,0,0,0.85)]"
+                      : nightMode
+                      ? "rounded-l-2xl border-2 border-r cursor-pointer book-edge-left-dark"
+                      : "rounded-l-2xl border-2 border-r cursor-pointer book-edge-left"
                   } p-3.5 sm:p-5 lg:p-6 ${
                     leftSpread.left.kind === "backCover"
                       ? "bg-[#0e111a] text-slate-100"
@@ -1819,7 +1949,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                       ? "rounded-b-2xl border-2 border-t-0"
                       : rightSpread.right.kind === "frontCover"
                       ? "rounded-2xl border-2 border-slate-600/80 shadow-[0_24px_75px_rgba(0,0,0,0.92)] cursor-pointer"
-                      : "rounded-r-2xl border-2 border-l-0 cursor-pointer shadow-[14px_20px_50px_rgba(0,0,0,0.85)]"
+                      : nightMode
+                      ? "rounded-r-2xl border-2 border-l-0 cursor-pointer book-edge-right-dark"
+                      : "rounded-r-2xl border-2 border-l-0 cursor-pointer book-edge-right"
                   } p-3.5 sm:p-5 lg:p-6 ${
                     rightSpread.right.kind === "frontCover"
                       ? "bg-[#0e111a] text-slate-100"
@@ -1844,7 +1976,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 {!(allowPortrait && isSmallPortrait) &&
                   showLeftSlot &&
                   showRightSlot && (
-                    <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-7 bg-gradient-to-r from-black/40 via-black/75 to-black/40 opacity-65 z-10" />
+                    <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 bg-gradient-to-r from-black/45 via-black/80 to-black/45 opacity-70 z-10" />
                   )}
               </div>
 
@@ -1853,7 +1985,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 <div
                   className="pointer-events-none absolute inset-0 z-30"
                   style={{
-                    transform: "translateZ(6px)",
+                    transform: "translateZ(8px)",
                     transformStyle: "preserve-3d",
                   }}
                 >
@@ -1898,7 +2030,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                             cover={isFrontCoverFace}
                           />
                           {renderPage(frontPage)}
-                          <div className="absolute inset-0 bg-gradient-to-l from-black/20 via-transparent to-black/35 pointer-events-none z-20" />
+                          <div className="flip-dynamic-shade absolute inset-0 bg-gradient-to-l from-black/30 via-transparent to-black/45 pointer-events-none z-20" />
                         </div>
                       );
                     })()}
@@ -1936,7 +2068,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                             cover={isBackCoverFace}
                           />
                           {renderPage(backPage)}
-                          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/35 pointer-events-none z-20" />
+                          <div className="flip-dynamic-shade absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/45 pointer-events-none z-20" />
                         </div>
                       );
                     })()}
@@ -1965,7 +2097,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         {/* Subtle Desk Interaction Status */}
         <div
           className={`shrink-0 text-center pt-1.5 text-[10px] sm:text-[11px] font-forensic-hud ${
-            nightMode ? "text-slate-400" : "text-stone-600"
+            nightMode ? "text-amber-100/75" : "text-stone-100/90 drop-shadow"
           }`}
         >
           {visibleSpreadIdx === 0
@@ -1977,6 +2109,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               } • Click page, swipe, or use arrows`}
         </div>
       </main>
+
+      {/* 3D Porcelain 68°C Espresso Coffee Cup Resting on Wood Desk */}
+      <DeskCoffeeCup3D nightMode={nightMode} />
     </div>
   );
 }

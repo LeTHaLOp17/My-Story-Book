@@ -40,8 +40,10 @@ export default function SuspectAvatar({ id, name }: SuspectAvatarProps) {
                   ? "#312e81"
                   : id === "monica"
                   ? "#4a044e"
-                  : id === "ramesh"
+                  : id === "vijay" || id === "ramesh"
                   ? "#5b21b6"
+                  : id === "ayush"
+                  ? "#4338ca"
                   : "#4c1d95"
               }
             />
@@ -96,7 +98,22 @@ export default function SuspectAvatar({ id, name }: SuspectAvatarProps) {
           </g>
         )}
 
-        {id === "ramesh" && (
+        {id === "ayush" && (
+          <g>
+            {/* Protagonist Ayush Kumar Patel with detective coat, pocket watch & brass loupe */}
+            <path d="M16 100 C20 71, 34 66, 50 66 C66 66, 80 71, 84 100 Z" fill="#1e293b" stroke="#a855f7" strokeWidth="2" />
+            <path d="M40 66 L50 86 L60 66" fill="#0f172a" />
+            <ellipse cx="50" cy="41" rx="14" ry="16" fill="#d8a280" stroke="#0f172a" strokeWidth="1.5" />
+            <path d="M35 37 C34 19, 66 19, 65 37 Q51 25 35 37 Z" fill="#0f172a" />
+            <path d="M41 41 L47 41 M53 41 L59 41" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" />
+            <path d="M44 51 Q50 54 56 51" stroke="#0f172a" strokeWidth="1.8" fill="none" />
+            <circle cx="72" cy="79" r="8.5" fill="#1e1b2e" stroke="#fbbf24" strokeWidth="2" />
+            <line x1="72" y1="79" x2="72" y2="73" stroke="#fde68a" strokeWidth="1.5" />
+            <line x1="72" y1="79" x2="76" y2="79" stroke="#fde68a" strokeWidth="1.5" />
+          </g>
+        )}
+
+        {(id === "vijay" || id === "ramesh") && (
           <g>
             {/* Grandfather/Father watchmaker with white hair, warm brass loupe & pocket watch */}
             <path d="M18 100 C22 72, 34 67, 50 67 C66 67, 78 72, 82 100 Z" fill="#2e1065" stroke="#fbbf24" strokeWidth="2" />
