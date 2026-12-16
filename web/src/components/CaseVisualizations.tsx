@@ -454,7 +454,7 @@ export default function CaseVisualizations({
                     Mechanical Truth
                   </div>
                   <p className="opacity-90">
-                    Ashish wound hands back to <strong>11:39 PM</strong>, yet the date wheel sits halfway between <strong>14 and 15</strong>—which moves only between <strong>11:55 PM and 12:05 AM</strong>!
+                    Ashish faked <strong>11:39 PM</strong>—but over a live call to Ahmedabad, Vijay Kumar proved the slow-drag <strong>Caliber 440</strong> midnight cam only slips 0.3mm after <strong>11:55 PM</strong>!
                   </p>
                 </div>
               </div>

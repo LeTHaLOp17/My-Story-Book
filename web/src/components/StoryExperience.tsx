@@ -939,10 +939,10 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             <div className="rounded-xl bg-[#0e111a]/88 backdrop-blur-md border border-slate-700/80 p-3.5 space-y-2">
               <p className="font-novel-prose text-[11px] sm:text-xs text-slate-200 leading-relaxed">
                 In one storm-swept midnight beneath Lake Geneva,{" "}
-                <strong>Ayush Kumar Patel</strong> honored watchmaker{" "}
-                <strong>Vijay Kumar&apos;s</strong> craft, cleared{" "}
-                <strong>Kabir Verma&apos;s</strong> name alongside{" "}
-                <strong>Dr. Ankita Verma</strong>, and unmasked{" "}
+                <strong>Ayush Kumar Patel</strong> teamed up with his father{" "}
+                <strong>Vijay Kumar</strong> in Ahmedabad to solve the Caliber
+                440 watch riddle, cleared <strong>Kabir Verma&apos;s</strong>{" "}
+                name alongside <strong>Dr. Ankita Verma</strong>, and unmasked{" "}
                 <strong>Ashish Patel&apos;s</strong> deception.
               </p>
               <div className="pt-2 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-dossier text-slate-300">
