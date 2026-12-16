@@ -10,6 +10,20 @@
   "caseBrief": {
     "location": "Meridian Sovereign Vault, 120m Beneath Lake Geneva",
     "timeOfCrime": "11:42 PM — During the Winter Charity Gala",
+    "storySetup": [
+      {
+        "question": "Why This Underwater Vault?",
+        "answer": "Carved 120 meters into solid granite beneath Lake Geneva so no tunnel can reach it—and cooled by icy lake water—the Meridian Sovereign Vault is Europe's 'Zero-Breach Fortress,' holding diplomatic secrets and royal heritage treasures behind a 14-ton titanium door."
+      },
+      {
+        "question": "What Are We Doing Here Tonight?",
+        "answer": "Upstairs in the lakeside mansion, dignitaries gathered for the India–Switzerland Winter Charity Gala. At midnight, an international audit team was scheduled to unseal Safe Box 09 for the first time in three years—displaying $40 million in royal Golconda diamonds while auditing the sealed Project Chimera diplomatic escrow drive inside."
+      },
+      {
+        "question": "Why Is Ayush Kumar Patel Here?",
+        "answer": "Vault Architect Dr. Ankita Verma—whose late brother Kabir secretly hid the Chimera proof inside Box 09 before being framed—suspected Vault Director Ashish Patel of altering audit logs. She flew Ayush (Kabir's childhood friend and an Ahmedabad watchmaker's son turned lock & cipher investigator) into Geneva for tonight's midnight unsealing."
+      }
+    ],
     "impossibleFacts": [
       "The 14-ton titanium vault door never opened. Its security log shows ZERO entries.",
       "The exterior crimson laser grid never broke once.",
@@ -92,8 +106,8 @@
       "gapQuote": "Every broken watch remembers the hand that wound it—and every past wounds the present.",
       "paragraphs": [
         "Years before Lake Geneva, in a narrow lane in Ahmedabad smelling of monsoon rain and machine oil, twelve-year-old Ayush Kumar Patel sat beside his father Ramesh Patel's wooden watch bench. 'Look closely, beta,' Ramesh would murmur, adjusting his brass loupe over a cracked Swiss movement. 'People panic and tell lies. Gears only tell the truth.' When Ramesh passed away five years ago, he left Ayush two things: a battered brass pocket watch and a promise never to look away when powerful men buried innocent names.",
-        "Now, at 12:08 AM, thunder cracked across Lake Geneva as Ayush's black speedboat slammed against the Meridian pier. Rain plastered his dark hair across his forehead as his encrypted earpiece crackled to life from four thousand miles away in Mumbai. 'Tell me you're wearing a coat, boss,' joked his tech partner Rohan Deshmukh over the storm static. 'Because Dr. Ankita Verma just triggered an Interpol level-four vault alert.' Ankita—whose brother Kabir had been Ayush's closest friend before being framed and killed in Mumbai three years ago—had sent one desperate text: Box 09 is empty. Door never opened. Ayush, they're trying to erase Kabir forever.",
-        "Twenty meters underground, Inspector Monica Rao stood sternly beside crimson crime-scene tape while twenty armed guards stared at an empty titanium vault. Waiting near the marble steps was Senior Auditor Meera Iyer, clutching a trembling leather ledger. 'Thank God you came, Ayush,' Meera whispered, slipping him a folded sheet. 'Ashish Patel lost twelve million in Monaco last month. I didn't dare show anyone else.' Monica raised an eyebrow at Ayush—they had clashed once in Zurich, yet she stepped aside without a word.",
+        "Now, at 12:08 AM, thunder cracked across Lake Geneva as Ayush's black speedboat slammed against the Meridian pier. He had flown from India to Geneva as Dr. Ankita Verma's private security observer for tonight's India–Switzerland Winter Charity Gala—a diplomatic showcase scheduled to unseal Safe Box 09 at midnight. Rain plastered Ayush's hair across his forehead as his earpiece crackled from Mumbai. 'Tell me you're wearing a coat, boss,' warned his tech partner Rohan Deshmukh over the storm static. 'Ankita just triggered a level-four vault alert!' Inside Box 09 sat two priceless deposits: forty million in royal Golconda charity diamonds, and the sealed Project Chimera Red Drive—the very evidence Ankita's late brother Kabir had hidden there three years ago to prove arms broker Vikram Malhotra framed him.",
+        "Carved 120 meters into granite beneath the lake so freezing water could cool its vaults and no tunnel could ever reach it, Meridian was famous as a zero-breach fortress. Twenty meters below the gala ballroom, Inspector Monica Rao stood sternly beside crimson crime-scene tape while twenty armed guards stared at an empty safe. Waiting by the marble steps was Senior Auditor Meera Iyer, sent to oversee tonight's midnight exhibition audit, clutching a trembling ledger. 'Thank God you were already in Geneva, Ayush,' Meera whispered, slipping him a folded sheet. 'Ashish Patel lost twelve million in Monaco last month. I didn't dare show anyone else.'",
         "Inside the shattered glass control booth, Vault Director Ashish Patel lay slumped across his desk behind an ice pack, groaning loudly. Beside his elbow steamed a porcelain espresso cup; near his shoe lay a luxury Swiss watch with shattered sapphire glass. As Ayush knelt, Ashish grabbed his sleeve with clammy fingers. 'She didn't come for the diamonds, Ayush!' Ashish rasped, eyes darting nervously toward the ceiling. 'Find the Red Drive before they bury all of us!'",
         "Ayush gently freed his coat and opened his leather forensic kit. Step one: he dipped a slim steel thermometer into the espresso—68 degrees Celsius. Step two: he lifted Ashish's cracked watch, frozen at 11:39 PM. Remembering Ramesh's brass lamp in Ahmedabad, Ayush tilted the dial under his UV light and noticed the tiny date window near the three. His jaw tightened—not a single word escaped his lips as he sealed the watch inside an evidence bag.",
         "At Safe Box 09, the pressure scale glowed steady green: 1,600.0 grams. Inside rested a velvet pouch of shiny white stones, a heavy palm-sized lead cylinder, and a small brass-and-titanium disc with three rotating rings. Just then, a dark silhouette bolted across the upper catwalk and slammed an iron stairwell door shut! 'Rohan, lock down the east staircase cameras!' Ayush barked into his comms as Meera gasped.",

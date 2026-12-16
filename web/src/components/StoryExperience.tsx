@@ -41,6 +41,7 @@ export interface StoryData {
   caseBrief: {
     location: string;
     timeOfCrime: string;
+    storySetup?: { question: string; answer: string }[];
     impossibleFacts: string[];
     cipherChallenge: {
       etchedText: string;
@@ -638,8 +639,60 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           id="brief"
           data-book-label="Prologue • Case Brief"
           data-scene-id="brief"
-          className="scroll-mt-28 lg:scroll-mt-20 book-spread max-w-6xl mx-auto px-3 sm:px-6 my-8 sm:my-12"
+          className="scroll-mt-28 lg:scroll-mt-20 book-spread max-w-6xl mx-auto px-3 sm:px-6 my-8 sm:my-12 space-y-6"
         >
+          {/* Why We Are Here & Why This Vault Banner */}
+          {data.caseBrief.storySetup && data.caseBrief.storySetup.length > 0 && (
+            <div
+              className={`rounded-2xl border p-5 sm:p-8 shadow-xl ${
+                nightMode
+                  ? "border-purple-500/35 bg-[#120b24]/95 text-slate-100"
+                  : "border-purple-900/20 bg-white/90 text-slate-900"
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <div
+                    className={`font-mono-dossier text-[11px] uppercase tracking-widest mb-1 ${
+                      nightMode ? "text-fuchsia-300" : "text-purple-700"
+                    }`}
+                  >
+                    Story Premise • Before Midnight
+                  </div>
+                  <h2 className="font-serif-display text-2xl sm:text-3xl">
+                    Why Lake Geneva? Why This Vault? Why Are We Here?
+                  </h2>
+                </div>
+                <span className="font-mono-dossier text-[11px] opacity-65 uppercase">
+                  Background Dossier
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {data.caseBrief.storySetup.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className={`rounded-xl border p-4 ${
+                      nightMode
+                        ? "bg-[#1a1133] border-purple-800/60"
+                        : "bg-purple-50/75 border-purple-200"
+                    }`}
+                  >
+                    <div
+                      className={`font-mono-dossier text-[11px] font-bold uppercase tracking-wider mb-1.5 ${
+                        nightMode ? "text-purple-300" : "text-purple-800"
+                      }`}
+                    >
+                      0{idx + 1} • {item.question}
+                    </div>
+                    <p className="text-xs sm:text-[13px] leading-relaxed opacity-90">
+                      {item.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div
             className={`grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border ${
               nightMode

@@ -160,12 +160,21 @@ def generate_html(data: dict) -> str:
     supporting_html = ""
     for c in supporting:
         supporting_html += f"""
-        <div class="suspect-card" style="margin-bottom:8px;">
-          <div class="suspect-head">
+        <div class="suspect-card" style="margin-bottom:6px; padding:7px 10px;">
+          <div class="suspect-head" style="margin-bottom:3px; padding-bottom:3px;">
             <span class="suspect-name">{html.escape(c['name'])}</span>
             <span class="suspect-role">{html.escape(c['relation'])}</span>
           </div>
-          <p class="suspect-alibi">{html.escape(c['backstory'])}</p>
+          <p class="suspect-alibi" style="font-size:8.4pt;">{html.escape(c['backstory'])}</p>
+        </div>
+        """
+
+    setup_html = ""
+    for item in brief.get("storySetup", []):
+        setup_html += f"""
+        <div class="brief-box" style="margin-bottom:7px; padding:7px 11px;">
+          <strong style="font-size:9pt; color:#7e22ce;">{html.escape(item['question'])}</strong><br/>
+          <span style="font-size:8.5pt; line-height:1.38;">{html.escape(item['answer'])}</span>
         </div>
         """
 
@@ -692,12 +701,10 @@ def generate_html(data: dict) -> str:
 
   <!-- SUPPORTING CHARACTERS & BACKSTORY -->
   <section class="brief-page">
-    <div class="section-kicker">CHARACTER DOSSIER &amp; BACKSTORY</div>
-    <h1 class="page-title">Allies, Mentors &amp; Ghosts of Mumbai</h1>
-    <p style="margin:0 0 10px 0; font-size:9.3pt; line-height:1.45; color:#475569;">
-      Before midnight strikes at Lake Geneva, meet the people from Ahmedabad, Mumbai, and Interpol whose loyalties and past losses drive every twist of <em>Midnight at Meridian</em>:
-    </p>
-    <div style="margin-bottom:12px;">
+    <div class="section-kicker">STORY SETUP, ALLIES &amp; BACKSTORY</div>
+    <h1 class="page-title">Why This Vault, Why Tonight &amp; Key Figures</h1>
+    {setup_html}
+    <div style="margin-top:8px;">
       {supporting_html}
     </div>
   </section>
