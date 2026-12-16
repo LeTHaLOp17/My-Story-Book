@@ -245,24 +245,17 @@ export default function HandwritingPracticePad({
             Part II • Crime Writing Craft Lab
           </span>
           <h2
-            className={`font-chapter-heading font-bold text-xl sm:text-2xl mt-0.5 ${
+            className={`font-chapter-heading font-bold text-lg sm:text-xl mt-0.5 ${
               nightMode ? "text-slate-100" : "text-stone-900"
             }`}
           >
             5 Secrets of Gripping Thriller Writing
           </h2>
-          <p
-            className={`font-novel-prose text-[11px] sm:text-xs mt-0.5 ${
-              nightMode ? "text-slate-300" : "text-stone-700"
-            }`}
-          >
-            Clear, easy English can still deliver Sherlock-level twists:
-          </p>
         </div>
         <a
           href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
           download
-          className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-semibold text-[11px] transition shrink-0 shadow-md"
+          className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-semibold text-[11px] transition shrink-0 shadow-md"
         >
           <Download className="w-3.5 h-3.5" />
           PDF
@@ -277,7 +270,7 @@ export default function HandwritingPracticePad({
                 key={i}
                 type="button"
                 onClick={() => setSelectedLessonIdx(i)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-mono-dossier font-semibold transition cursor-pointer ${
+                className={`px-2 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-mono-dossier font-semibold transition cursor-pointer ${
                   selectedLessonIdx === i
                     ? "bg-purple-600 text-white shadow-sm"
                     : nightMode
@@ -292,62 +285,62 @@ export default function HandwritingPracticePad({
 
           {activeLesson && (
             <div
-              className={`flex-1 rounded-2xl border p-3.5 sm:p-4 flex flex-col justify-between ${
+              className={`flex-1 min-h-0 rounded-2xl border p-2.5 sm:p-3.5 flex flex-col justify-between overflow-hidden ${
                 nightMode
-                  ? "bg-[#161a24]/92 border-slate-700/80 text-slate-100"
-                  : "bg-white/90 border-stone-300 text-stone-900"
+                  ? "bg-[#161a24]/95 border-slate-700/80 text-slate-100"
+                  : "bg-white/95 border-stone-300 text-stone-900"
               }`}
             >
-              <div>
+              <div className="space-y-2">
                 <h3
-                  className={`font-forensic-hud font-semibold text-sm sm:text-base mb-2.5 flex items-center gap-2 ${
+                  className={`font-forensic-hud font-semibold text-xs sm:text-sm flex items-center gap-1.5 ${
                     nightMode ? "text-purple-300" : "text-purple-800"
                   }`}
                 >
-                  <Sparkles className="w-4 h-4 shrink-0 text-amber-400" />
+                  <Sparkles className={`w-3.5 h-3.5 shrink-0 ${nightMode ? "text-amber-400" : "text-amber-700"}`} />
                   {activeLesson.title}
                 </h3>
-                <div className="grid grid-cols-1 gap-2.5 text-xs">
+                <div className="grid grid-cols-1 gap-2 text-[11px] sm:text-xs">
                   <div
-                    className={`rounded-xl border p-2.5 ${
+                    className={`rounded-xl border p-2 ${
                       nightMode
                         ? "bg-rose-950/35 border-rose-500/30"
                         : "bg-rose-50 border-rose-200"
                     }`}
                   >
                     <div
-                      className={`font-mono-dossier text-[10px] mb-1 ${
+                      className={`font-mono-dossier text-[9.5px] font-bold mb-0.5 ${
                         nightMode ? "text-rose-400" : "text-rose-700"
                       }`}
                     >
                       FLAT WRITING
                     </div>
-                    <p className="leading-relaxed opacity-90">
+                    <p className="leading-snug opacity-95">
                       “{activeLesson.badExample}”
                     </p>
                   </div>
                   <div
-                    className={`rounded-xl border p-2.5 ${
+                    className={`rounded-xl border p-2 ${
                       nightMode
                         ? "bg-emerald-950/35 border-emerald-500/30"
                         : "bg-emerald-50 border-emerald-200"
                     }`}
                   >
                     <div
-                      className={`font-mono-dossier text-[10px] mb-1 ${
+                      className={`font-mono-dossier text-[9.5px] font-bold mb-0.5 ${
                         nightMode ? "text-emerald-400" : "text-emerald-700"
                       }`}
                     >
                       THRILLER CRAFT
                     </div>
-                    <p className="leading-relaxed">
+                    <p className="leading-snug">
                       “{activeLesson.goodExample}”
                     </p>
                   </div>
                 </div>
               </div>
               <p
-                className={`mt-3 pt-2.5 border-t text-xs leading-relaxed ${
+                className={`mt-2 pt-2 border-t text-[11px] sm:text-xs leading-snug ${
                   nightMode ? "border-slate-700/70" : "border-stone-200"
                 }`}
               >
@@ -405,24 +398,44 @@ export default function HandwritingPracticePad({
           : "h-full flex flex-col justify-between gap-2"
       }
     >
-      <div className="flex flex-col gap-2">
-        <div>
-          <span
-            className={`font-forensic-hud text-[10px] sm:text-xs tracking-widest uppercase flex items-center gap-1.5 ${
-              nightMode ? "text-purple-400" : "text-purple-700"
+      <div className="flex flex-col gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span
+              className={`font-forensic-hud text-[10px] tracking-widest uppercase flex items-center gap-1.5 ${
+                nightMode ? "text-purple-400" : "text-purple-700"
+              }`}
+            >
+              <PenTool className={`w-3 h-3 ${nightMode ? "text-amber-400" : "text-amber-700"}`} />
+              Interactive Penmanship Studio
+            </span>
+            <h2
+              className={`font-handwriting font-bold text-xl sm:text-2xl ${
+                nightMode ? "text-slate-100" : "text-stone-900"
+              }`}
+            >
+              Practice Handwriting On Screen
+            </h2>
+          </div>
+
+          <select
+            aria-label="Practice Sheet Selector"
+            value={selectedPromptIdx}
+            onChange={(e) => setSelectedPromptIdx(Number(e.target.value))}
+            className={`rounded-lg border px-2.5 py-1 text-[11px] font-mono-dossier ${
+              nightMode
+                ? "bg-slate-800 border-slate-600 text-slate-100"
+                : "bg-white border-stone-300 text-stone-900"
             }`}
           >
-            <PenTool className="w-3.5 h-3.5 text-amber-400" />
-            Interactive Penmanship Studio
-          </span>
-          <h2
-            className={`font-handwriting font-bold text-2xl sm:text-3xl mt-0.5 ${
-              nightMode ? "text-slate-100" : "text-stone-900"
-            }`}
-          >
-            Practice Handwriting On Screen
-          </h2>
+            {promptItems.map((item, idx) => (
+              <option key={idx} value={idx}>
+                {item.label} • {item.sheetTitle.slice(0, 22)}
+              </option>
+            ))}
+          </select>
         </div>
+
         <div className="flex flex-wrap items-center gap-1.5">
           {["#0f172a", "#1d4ed8", "#991b1b"].map((col) => (
             <button
@@ -431,15 +444,23 @@ export default function HandwritingPracticePad({
               aria-label={`Ink color ${col}`}
               onClick={() => setInkColor(col)}
               style={{ backgroundColor: col }}
-              className={`w-6 h-6 rounded-full border-2 cursor-pointer ${
-                inkColor === col ? "border-amber-400 scale-110" : "border-white/40"
+              className={`w-5 h-5 rounded-full border-2 cursor-pointer ${
+                inkColor === col
+                  ? "border-amber-400 scale-110"
+                  : nightMode
+                  ? "border-white/40"
+                  : "border-stone-400"
               }`}
             />
           ))}
           <select
             value={penSize}
             onChange={(e) => setPenSize(Number(e.target.value))}
-            className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-slate-200"
+            className={`rounded-lg border px-2 py-0.5 text-[10px] ${
+              nightMode
+                ? "bg-slate-900 border-slate-700 text-slate-200"
+                : "bg-white border-stone-300 text-stone-900"
+            }`}
           >
             <option value={2}>Fine (2px)</option>
             <option value={2.6}>Med (2.6px)</option>
@@ -449,7 +470,11 @@ export default function HandwritingPracticePad({
             type="button"
             onClick={handleUndo}
             disabled={!canUndo}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-[11px] text-slate-100 border border-slate-700 cursor-pointer"
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+              nightMode
+                ? "bg-slate-800 hover:bg-slate-700 text-slate-100 border-slate-700"
+                : "bg-stone-100 hover:bg-stone-200 text-stone-800 border-stone-300"
+            }`}
           >
             <Undo2 className="w-3 h-3" />
             Undo
@@ -457,7 +482,11 @@ export default function HandwritingPracticePad({
           <button
             type="button"
             onClick={drawGuideLines}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-100 border border-slate-700 cursor-pointer"
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] cursor-pointer ${
+              nightMode
+                ? "bg-slate-800 hover:bg-slate-700 text-slate-100 border-slate-700"
+                : "bg-stone-100 hover:bg-stone-200 text-stone-800 border-stone-300"
+            }`}
           >
             <Eraser className="w-3 h-3" />
             Clear
@@ -465,7 +494,7 @@ export default function HandwritingPracticePad({
           <button
             type="button"
             onClick={handleSavePng}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-[11px] font-semibold text-white cursor-pointer"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-[10px] font-semibold text-white cursor-pointer"
           >
             <ImageDown className="w-3 h-3" />
             Save
@@ -473,37 +502,17 @@ export default function HandwritingPracticePad({
         </div>
       </div>
 
-      {/* Prompt Selector */}
-      <div className="flex flex-wrap gap-1">
-        {promptItems.map((item, idx) => (
-          <button
-            key={idx}
-            type="button"
-            onClick={() => setSelectedPromptIdx(idx)}
-            className={`px-2 py-0.5 rounded-md text-[10px] font-mono-dossier transition cursor-pointer ${
-              selectedPromptIdx === idx
-                ? "bg-purple-600 text-white font-semibold"
-                : nightMode
-                ? "bg-[#171b26] text-slate-300 border border-slate-700 hover:border-purple-400"
-                : "bg-white text-stone-700 border border-stone-300 hover:border-purple-600"
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
       {/* Active Sheet Guide Banner */}
       {activeItem && (
         <div
-          className={`rounded-xl border px-3 py-2 text-[11px] ${
+          className={`rounded-xl border px-3 py-1.5 text-[11px] shrink-0 ${
             nightMode
               ? "bg-[#161a24]/92 border-slate-700/80 text-slate-200"
-              : "bg-white/92 border-stone-300 text-stone-800"
+              : "bg-white/95 border-stone-300 text-stone-800"
           }`}
         >
           <div
-            className={`font-mono-dossier font-semibold ${
+            className={`font-mono-dossier text-[10px] font-semibold ${
               nightMode ? "text-purple-300" : "text-purple-800"
             }`}
           >
@@ -517,20 +526,24 @@ export default function HandwritingPracticePad({
 
       <div
         data-no-swipe="true"
-        className={`rounded-xl overflow-hidden border-2 shadow-inner ${
-          nightMode ? "border-slate-600" : "border-stone-400"
-        }`}
+        className="flex-1 min-h-0 flex items-center justify-center overflow-hidden"
       >
-        <canvas
-          ref={canvasRef}
-          width={880}
-          height={300}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerLeave={handlePointerUp}
-          className="w-full h-auto block touch-none cursor-crosshair"
-        />
+        <div
+          className={`rounded-xl overflow-hidden border-2 shadow-inner max-h-full max-w-full w-auto aspect-[44/15] ${
+            nightMode ? "border-slate-600" : "border-stone-400"
+          }`}
+        >
+          <canvas
+            ref={canvasRef}
+            width={880}
+            height={300}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerLeave={handlePointerUp}
+            className="w-full h-full block touch-none cursor-crosshair"
+          />
+        </div>
       </div>
     </div>
   );

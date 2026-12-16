@@ -80,13 +80,13 @@ export default function CaseVisualizations({
               key={key}
               type="button"
               onClick={() => setActiveTab(key)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-forensic-hud font-semibold transition cursor-pointer ${
-                activeTab === key
-                  ? "bg-purple-600 text-white shadow-md shadow-purple-950/40"
-                  : nightMode
-                  ? "bg-[#160f2a] text-purple-200 border border-purple-800/60 hover:border-purple-400"
-                  : "bg-white text-purple-800 border border-purple-300 hover:border-purple-500"
-              }`}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-forensic-hud font-semibold transition cursor-pointer ${
+                    activeTab === key
+                      ? "bg-purple-600 text-white shadow-md"
+                      : nightMode
+                      ? "bg-slate-800/90 text-slate-200 border border-slate-700 hover:border-purple-400"
+                      : "bg-white text-stone-800 border border-stone-300 hover:border-purple-600"
+                  }`}
             >
               {label}
             </button>
@@ -104,11 +104,13 @@ export default function CaseVisualizations({
           <div
             className={`${
               embedded ? "" : "lg:col-span-8"
-            } rounded-xl overflow-hidden border border-purple-500/35 bg-[#080511] p-2.5`}
+            } rounded-xl overflow-hidden border ${
+              nightMode ? "border-slate-700 bg-[#080a10]" : "border-stone-300 bg-[#0d1018]"
+            } p-2`}
           >
               <svg
                 viewBox="0 0 640 280"
-                className="w-full h-auto"
+                className={`w-full ${embedded ? "max-h-[165px] h-auto" : "h-auto"}`}
                 role="img"
                 aria-label="Meridian Vault 18cm Cryo Shaft Cross-Section Blueprint"
               >
@@ -318,30 +320,30 @@ export default function CaseVisualizations({
               </svg>
             </div>
 
-            <div className={`${embedded ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "lg:col-span-4 space-y-3"} text-xs leading-relaxed`}>
+            <div className={`${embedded ? "grid grid-cols-1 sm:grid-cols-2 gap-2" : "lg:col-span-4 space-y-3"} text-[11px] leading-snug`}>
               <div
-                className={`rounded-xl border p-3.5 ${
+                className={`rounded-xl border p-2.5 ${
                   nightMode
-                    ? "bg-[#150e28] border-purple-900/60"
-                    : "bg-white border-purple-200"
+                    ? "bg-[#161a24] border-slate-700/80 text-slate-200"
+                    : "bg-white border-stone-300 text-stone-800"
                 }`}
               >
-                <div className="font-mono-dossier text-[10px] font-bold uppercase text-purple-400 mb-1">
+                <div className={`font-mono-dossier text-[10px] font-bold uppercase mb-0.5 ${nightMode ? "text-purple-400" : "text-purple-700"}`}>
                   Why Zero Alarms Triggered
                 </div>
-                Nobody stepped across the crimson laser floor or opened the 14-ton titanium door. Mahek lowered a magnetic micro-crawler vertically down the 18cm ceiling shaft.
+                Nobody stepped across the crimson laser floor or opened the 14-ton titanium door. Mahek lowered a magnetic micro-crawler down the 18cm ceiling shaft.
               </div>
               <div
-                className={`rounded-xl border p-3.5 ${
+                className={`rounded-xl border p-2.5 ${
                   nightMode
-                    ? "bg-[#150e28] border-purple-900/60"
-                    : "bg-white border-purple-200"
+                    ? "bg-[#161a24] border-slate-700/80 text-slate-200"
+                    : "bg-white border-stone-300 text-stone-800"
                 }`}
               >
-                <div className="font-mono-dossier text-[10px] font-bold uppercase text-fuchsia-400 mb-1">
+                <div className={`font-mono-dossier text-[10px] font-bold uppercase mb-0.5 ${nightMode ? "text-amber-300" : "text-amber-800"}`}>
                   Scale Trick (1,600.0 g)
                 </div>
-                The 400g Red Drive was swapped for a 400g lead cylinder—while Ashish had already replaced 1,200g of real diamonds with 1,200g of cut glass months earlier.
+                The 400g Red Drive was swapped for a 400g lead cylinder—while Ashish replaced 1,200g of real diamonds with cut glass months earlier.
               </div>
             </div>
           </div>
@@ -349,44 +351,44 @@ export default function CaseVisualizations({
 
         {/* 2. Interactive Midnight Crime Timeline */}
         {activeTab === "timeline" && (
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div className="space-y-2.5">
+            <div className="grid grid-cols-2 gap-2">
               {TIMELINE_EVENTS.map((ev, idx) => (
                 <button
                   key={ev.time}
                   type="button"
                   onClick={() => setActiveStep(idx)}
-                  className={`text-left rounded-xl border p-3.5 transition cursor-pointer ${
+                  className={`text-left rounded-xl border p-2.5 transition cursor-pointer ${
                     activeStep === idx
-                      ? "bg-purple-600 text-white border-purple-400 shadow-lg shadow-purple-950/50"
+                      ? "bg-purple-600 text-white border-purple-400 shadow-md"
                       : nightMode
-                      ? "bg-[#150e28] border-purple-900/50 text-slate-200 hover:border-purple-400"
-                      : "bg-white border-purple-200 text-slate-800 hover:border-purple-500"
+                      ? "bg-[#161a24] border-slate-700/80 text-slate-200 hover:border-purple-400"
+                      : "bg-white border-stone-300 text-stone-800 hover:border-purple-600"
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 font-mono-dossier text-[11px] font-bold">
-                    <Clock className="w-3.5 h-3.5 shrink-0" />
+                  <div className="flex items-center gap-1.5 font-mono-dossier text-[10px] font-bold">
+                    <Clock className="w-3 h-3 shrink-0" />
                     {ev.time}
                   </div>
-                  <div className="font-semibold text-xs mt-1">{ev.title}</div>
+                  <div className="font-semibold text-xs mt-0.5">{ev.title}</div>
                 </button>
               ))}
             </div>
 
             <div
-              className={`rounded-xl border p-4 sm:p-5 ${
+              className={`rounded-xl border p-3.5 ${
                 nightMode
-                  ? "bg-[#150e28] border-purple-500/35"
-                  : "bg-white border-purple-300"
+                  ? "bg-[#161a24] border-slate-700/80 text-slate-100"
+                  : "bg-white border-stone-300 text-stone-900"
               }`}
             >
-              <div className="font-typewriter text-xs uppercase tracking-wider text-fuchsia-400 mb-1">
+              <div className={`font-typewriter text-[10px] uppercase tracking-wider mb-1 ${nightMode ? "text-amber-300" : "text-purple-700"}`}>
                 {TIMELINE_EVENTS[activeStep].time} • {TIMELINE_EVENTS[activeStep].tag}
               </div>
-              <h3 className="font-cipher-tech font-bold text-xl sm:text-2xl mb-1.5">
+              <h3 className="font-cipher-tech font-bold text-lg sm:text-xl mb-1">
                 {TIMELINE_EVENTS[activeStep].title}
               </h3>
-              <p className="font-forensic-hud text-sm opacity-85 leading-relaxed">
+              <p className="font-forensic-hud text-xs opacity-90 leading-relaxed">
                 {TIMELINE_EVENTS[activeStep].detail}
               </p>
             </div>
@@ -395,64 +397,64 @@ export default function CaseVisualizations({
 
         {/* 3. Forensic Thermometer & Swiss Watch Visualization */}
         {activeTab === "forensics" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-2.5">
             <div
-              className={`rounded-xl border p-5 ${
+              className={`rounded-xl border p-3 ${
                 nightMode
-                  ? "bg-[#150e28] border-purple-500/35"
-                  : "bg-white border-purple-200"
+                  ? "bg-[#161a24] border-slate-700/80 text-slate-100"
+                  : "bg-white border-stone-300 text-stone-900"
               }`}
             >
-              <div className="flex items-center gap-2 font-mono-dossier text-xs font-bold uppercase text-purple-300 mb-3">
-                <Thermometer className="w-4 h-4 text-fuchsia-400" />
+              <div className={`flex items-center gap-2 font-mono-dossier text-[11px] font-bold uppercase mb-2 ${nightMode ? "text-purple-300" : "text-purple-700"}`}>
+                <Thermometer className="w-3.5 h-3.5" />
                 Espresso Cooling Curve (12:15 AM)
               </div>
-              <div className="space-y-2.5 text-xs">
+              <div className="space-y-1.5 text-[11px]">
                 <div className="flex justify-between font-mono-dossier">
-                  <span>Ashish Claim (Brewed 11:35 PM → 40 min)</span>
-                  <span className="text-rose-400">~24°C (Cold)</span>
+                  <span>Ashish Claim (Brewed 11:35 PM)</span>
+                  <span className={nightMode ? "text-rose-400" : "text-rose-700"}>~24°C (Cold)</span>
                 </div>
-                <div className="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+                <div className={`w-full h-2.5 rounded-full overflow-hidden ${nightMode ? "bg-slate-800" : "bg-stone-200"}`}>
                   <div className="h-full w-[28%] bg-rose-500 rounded-full" />
                 </div>
-                <div className="flex justify-between font-mono-dossier pt-2">
+                <div className="flex justify-between font-mono-dossier pt-1">
                   <span>Ayush&apos;s Thermometer Reading</span>
-                  <span className="text-emerald-400 font-bold">68°C (Fresh!)</span>
+                  <span className={nightMode ? "text-emerald-400 font-bold" : "text-emerald-700 font-bold"}>68°C (Fresh!)</span>
                 </div>
-                <div className="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
-                  <div className="h-full w-[82%] bg-gradient-to-r from-purple-500 to-fuchsia-400 rounded-full" />
+                <div className={`w-full h-2.5 rounded-full overflow-hidden ${nightMode ? "bg-slate-800" : "bg-stone-200"}`}>
+                  <div className="h-full w-[82%] bg-gradient-to-r from-purple-600 to-amber-400 rounded-full" />
                 </div>
-                <p className="opacity-80 pt-1 leading-relaxed">
+                <p className="opacity-85 pt-0.5 leading-snug">
                   A small porcelain espresso drops to room temperature within 30 minutes—proving Ashish brewed it right around midnight!
                 </p>
               </div>
             </div>
 
             <div
-              className={`rounded-xl border p-5 ${
+              className={`rounded-xl border p-3 ${
                 nightMode
-                  ? "bg-[#150e28] border-purple-500/35"
-                  : "bg-white border-purple-200"
+                  ? "bg-[#161a24] border-slate-700/80 text-slate-100"
+                  : "bg-white border-stone-300 text-stone-900"
               }`}
             >
-              <div className="flex items-center gap-2 font-mono-dossier text-xs font-bold uppercase text-purple-300 mb-3">
-                <Watch className="w-4 h-4 text-fuchsia-400" />
+              <div className={`flex items-center gap-2 font-mono-dossier text-[11px] font-bold uppercase mb-2 ${nightMode ? "text-purple-300" : "text-purple-700"}`}>
+                <Watch className="w-3.5 h-3.5" />
                 Swiss Caliber Date-Wheel Proof
               </div>
-              <div className="flex items-center gap-4">
-                <div className="w-20 h-20 rounded-full border-4 border-purple-500 bg-[#0b0716] flex flex-col items-center justify-center shrink-0">
-                  <span className="font-mono-dossier text-xs text-purple-300">11:39</span>
-                  <span className="mt-1 px-1.5 py-0.5 rounded bg-purple-900/70 border border-purple-400/50 font-mono-dossier text-[10px] text-fuchsia-200">
+              <div className="flex items-center gap-3">
+                <div className="w-16 h-16 rounded-full border-3 border-purple-500 bg-[#0d1018] flex flex-col items-center justify-center shrink-0">
+                  <span className="font-mono-dossier text-[11px] text-purple-300">11:39</span>
+                  <span className="mt-0.5 px-1.5 py-0.5 rounded bg-slate-800 border border-purple-400/50 font-mono-dossier text-[9px] text-amber-300">
                     14/15
                   </span>
                 </div>
-                <div className="text-xs leading-relaxed space-y-1.5">
-                  <div className="inline-flex items-center gap-1 font-mono-dossier text-[10px] text-emerald-400 uppercase font-bold">
+                <div className="text-[11px] leading-snug space-y-1">
+                  <div className={`inline-flex items-center gap-1 font-mono-dossier text-[10px] uppercase font-bold ${nightMode ? "text-emerald-400" : "text-emerald-700"}`}>
                     <Activity className="w-3 h-3" />
                     Mechanical Truth
                   </div>
-                  <p className="opacity-85">
-                    Ashish wound the watch hands back to <strong>11:39 PM</strong>, but the date wheel sits halfway between <strong>14 and 15</strong>—which only moves between <strong>11:55 PM and 12:05 AM</strong>!
+                  <p className="opacity-90">
+                    Ashish wound hands back to <strong>11:39 PM</strong>, yet the date wheel sits halfway between <strong>14 and 15</strong>—which moves only between <strong>11:55 PM and 12:05 AM</strong>!
                   </p>
                 </div>
               </div>

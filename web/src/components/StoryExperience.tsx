@@ -1135,7 +1135,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                         : "border-stone-200 text-purple-900"
                     }`}
                   >
-                    <strong className="font-typewriter uppercase text-[10px] text-amber-300">
+                    <strong
+                      className={`font-typewriter uppercase text-[10px] ${
+                        nightMode ? "text-amber-300" : "text-amber-800"
+                      }`}
+                    >
                       Forensic Clue:
                     </strong>{" "}
                     {s.clue}
@@ -1224,7 +1228,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           </div>
 
           <div className="flex-1 flex flex-col justify-center gap-3">
-            <div className="inline-flex items-center gap-1.5 text-xs font-forensic-hud text-amber-300 uppercase">
+            <div
+              className={`inline-flex items-center gap-1.5 text-xs font-forensic-hud uppercase ${
+                nightMode ? "text-amber-300" : "text-amber-800"
+              }`}
+            >
               <Compass className="w-3.5 h-3.5" />
               Meridian Fortress Overview
             </div>
@@ -1241,10 +1249,14 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               className={`rounded-xl border p-3.5 space-y-2 text-xs ${
                 nightMode
                   ? "bg-[#161a24]/90 border-slate-700/80"
-                  : "bg-white/92 border-stone-300"
+                  : "bg-white/95 border-stone-300 shadow-sm"
               }`}
             >
-              <div className="font-typewriter text-[11px] text-purple-400 uppercase">
+              <div
+                className={`font-typewriter text-[11px] uppercase ${
+                  nightMode ? "text-purple-400" : "text-purple-700"
+                }`}
+              >
                 Key Clues to Watch For
               </div>
               <p>• <strong>1,600.0 g Precision Scale:</strong> Exact counterweight swap inside Box 09.</p>
@@ -1289,7 +1301,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
       return (
         <div className="relative z-10 h-full flex flex-col justify-between gap-2.5">
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-typewriter uppercase tracking-wider">
-            <span className="text-amber-300 font-semibold">
+            <span className={nightMode ? "text-amber-300 font-semibold" : "text-amber-800 font-bold"}>
               Chapter 0{ch.number}
             </span>
             <button
@@ -1413,8 +1425,8 @@ export default function StoryExperience({ data }: { data: StoryData }) {
       const plate = CHAPTER_PLATES[ch.number];
       return (
         <div className="relative z-10 h-full flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-forensic-hud uppercase tracking-wider opacity-80">
-            <span className="text-amber-300 font-bold">
+          <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-forensic-hud uppercase tracking-wider opacity-85">
+            <span className={nightMode ? "text-amber-300 font-bold" : "text-amber-800 font-bold"}>
               Chapter 0{ch.number} • Climax Scene
             </span>
             <span>Page {pgStr}</span>
@@ -1460,7 +1472,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                   nightMode ? "text-purple-400" : "text-purple-700"
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <Sparkles className={`w-3.5 h-3.5 ${nightMode ? "text-amber-400" : "text-amber-700"}`} />
                 Easy English Vocabulary Helper
               </div>
               <ul className="space-y-2.5 text-xs sm:text-sm leading-relaxed">
@@ -1567,7 +1579,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
   const showRightSlot = rightSpread.right.kind !== "empty";
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col desk-cloth-bg text-slate-100 overflow-hidden">
+    <div
+      className={`h-[100dvh] w-full flex flex-col overflow-hidden transition-colors duration-300 ${
+        nightMode ? "desk-cloth-bg text-slate-100" : "desk-light-bg text-stone-900"
+      }`}
+    >
       {/* SMALL-DEVICE PORTRAIT ROTATE GATE */}
       {isSmallPortrait && !allowPortrait && (
         <div className="fixed inset-0 z-[100] bg-[#090b10]/97 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center">
@@ -1599,14 +1615,26 @@ export default function StoryExperience({ data }: { data: StoryData }) {
       )}
 
       {/* SLIM UTILITY TOP BAR (NO BUTTON NAVBAR) */}
-      <header className="shrink-0 z-40 px-3 sm:px-6 py-1.5 bg-[#0c0f17]/90 backdrop-blur-lg border-b border-slate-800 relative">
+      <header
+        className={`shrink-0 z-40 px-3 sm:px-6 py-1.5 backdrop-blur-lg border-b relative transition-colors duration-300 ${
+          nightMode
+            ? "bg-[#0c0f17]/92 border-slate-800 text-slate-100"
+            : "bg-[#f8f5ee]/92 border-stone-300 text-stone-900"
+        }`}
+      >
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <BookOpen className="w-4 h-4 text-purple-400 shrink-0" />
-            <span className="font-cover-title font-bold text-xs sm:text-sm tracking-wider text-slate-100 truncate">
+            <BookOpen className={`w-4 h-4 shrink-0 ${nightMode ? "text-purple-400" : "text-purple-700"}`} />
+            <span className="font-cover-title font-bold text-xs sm:text-sm tracking-wider truncate">
               Midnight at Meridian
             </span>
-            <span className="hidden sm:inline-block font-forensic-hud text-[11px] text-amber-300/90 border-l border-slate-700 pl-2.5 truncate">
+            <span
+              className={`hidden sm:inline-block font-forensic-hud text-[11px] border-l pl-2.5 truncate ${
+                nightMode
+                  ? "text-amber-300/90 border-slate-700"
+                  : "text-purple-700 border-stone-300 font-medium"
+              }`}
+            >
               {currentSpread.label}
             </span>
           </div>
@@ -1617,8 +1645,12 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               onClick={() => setPageSfxOn((s) => !s)}
               className={`hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-forensic-hud border transition cursor-pointer ${
                 pageSfxOn
-                  ? "bg-slate-800/90 border-slate-600 text-slate-200"
-                  : "bg-slate-900 border-slate-800 text-slate-500"
+                  ? nightMode
+                    ? "bg-slate-800/90 border-slate-600 text-slate-200"
+                    : "bg-white border-stone-300 text-stone-800"
+                  : nightMode
+                  ? "bg-slate-900 border-slate-800 text-slate-500"
+                  : "bg-stone-200 border-stone-300 text-stone-400"
               }`}
             >
               SFX {pageSfxOn ? "On" : "Off"}
@@ -1630,20 +1662,24 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               aria-pressed={ambienceOn}
               className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-forensic-hud border transition cursor-pointer ${
                 ambienceOn
-                  ? "bg-slate-800 border-purple-500/60 text-purple-200"
-                  : "bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500"
+                  ? nightMode
+                    ? "bg-slate-800 border-purple-500/60 text-purple-200"
+                    : "bg-purple-100 border-purple-400 text-purple-900 font-semibold"
+                  : nightMode
+                  ? "bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500"
+                  : "bg-white border-stone-300 text-stone-700 hover:border-stone-500"
               }`}
             >
               {ambienceOn ? (
                 <>
-                  <Volume2 className="w-3 h-3 text-purple-400" />
+                  <Volume2 className={`w-3 h-3 ${nightMode ? "text-purple-400" : "text-purple-700"}`} />
                   <span className="hidden sm:inline">
                     {SCENE_AUDIO_LABELS[activeScene]}
                   </span>
                 </>
               ) : (
                 <>
-                  <VolumeX className="w-3 h-3 text-slate-400" />
+                  <VolumeX className="w-3 h-3 opacity-70" />
                   <span className="hidden sm:inline">Audio Off</span>
                 </>
               )}
@@ -1653,19 +1689,23 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               type="button"
               onClick={() => setNightMode((n) => !n)}
               aria-label={
-                nightMode ? "Switch to Dossier Paper" : "Switch to Noir Pages"
+                nightMode ? "Switch to Dossier Light Mode" : "Switch to Noir Dark Mode"
               }
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-forensic-hud bg-slate-900 border border-slate-700 text-slate-200 hover:border-slate-500 transition cursor-pointer"
+              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-forensic-hud border transition cursor-pointer ${
+                nightMode
+                  ? "bg-slate-900 border-slate-700 text-slate-200 hover:border-slate-500"
+                  : "bg-white border-stone-300 text-stone-800 hover:border-purple-500 shadow-xs"
+              }`}
             >
               {nightMode ? (
                 <>
                   <Sun className="w-3 h-3 text-amber-300" />
-                  <span className="hidden md:inline">Dossier</span>
+                  <span className="hidden md:inline">Light Mode</span>
                 </>
               ) : (
                 <>
-                  <Moon className="w-3 h-3 text-purple-400" />
-                  <span className="hidden md:inline">Noir</span>
+                  <Moon className="w-3 h-3 text-purple-700" />
+                  <span className="hidden md:inline">Dark Mode</span>
                 </>
               )}
             </button>
@@ -1682,9 +1722,9 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         </div>
 
         {/* Hairline Progress Ribbon */}
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-slate-900">
+        <div className={`absolute bottom-0 left-0 right-0 h-[2px] ${nightMode ? "bg-slate-900" : "bg-stone-300"}`}>
           <div
-            className="h-full bg-gradient-to-r from-purple-600 via-purple-400 to-amber-400 transition-all duration-500"
+            className="h-full bg-gradient-to-r from-purple-600 via-purple-400 to-amber-500 transition-all duration-500"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -1703,7 +1743,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             onClick={() => goToSpread(visibleSpreadIdx - 1)}
             disabled={visibleSpreadIdx === 0}
             aria-label="Previous page"
-            className="flex shrink-0 w-8 h-12 sm:w-10 sm:h-14 items-center justify-center rounded-xl bg-slate-900/90 border border-slate-700 text-slate-200 hover:bg-purple-600 hover:border-purple-500 hover:text-white disabled:opacity-20 disabled:pointer-events-none transition shadow-xl cursor-pointer z-20"
+            className={`flex shrink-0 w-8 h-12 sm:w-10 sm:h-14 items-center justify-center rounded-xl border transition shadow-lg cursor-pointer z-20 disabled:opacity-20 disabled:pointer-events-none ${
+              nightMode
+                ? "bg-slate-900/90 border-slate-700 text-slate-200 hover:bg-purple-600 hover:border-purple-500 hover:text-white"
+                : "bg-white/95 border-stone-300 text-stone-800 hover:bg-purple-600 hover:border-purple-600 hover:text-white"
+            }`}
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -1908,14 +1952,22 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             onClick={() => goToSpread(visibleSpreadIdx + 1)}
             disabled={visibleSpreadIdx === backCoverIdx}
             aria-label="Next page"
-            className="flex shrink-0 w-8 h-12 sm:w-10 sm:h-14 items-center justify-center rounded-xl bg-slate-900/90 border border-slate-700 text-slate-200 hover:bg-purple-600 hover:border-purple-500 hover:text-white disabled:opacity-20 disabled:pointer-events-none transition shadow-xl cursor-pointer z-20"
+            className={`flex shrink-0 w-8 h-12 sm:w-10 sm:h-14 items-center justify-center rounded-xl border transition shadow-lg cursor-pointer z-20 disabled:opacity-20 disabled:pointer-events-none ${
+              nightMode
+                ? "bg-slate-900/90 border-slate-700 text-slate-200 hover:bg-purple-600 hover:border-purple-500 hover:text-white"
+                : "bg-white/95 border-stone-300 text-stone-800 hover:bg-purple-600 hover:border-purple-600 hover:text-white"
+            }`}
           >
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
 
         {/* Subtle Desk Interaction Status */}
-        <div className="shrink-0 text-center pt-1.5 text-[10px] sm:text-[11px] font-forensic-hud text-slate-400">
+        <div
+          className={`shrink-0 text-center pt-1.5 text-[10px] sm:text-[11px] font-forensic-hud ${
+            nightMode ? "text-slate-400" : "text-stone-600"
+          }`}
+        >
           {visibleSpreadIdx === 0
             ? "Click cover, swipe, or press Next to open book"
             : visibleSpreadIdx === backCoverIdx

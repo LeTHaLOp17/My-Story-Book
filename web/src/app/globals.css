@@ -106,10 +106,21 @@ body {
 .desk-cloth-bg {
   background-color: #090b10;
   background-image:
-    radial-gradient(circle at 50% 16%, rgba(139, 92, 246, 0.13) 0%, transparent 50%),
-    radial-gradient(circle at 84% 78%, rgba(234, 179, 8, 0.045) 0%, transparent 45%),
+    radial-gradient(circle at 50% 16%, rgba(139, 92, 246, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 84% 78%, rgba(234, 179, 8, 0.05) 0%, transparent 45%),
     linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+}
+
+/* Warm archival linen desk backdrop for Light Dossier Mode */
+.desk-light-bg {
+  background-color: #e7e0d3;
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.6) 0%, transparent 58%),
+    radial-gradient(circle at 85% 80%, rgba(126, 34, 206, 0.06) 0%, transparent 48%),
+    linear-gradient(to right, rgba(120, 113, 108, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 113, 108, 0.05) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
 }
 
