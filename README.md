@@ -1,6 +1,6 @@
 # My-Story-Book — *Midnight at Meridian* *(Working Title)*
 
-**Case File 007-M: The Geneva Cipher** — an illustrated detective, heist, and espionage thriller with Bollywood-style dramatic twists, written in clear, accessible English and paired with an interactive Next.js book experience, a cipher & deduction lab, thriller writing craft lessons, and a printable 14-page PDF story & handwriting workbook.
+**Case File 007-M: The Geneva Cipher** — an illustrated detective, heist, and espionage thriller with Bollywood-style dramatic twists, written in clear, accessible English and paired with an interactive Next.js book experience, a cipher & deduction lab, thriller writing craft lessons, and a printable 15-page PDF story & handwriting workbook.
 
 ---
 
@@ -26,7 +26,7 @@ Investigator **Ayush Kumar Patel** must unravel two colliding crimes using physi
   - Interactive HTML5 canvas with 4-line penmanship guides (ascender, dashed midline, baseline, descender), traceable story lines (Sheets 1–5), plus a **Free Write** mode (Sheet 6).
   - Ink color selector, nib size selector (`2px`, `2.6px`, `4px`), **Undo**, **Clear Sheet**, and **Save PNG** export.
 
-### 2. Printable 14-Page PDF Story & Workbook (`scripts/build_pdf.py`)
+### 2. Printable 15-Page PDF Story & Workbook (`scripts/build_pdf.py`)
 - Generates `Midnight_at_Meridian_Story_and_Workbook.pdf` (A4 format) from `data/story-content.json` using headless Chrome or Microsoft Edge.
 - Includes a classified dossier cover with SVG cipher wheel, pre-reading crime scene blueprint & suspect alibis, all 5 illustrated-style formatted chapters with vocabulary boxes, 5 thriller craft lessons, and 6 printable penmanship worksheets.
 - Automatically syncs the compiled PDF to `web/public/Midnight_at_Meridian_Story_and_Workbook.pdf` for direct download inside the web app.
@@ -50,7 +50,7 @@ My-Story-Book/
 │       ├── components/                            # Interactive book, cipher wheel & penmanship pad
 │       ├── data/story-content.json                # Web copy of story data
 │       └── lib/suspenseAudio.ts                   # Optional Web Audio storm & thriller ambience
-├── Midnight_at_Meridian_Story_and_Workbook.pdf    # Generated 14-page printable PDF
+├── Midnight_at_Meridian_Story_and_Workbook.pdf    # Generated 15-page printable PDF
 └── README.md
 ```
 

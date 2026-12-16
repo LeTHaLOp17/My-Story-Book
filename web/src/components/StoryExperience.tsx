@@ -55,6 +55,12 @@ export interface StoryData {
     alibi: string;
     clue: string;
   }[];
+  supportingCast?: {
+    id: string;
+    name: string;
+    relation: string;
+    backstory: string;
+  }[];
   chapters: {
     number: number;
     title: string;
@@ -549,12 +555,14 @@ export default function StoryExperience({ data }: { data: StoryData }) {
 
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed mt-3.5">
                   Summoned into the blackout is{" "}
-                  <strong className="text-white">Ayush Kumar Patel</strong>, a
-                  fearless investigator and watchmaker&apos;s son from Ahmedabad.
-                  Trapped among four suspects—Ashish Patel, Mayank Patel, Mahek
-                  Kapoor, and Dr. Ankita Verma—Ayush must survive a freezing
-                  vault trap, crack a three-ring cipher, and expose a deadly
-                  double-cross before midnight strikes twice.
+                  <strong className="text-white">Ayush Kumar Patel</strong>, son
+                  of late Ahmedabad watchmaker Ramesh Patel. Haunted by the
+                  framing of his childhood friend Kabir Verma three years ago in
+                  Mumbai—and backed on encrypted comms by tech partner Rohan
+                  Deshmukh, auditor Meera Iyer, and Inspector Monica Rao—Ayush
+                  must face four suspects, survive a freezing vault trap, and
+                  confront his former ally Mahek Kapoor before midnight strikes
+                  twice.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5">
@@ -784,6 +792,73 @@ export default function StoryExperience({ data }: { data: StoryData }) {
           </div>
         </section>
 
+        {/* SUPPORTING CHARACTERS & PERSONAL BACKSTORY DOSSIER */}
+        {data.supportingCast && data.supportingCast.length > 0 && (
+          <section
+            data-book-label="Prologue • Cast & Backstory"
+            data-scene-id="brief"
+            className="book-spread max-w-6xl mx-auto px-3 sm:px-6 my-8 sm:my-10"
+          >
+            <div
+              className={`rounded-2xl overflow-hidden shadow-2xl border p-5 sm:p-8 lg:p-10 ${
+                nightMode
+                  ? "border-purple-500/30 book-page-paper-dark text-slate-100"
+                  : "border-purple-900/20 book-page-paper text-slate-900"
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div>
+                  <div
+                    className={`font-mono-dossier text-[11px] uppercase tracking-widest mb-1 ${
+                      nightMode ? "text-purple-300" : "text-purple-700"
+                    }`}
+                  >
+                    Characters &amp; Backstory • Ahmedabad to Mumbai to Geneva
+                  </div>
+                  <h2 className="font-serif-display text-2xl sm:text-4xl">
+                    Allies, Mentors &amp; Ghosts of the Past
+                  </h2>
+                </div>
+                <span className="font-mono-dossier text-[11px] opacity-65 uppercase">
+                  Page 02B
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {data.supportingCast.map((person) => (
+                  <div
+                    key={person.id}
+                    className={`rounded-xl border p-4 flex flex-col justify-between ${
+                      nightMode
+                        ? "bg-[#140e26] border-purple-900/50"
+                        : "bg-white/85 border-purple-200"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 mb-3">
+                      <SuspectAvatar id={person.id} name={person.name} />
+                      <div className="min-w-0">
+                        <div className="font-serif-display text-lg font-bold leading-tight">
+                          {person.name}
+                        </div>
+                        <div
+                          className={`font-mono-dossier text-[10px] tracking-wider uppercase mt-0.5 ${
+                            nightMode ? "text-fuchsia-300" : "text-purple-700"
+                          }`}
+                        >
+                          {person.relation}
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-xs leading-relaxed opacity-85">
+                      {person.backstory}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* INTERACTIVE CRIME VISUALIZATIONS (CUTAWAY, TIMELINE & FORENSIC CHARTS) */}
         <CaseVisualizations nightMode={nightMode} />
 
@@ -1003,7 +1078,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               className="text-purple-300 hover:underline inline-flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
-              Download 14-Page Printable PDF Workbook
+              Download 15-Page Printable PDF Workbook
             </a>
           </div>
         </footer>

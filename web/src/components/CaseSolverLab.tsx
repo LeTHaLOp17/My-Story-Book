@@ -293,7 +293,7 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
                         Post-Credits Signal • Agent Rook (Mahek)
                       </div>
                       <p className="italic">
-                        “Keep the Red Drive safe, Ayush. Picture abhi baaki hai—the real show has only just begun.”
+                        “Kabir is free, Ankita is safe, and Malhotra is still out there. Picture abhi baaki hai, Ayush—meet me in Mumbai.”
                       </p>
                     </div>
                   </div>

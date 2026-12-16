@@ -140,6 +140,7 @@ def generate_html(data: dict) -> str:
     meta = data["meta"]
     brief = data["caseBrief"]
     suspects = data["suspects"]
+    supporting = data.get("supportingCast", [])
     chapters = data["chapters"]
     lessons = data["craftLessons"]
     sheets = data["handwritingSheets"]
@@ -152,7 +153,19 @@ def generate_html(data: dict) -> str:
             <span class="suspect-name">{html.escape(s['name'])}</span>
             <span class="suspect-role">{html.escape(s['role'])}</span>
           </div>
-          <p class="suspect-alibi"><strong>Alibi:</strong> {html.escape(s['alibi'])}</p>
+          <p class="suspect-alibi"><strong>Alibi &amp; Past:</strong> {html.escape(s['alibi'])}</p>
+        </div>
+        """
+
+    supporting_html = ""
+    for c in supporting:
+        supporting_html += f"""
+        <div class="suspect-card" style="margin-bottom:8px;">
+          <div class="suspect-head">
+            <span class="suspect-name">{html.escape(c['name'])}</span>
+            <span class="suspect-role">{html.escape(c['relation'])}</span>
+          </div>
+          <p class="suspect-alibi">{html.escape(c['backstory'])}</p>
         </div>
         """
 
@@ -482,13 +495,13 @@ def generate_html(data: dict) -> str:
   .comic-strip img {{
     display: block;
     width: 100%;
-    height: 36mm;
+    height: 31mm;
     object-fit: cover;
   }}
   .chapter-body p {{
-    margin: 0 0 5.5pt 0;
-    font-size: 9.2pt;
-    line-height: 1.44;
+    margin: 0 0 4.6pt 0;
+    font-size: 8.6pt;
+    line-height: 1.38;
     text-align: justify;
   }}
   .chapter-body p.first-para::first-letter {{
@@ -674,6 +687,18 @@ def generate_html(data: dict) -> str:
       <div>LEAD CYLINDER ENGRAVING (SOLVE BEFORE CHAPTER 3):</div>
       <div class="cipher-code">{html.escape(brief['cipherChallenge']['etchedText'])}</div>
       <div style="color:#cbd5e1; font-size:8.2pt;">HINT: {html.escape(brief['cipherChallenge']['hint'])}</div>
+    </div>
+  </section>
+
+  <!-- SUPPORTING CHARACTERS & BACKSTORY -->
+  <section class="brief-page">
+    <div class="section-kicker">CHARACTER DOSSIER &amp; BACKSTORY</div>
+    <h1 class="page-title">Allies, Mentors &amp; Ghosts of Mumbai</h1>
+    <p style="margin:0 0 10px 0; font-size:9.3pt; line-height:1.45; color:#475569;">
+      Before midnight strikes at Lake Geneva, meet the people from Ahmedabad, Mumbai, and Interpol whose loyalties and past losses drive every twist of <em>Midnight at Meridian</em>:
+    </p>
+    <div style="margin-bottom:12px;">
+      {supporting_html}
     </div>
   </section>
 
