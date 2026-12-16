@@ -17,6 +17,7 @@ interface InteractiveBookPlateProps {
   caption: string;
   hotspots: ClueHotspot[];
   nightMode: boolean;
+  compact?: boolean;
 }
 
 export default function InteractiveBookPlate({
@@ -25,6 +26,7 @@ export default function InteractiveBookPlate({
   caption,
   hotspots,
   nightMode,
+  compact = false,
 }: InteractiveBookPlateProps) {
   const [activeId, setActiveId] = useState<string | null>(
     hotspots[0]?.id ?? null
@@ -47,8 +49,11 @@ export default function InteractiveBookPlate({
   };
 
   return (
-    <div className="flex flex-col gap-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs font-forensic-hud tracking-wide uppercase opacity-85">
+    <div
+      data-no-flip="true"
+      className={`flex flex-col ${compact ? "gap-2" : "gap-3.5"}`}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-forensic-hud tracking-wide uppercase opacity-85">
         <span>{plateNumber}</span>
         <span className="inline-flex items-center gap-1 text-purple-400 font-medium">
           <Search className="w-3 h-3 shrink-0" />
@@ -67,7 +72,9 @@ export default function InteractiveBookPlate({
         <img
           src={imageSrc}
           alt={caption}
-          className="w-full aspect-[3/4] object-cover"
+          className={`w-full object-cover ${
+            compact ? "aspect-[16/10]" : "aspect-[3/4]"
+          }`}
         />
 
         {/* Subtle vignette for pin & popup readability */}
@@ -136,13 +143,17 @@ export default function InteractiveBookPlate({
 
       {/* Directly Attached Clue Selector & Detailed Detective Note */}
       <div
-        className={`rounded-xl border p-3.5 transition-all ${
+        className={`rounded-xl border transition-all ${compact ? "p-2" : "p-3.5"} ${
           nightMode
-            ? "bg-[#120c24] border-purple-500/35 text-slate-100"
-            : "bg-purple-50/90 border-purple-300 text-slate-900"
+            ? "bg-[#120c24]/95 border-purple-500/35 text-slate-100"
+            : "bg-purple-50/95 border-purple-300 text-slate-900"
         }`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div
+          className={`flex flex-wrap items-center justify-between gap-1.5 ${
+            compact ? "mb-1.5" : "mb-2.5"
+          }`}
+        >
           <div className="flex flex-wrap gap-1.5">
             {hotspots.map((spot, idx) => {
               const isActive = spot.id === activeId;

@@ -11,7 +11,8 @@ export type StorySceneId =
   | "chapter-4"
   | "chapter-5"
   | "solver"
-  | "workbook";
+  | "workbook"
+  | "backcover";
 
 export const SCENE_AUDIO_LABELS: Record<StorySceneId, string> = {
   cover: "Storm & Thunder",
@@ -23,15 +24,18 @@ export const SCENE_AUDIO_LABELS: Record<StorySceneId, string> = {
   "chapter-5": "Climax & Ping",
   solver: "Cipher Focus",
   workbook: "Night Study Rain",
+  backcover: "Midnight Mist",
 };
 
 class SuspenseAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
+  private compressor: DynamicsCompressorNode | null = null;
   private rainLowpass: BiquadFilterNode | null = null;
   private rainGain: GainNode | null = null;
   private padGain: GainNode | null = null;
   private pinkBuffer: AudioBuffer | null = null;
+  private whiteBuffer: AudioBuffer | null = null;
   private brownBuffer: AudioBuffer | null = null;
 
   private activeNodes: AudioNode[] = [];
@@ -69,11 +73,23 @@ class SuspenseAudioEngine {
           b3 = 0.86650 * b3 + w * 0.3104856;
           b4 = 0.55000 * b4 + w * 0.5329522;
           b5 = -0.7616 * b5 - w * 0.016898;
-          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.08;
+          out[i] = Math.max(-0.95, Math.min(0.95, (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.28));
           b6 = w * 0.115926;
         }
       }
       this.pinkBuffer = buffer;
+    }
+
+    if (!this.whiteBuffer) {
+      const length = Math.floor(ctx.sampleRate * 2);
+      const buffer = ctx.createBuffer(2, length, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const out = buffer.getChannelData(ch);
+        for (let i = 0; i < length; i++) {
+          out[i] = (Math.random() * 2 - 1) * 0.55;
+        }
+      }
+      this.whiteBuffer = buffer;
     }
 
     if (!this.brownBuffer) {
@@ -83,8 +99,8 @@ class SuspenseAudioEngine {
       let lastOut = 0;
       for (let i = 0; i < length; i++) {
         const w = Math.random() * 2 - 1;
-        out[i] = ((lastOut + 0.02 * w) / 1.02) * 2.8;
-        lastOut = out[i] / 2.8;
+        out[i] = ((lastOut + 0.02 * w) / 1.02) * 3.2;
+        lastOut = out[i] / 3.2;
       }
       this.brownBuffer = buffer;
     }
@@ -410,11 +426,16 @@ class SuspenseAudioEngine {
           if (this.sessionId === session) this.playPhoneBuzz();
         }, 10000)
       );
+    } else if (scene === "backcover") {
+      // Quiet midnight silver mist after solving the case
+      this.rainLowpass.frequency.setTargetAtTime(750, now, 0.7);
+      this.rainGain.gain.setTargetAtTime(0.14, now, 0.7);
+      this.padGain.gain.setTargetAtTime(0.035, now, 0.7);
     } else {
       // Solver & Workbook: calm rain + soft ambient heartbeat
       this.rainLowpass.frequency.setTargetAtTime(1150, now, 0.5);
-      this.rainGain.gain.setTargetAtTime(0.28, now, 0.5);
-      this.padGain.gain.setTargetAtTime(0.05, now, 0.5);
+      this.rainGain.gain.setTargetAtTime(0.2, now, 0.5);
+      this.padGain.gain.setTargetAtTime(0.055, now, 0.5);
       this.sceneTimers.push(
         window.setInterval(() => {
           if (this.sessionId === session) this.playHeartbeat(false);
@@ -451,93 +472,116 @@ class SuspenseAudioEngine {
 
     const ctx = this.ctx ?? new AudioCtx();
     this.ctx = ctx;
-    if (ctx.state === "suspended") {
-      void ctx.resume();
-    }
 
-    this.ensureBuffers(ctx);
-    const session = ++this.sessionId;
-    const now = ctx.currentTime;
-
-    const master = ctx.createGain();
-    master.gain.setValueAtTime(0.0001, now);
-    master.gain.exponentialRampToValueAtTime(0.45, now + 0.9);
-    master.connect(ctx.destination);
-    this.masterGain = master;
-
-    // 1. Stereo Pink-Noise Storm Rain with slow wind-gust filter LFO
-    const rainSrc = ctx.createBufferSource();
-    rainSrc.buffer = this.pinkBuffer;
-    rainSrc.loop = true;
-
-    const rainHighpass = ctx.createBiquadFilter();
-    rainHighpass.type = "highpass";
-    rainHighpass.frequency.value = 190;
-
-    const rainLowpass = ctx.createBiquadFilter();
-    rainLowpass.type = "lowpass";
-    rainLowpass.frequency.value = 1450;
-    rainLowpass.Q.value = 0.6;
-    this.rainLowpass = rainLowpass;
-
-    const rainGain = ctx.createGain();
-    rainGain.gain.value = 0.36;
-    this.rainGain = rainGain;
-
-    const windLfo = ctx.createOscillator();
-    windLfo.type = "sine";
-    windLfo.frequency.value = 0.11;
-    const windDepth = ctx.createGain();
-    windDepth.gain.value = 380;
-    windLfo.connect(windDepth).connect(rainLowpass.frequency);
-
-    rainSrc.connect(rainHighpass).connect(rainLowpass).connect(rainGain).connect(master);
-    rainSrc.start(now);
-    windLfo.start(now);
-    this.stoppables.push(rainSrc, windLfo);
-    this.activeNodes.push(rainSrc, rainHighpass, rainLowpass, rainGain, windLfo, windDepth);
-
-    // 2. Warm Cinematic Dark Cello/Sub String Pad
-    const padFilter = ctx.createBiquadFilter();
-    padFilter.type = "lowpass";
-    padFilter.frequency.value = 185;
-    padFilter.Q.value = 1.2;
-
-    const padLfo = ctx.createOscillator();
-    padLfo.type = "sine";
-    padLfo.frequency.value = 0.065;
-    const padLfoGain = ctx.createGain();
-    padLfoGain.gain.value = 60;
-    padLfo.connect(padLfoGain).connect(padFilter.frequency);
-
-    const padGain = ctx.createGain();
-    padGain.gain.value = 0.075;
-    this.padGain = padGain;
-    padFilter.connect(padGain).connect(master);
-
-    [55.0, 55.35, 82.41].forEach((freq) => {
-      const osc = ctx.createOscillator();
-      osc.type = "sawtooth";
-      osc.frequency.value = freq;
-      osc.connect(padFilter);
-      osc.start(now);
-      this.stoppables.push(osc);
-      this.activeNodes.push(osc);
-    });
-    padLfo.start(now);
-    this.stoppables.push(padLfo);
-    this.activeNodes.push(padFilter, padLfo, padLfoGain, padGain);
-
-    // Subtle baseline heartbeat in non-cryo scenes
-    const baseHb = window.setInterval(() => {
-      if (this.running && this.sessionId === session && this.currentScene !== "chapter-3") {
-        this.playHeartbeat(false);
+    const bootAudio = () => {
+      if (this.running) {
+        if (scene) this.configureSceneLoops(scene, this.sessionId);
+        return;
       }
-    }, 2400);
-    this.baseTimers.push(baseHb);
+      this.ensureBuffers(ctx);
+      const session = ++this.sessionId;
+      const now = ctx.currentTime;
 
-    this.running = true;
-    this.configureSceneLoops(this.currentScene, session);
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -16;
+      compressor.knee.value = 18;
+      compressor.ratio.value = 4;
+      compressor.attack.value = 0.01;
+      compressor.release.value = 0.2;
+      compressor.connect(ctx.destination);
+      this.compressor = compressor;
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(0.62, now + 0.85);
+      master.connect(compressor);
+      this.masterGain = master;
+
+      // 1. Stereo Pink-Noise Storm Rain with slow wind-gust filter LFO
+      const rainSrc = ctx.createBufferSource();
+      rainSrc.buffer = this.pinkBuffer;
+      rainSrc.loop = true;
+
+      const rainHighpass = ctx.createBiquadFilter();
+      rainHighpass.type = "highpass";
+      rainHighpass.frequency.value = 210;
+
+      const rainLowpass = ctx.createBiquadFilter();
+      rainLowpass.type = "lowpass";
+      rainLowpass.frequency.value = 1450;
+      rainLowpass.Q.value = 0.6;
+      this.rainLowpass = rainLowpass;
+
+      const rainGain = ctx.createGain();
+      rainGain.gain.value = 0.24;
+      this.rainGain = rainGain;
+
+      const windLfo = ctx.createOscillator();
+      windLfo.type = "sine";
+      windLfo.frequency.value = 0.11;
+      const windDepth = ctx.createGain();
+      windDepth.gain.value = 380;
+      windLfo.connect(windDepth).connect(rainLowpass.frequency);
+
+      rainSrc.connect(rainHighpass).connect(rainLowpass).connect(rainGain).connect(master);
+      rainSrc.start(now);
+      windLfo.start(now);
+      this.stoppables.push(rainSrc, windLfo);
+      this.activeNodes.push(rainSrc, rainHighpass, rainLowpass, rainGain, windLfo, windDepth);
+
+      // 2. Warm Cinematic Dark Cello/Sub String Pad
+      const padFilter = ctx.createBiquadFilter();
+      padFilter.type = "lowpass";
+      padFilter.frequency.value = 195;
+      padFilter.Q.value = 1.2;
+
+      const padLfo = ctx.createOscillator();
+      padLfo.type = "sine";
+      padLfo.frequency.value = 0.065;
+      const padLfoGain = ctx.createGain();
+      padLfoGain.gain.value = 60;
+      padLfo.connect(padLfoGain).connect(padFilter.frequency);
+
+      const padGain = ctx.createGain();
+      padGain.gain.value = 0.09;
+      this.padGain = padGain;
+      padFilter.connect(padGain).connect(master);
+
+      [55.0, 55.35, 82.41].forEach((freq) => {
+        const osc = ctx.createOscillator();
+        osc.type = "sawtooth";
+        osc.frequency.value = freq;
+        osc.connect(padFilter);
+        osc.start(now);
+        this.stoppables.push(osc);
+        this.activeNodes.push(osc);
+      });
+      padLfo.start(now);
+      this.stoppables.push(padLfo);
+      this.activeNodes.push(padFilter, padLfo, padLfoGain, padGain, compressor);
+
+      // Subtle baseline heartbeat in non-cryo/non-backcover scenes
+      const baseHb = window.setInterval(() => {
+        if (
+          this.running &&
+          this.sessionId === session &&
+          this.currentScene !== "chapter-3" &&
+          this.currentScene !== "backcover"
+        ) {
+          this.playHeartbeat(false);
+        }
+      }, 2400);
+      this.baseTimers.push(baseHb);
+
+      this.running = true;
+      this.configureSceneLoops(this.currentScene, session);
+    };
+
+    if (ctx.state === "suspended") {
+      void ctx.resume().then(bootAudio);
+    } else {
+      bootAudio();
+    }
   }
 
   stop(): void {
@@ -555,9 +599,11 @@ class SuspenseAudioEngine {
     }
 
     const master = this.masterGain;
+    const comp = this.compressor;
     const stoppables = this.stoppables;
     const nodes = this.activeNodes;
     this.masterGain = null;
+    this.compressor = null;
     this.rainLowpass = null;
     this.rainGain = null;
     this.padGain = null;
@@ -587,10 +633,65 @@ class SuspenseAudioEngine {
       });
       try {
         master.disconnect();
+        comp?.disconnect();
       } catch {
         // Ignore
       }
     }, 480);
+  }
+
+  playBookCoverFlip(action: "open" | "close" = "open"): void {
+    if (typeof window === "undefined") return;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return;
+
+    const ctx = this.ctx ?? new AudioCtx();
+    this.ctx = ctx;
+
+    const trigger = () => {
+      this.ensureBuffers(ctx);
+      if (!this.whiteBuffer) return;
+      const t = ctx.currentTime;
+
+      // Deep hardcover leather board sweep
+      const whoosh = ctx.createBufferSource();
+      whoosh.buffer = this.whiteBuffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.value = 1.1;
+      filter.frequency.setValueAtTime(action === "open" ? 420 : 950, t);
+      filter.frequency.exponentialRampToValueAtTime(action === "open" ? 1350 : 320, t + 0.34);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.32, t + 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.44);
+      whoosh.connect(filter).connect(gain).connect(ctx.destination);
+      whoosh.start(t, Math.random() * 0.5, 0.46);
+
+      // Weighted hardcover thud when resting onto desk or closing shut
+      const thudTime = t + (action === "open" ? 0.36 : 0.32);
+      const thud = ctx.createOscillator();
+      const thudGain = ctx.createGain();
+      thud.type = "triangle";
+      thud.frequency.setValueAtTime(action === "close" ? 120 : 95, thudTime);
+      thud.frequency.exponentialRampToValueAtTime(36, thudTime + 0.14);
+      thudGain.gain.setValueAtTime(0.0001, thudTime);
+      thudGain.gain.exponentialRampToValueAtTime(action === "close" ? 0.26 : 0.18, thudTime + 0.015);
+      thudGain.gain.exponentialRampToValueAtTime(0.0001, thudTime + 0.18);
+      thud.connect(thudGain).connect(ctx.destination);
+      thud.start(thudTime);
+      thud.stop(thudTime + 0.2);
+    };
+
+    if (ctx.state === "suspended") {
+      void ctx.resume().then(trigger);
+    } else {
+      trigger();
+    }
   }
 
   playPageTurn(direction: "next" | "prev" = "next"): void {
@@ -603,59 +704,65 @@ class SuspenseAudioEngine {
 
     const ctx = this.ctx ?? new AudioCtx();
     this.ctx = ctx;
+
+    const trigger = () => {
+      this.ensureBuffers(ctx);
+      if (!this.whiteBuffer || !this.pinkBuffer) return;
+
+      const t = ctx.currentTime;
+
+      // 1. Crisp finger flick on paper corner
+      const flick = ctx.createBufferSource();
+      flick.buffer = this.whiteBuffer;
+      const flickFilter = ctx.createBiquadFilter();
+      flickFilter.type = "highpass";
+      flickFilter.frequency.value = 2400;
+      const flickGain = ctx.createGain();
+      flickGain.gain.setValueAtTime(0.0001, t);
+      flickGain.gain.exponentialRampToValueAtTime(0.24, t + 0.012);
+      flickGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+      flick.connect(flickFilter).connect(flickGain).connect(ctx.destination);
+      flick.start(t, Math.random() * 0.6, 0.09);
+
+      // 2. Crisp paper arc swoosh across the spine
+      const swoosh = ctx.createBufferSource();
+      swoosh.buffer = this.pinkBuffer;
+      const swooshFilter = ctx.createBiquadFilter();
+      swooshFilter.type = "bandpass";
+      swooshFilter.Q.value = 1.25;
+      const startFreq = direction === "next" ? 900 : 1200;
+      const peakFreq = direction === "next" ? 2800 : 2200;
+      swooshFilter.frequency.setValueAtTime(startFreq, t + 0.03);
+      swooshFilter.frequency.exponentialRampToValueAtTime(peakFreq, t + 0.22);
+      swooshFilter.frequency.exponentialRampToValueAtTime(650, t + 0.44);
+
+      const swooshGain = ctx.createGain();
+      swooshGain.gain.setValueAtTime(0.0001, t + 0.025);
+      swooshGain.gain.exponentialRampToValueAtTime(0.45, t + 0.17);
+      swooshGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
+
+      swoosh.connect(swooshFilter).connect(swooshGain).connect(ctx.destination);
+      swoosh.start(t + 0.025, Math.random() * 1.2, 0.48);
+
+      // 3. Soft paper settle tap on the opposite page
+      const settle = ctx.createOscillator();
+      const settleGain = ctx.createGain();
+      settle.type = "sine";
+      settle.frequency.setValueAtTime(105, t + 0.38);
+      settle.frequency.exponentialRampToValueAtTime(42, t + 0.48);
+      settleGain.gain.setValueAtTime(0.0001, t + 0.38);
+      settleGain.gain.exponentialRampToValueAtTime(0.11, t + 0.4);
+      settleGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      settle.connect(settleGain).connect(ctx.destination);
+      settle.start(t + 0.38);
+      settle.stop(t + 0.52);
+    };
+
     if (ctx.state === "suspended") {
-      void ctx.resume();
+      void ctx.resume().then(trigger);
+    } else {
+      trigger();
     }
-    this.ensureBuffers(ctx);
-    if (!this.pinkBuffer) return;
-
-    const t = ctx.currentTime;
-
-    // 1. Crisp finger lift on paper edge
-    const lift = ctx.createBufferSource();
-    lift.buffer = this.pinkBuffer;
-    const liftFilter = ctx.createBiquadFilter();
-    liftFilter.type = "highpass";
-    liftFilter.frequency.value = 1800;
-    const liftGain = ctx.createGain();
-    liftGain.gain.setValueAtTime(0.0001, t);
-    liftGain.gain.exponentialRampToValueAtTime(0.14, t + 0.015);
-    liftGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.065);
-    lift.connect(liftFilter).connect(liftGain).connect(ctx.destination);
-    lift.start(t, Math.random() * 1.5, 0.08);
-
-    // 2. Sweeping paper air swoosh (slightly brighter on forward flip)
-    const swoosh = ctx.createBufferSource();
-    swoosh.buffer = this.pinkBuffer;
-    const swooshFilter = ctx.createBiquadFilter();
-    swooshFilter.type = "bandpass";
-    swooshFilter.Q.value = 1.4;
-    const startFreq = direction === "next" ? 850 : 1050;
-    const peakFreq = direction === "next" ? 2600 : 2100;
-    swooshFilter.frequency.setValueAtTime(startFreq, t + 0.03);
-    swooshFilter.frequency.exponentialRampToValueAtTime(peakFreq, t + 0.19);
-    swooshFilter.frequency.exponentialRampToValueAtTime(700, t + 0.36);
-
-    const swooshGain = ctx.createGain();
-    swooshGain.gain.setValueAtTime(0.0001, t + 0.02);
-    swooshGain.gain.exponentialRampToValueAtTime(0.28, t + 0.14);
-    swooshGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
-
-    swoosh.connect(swooshFilter).connect(swooshGain).connect(ctx.destination);
-    swoosh.start(t + 0.02, Math.random() * 1.2, 0.4);
-
-    // 3. Soft book-page settle thud on the opposite half
-    const settle = ctx.createOscillator();
-    const settleGain = ctx.createGain();
-    settle.type = "sine";
-    settle.frequency.setValueAtTime(95, t + 0.32);
-    settle.frequency.exponentialRampToValueAtTime(38, t + 0.42);
-    settleGain.gain.setValueAtTime(0.0001, t + 0.32);
-    settleGain.gain.exponentialRampToValueAtTime(0.08, t + 0.34);
-    settleGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.44);
-    settle.connect(settleGain).connect(ctx.destination);
-    settle.start(t + 0.32);
-    settle.stop(t + 0.46);
   }
 
   playRevealSting(): void {

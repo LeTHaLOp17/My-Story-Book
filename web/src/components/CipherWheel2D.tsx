@@ -19,8 +19,8 @@ export default function CipherWheel2D({
   const rotationDeg = -(shift * 360) / 26;
 
   return (
-    <div className="flex flex-col items-center w-full">
-      <div className="relative select-none w-full max-w-[260px] sm:max-w-[290px]">
+    <div data-no-flip="true" className="flex flex-col items-center w-full">
+      <div className="relative select-none w-full max-w-[185px] sm:max-w-[235px]">
         <svg
           viewBox="0 0 380 380"
           className="w-full h-auto aspect-square drop-shadow-xl"

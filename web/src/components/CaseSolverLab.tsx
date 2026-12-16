@@ -72,6 +72,7 @@ export default function CaseSolverLab({
 
   const leftPage = (
     <div
+      data-no-flip="true"
       className={`${
         side === "both"
           ? `p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r ${
@@ -79,27 +80,27 @@ export default function CaseSolverLab({
                 ? "border-purple-900/50 book-spine-left-dark"
                 : "border-purple-200 book-spine-left"
             }`
-          : ""
-      } flex flex-col justify-between`}
+          : "h-full"
+      } flex flex-col justify-between gap-2`}
     >
           <div>
-            <div className="flex items-center justify-between text-xs font-cipher-tech font-semibold uppercase tracking-widest opacity-75 mb-3 sm:mb-4">
+            <div className="flex items-center justify-between text-[10px] sm:text-xs font-cipher-tech font-semibold uppercase tracking-widest opacity-75 mb-1.5">
               <span>Interactive Appendix A</span>
-              <span>Page 12</span>
+              <span>Page 27</span>
             </div>
-            <h2 className="font-cipher-tech font-bold text-3xl sm:text-4xl mb-2 uppercase">
+            <h2 className="font-cipher-tech font-bold text-xl sm:text-2xl lg:text-3xl mb-1 uppercase">
               The Three-Ring Cipher Disc
             </h2>
-            <p className="font-forensic-hud text-sm opacity-80 leading-relaxed mb-6">
-              Rotate the inner brass ring <strong>three steps East</strong> so
-              that <strong>D</strong> aligns beneath <strong>A</strong>, or click
+            <p className="font-forensic-hud text-xs opacity-85 leading-relaxed mb-2 sm:mb-3">
+              Rotate the inner brass ring <strong>three steps East</strong> so{" "}
+              <strong>D</strong> aligns beneath <strong>A</strong>, or click
               any letter on the brass wheel to decode Box 09’s engraving.
             </p>
           </div>
 
           <CipherWheel2D shift={cipherShift} onShiftChange={setCipherShift} />
 
-          <div className="flex items-center justify-center gap-3 mt-5">
+          <div className="flex items-center justify-center gap-2.5 mt-1">
             <button
               type="button"
               onClick={() => setCipherShift((s) => (s - 1 + 26) % 26)}
@@ -131,40 +132,41 @@ export default function CaseSolverLab({
 
   const rightPage = (
     <div
+      data-no-flip="true"
       className={`${
         side === "both"
           ? `p-5 sm:p-8 lg:p-10 ${
               nightMode ? "book-spine-right-dark" : "book-spine-right"
             }`
-          : ""
-      } flex flex-col justify-between`}
+          : "h-full"
+      } flex flex-col justify-between gap-2`}
     >
           <div>
-            <div className="flex items-center justify-between text-xs font-typewriter uppercase tracking-wider opacity-75 mb-3 sm:mb-4">
+            <div className="flex items-center justify-between text-[10px] sm:text-xs font-typewriter uppercase tracking-wider opacity-75 mb-1.5">
               <span>Detective’s Deduction Sheet</span>
-              <span>Page 13</span>
+              <span>Page 28</span>
             </div>
 
             {/* Live Decoded Output Box */}
             <div
-              className={`rounded-xl border p-4 sm:p-5 mb-5 sm:mb-6 ${
+              className={`rounded-xl border p-2.5 sm:p-3 mb-2.5 ${
                 nightMode
-                  ? "bg-slate-950/75 border-slate-800"
+                  ? "bg-slate-950/80 border-slate-800"
                   : "bg-stone-900 text-stone-100 border-stone-800"
               }`}
             >
-              <div className="flex items-center gap-2 text-[11px] font-mono-dossier text-purple-300 uppercase mb-1.5">
-                <KeyRound className="w-3.5 h-3.5 shrink-0" />
+              <div className="flex items-center gap-1.5 text-[10px] font-mono-dossier text-purple-300 uppercase mb-0.5">
+                <KeyRound className="w-3 h-3 shrink-0" />
                 Lead Cylinder Engraving
               </div>
-              <div className="font-mono-dossier text-sm sm:text-base tracking-[0.14em] sm:tracking-[0.22em] text-slate-400 break-words">
+              <div className="font-mono-dossier text-xs tracking-[0.14em] text-slate-400 break-words">
                 {CIPHER_WORDS}
               </div>
-              <div className="mt-3 text-[11px] font-mono-dossier text-slate-400">
+              <div className="mt-1.5 text-[10px] font-mono-dossier text-slate-400">
                 Decoded Output (Shift {cipherShift} East):
               </div>
               <div
-                className={`font-mono-dossier text-lg sm:text-2xl font-bold tracking-[0.12em] sm:tracking-[0.18em] mt-1 break-words ${
+                className={`font-mono-dossier text-base sm:text-xl font-bold tracking-[0.1em] mt-0.5 break-words ${
                   cipherSolved ? "text-emerald-400" : "text-fuchsia-300"
                 }`}
               >
@@ -173,18 +175,18 @@ export default function CaseSolverLab({
             </div>
 
             {/* 3 Deduction Questions */}
-            <h3 className="font-typewriter text-2xl mb-4">
+            <h3 className="font-typewriter text-base sm:text-lg mb-2">
               Solve the Two Colliding Crimes
             </h3>
-            <div className="space-y-3.5 mb-6 font-forensic-hud">
+            <div className="space-y-2 mb-2.5 font-forensic-hud">
               <div>
-                <label className="block text-xs font-typewriter uppercase tracking-wider opacity-85 mb-1.5">
+                <label className="block text-[10px] sm:text-xs font-typewriter uppercase tracking-wider opacity-85 mb-1">
                   1. Who is “Agent Rook”?
                 </label>
                 <select
                   value={redDriveThief}
                   onChange={(e) => setRedDriveThief(e.target.value)}
-                  className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:border-purple-500 ${
+                  className={`w-full rounded-lg border px-2.5 py-1.5 text-xs focus:outline-none focus:border-purple-500 ${
                     nightMode
                       ? "bg-slate-900 border-slate-700 text-slate-100"
                       : "bg-white border-stone-300 text-stone-900"
@@ -199,13 +201,13 @@ export default function CaseSolverLab({
               </div>
 
               <div>
-                <label className="block text-xs font-mono-dossier uppercase tracking-wider opacity-80 mb-1.5">
+                <label className="block text-[10px] sm:text-xs font-mono-dossier uppercase tracking-wider opacity-80 mb-1">
                   2. Who staged the fake diamond robbery?
                 </label>
                 <select
                   value={stagedRobbery}
                   onChange={(e) => setStagedRobbery(e.target.value)}
-                  className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:border-purple-500 ${
+                  className={`w-full rounded-lg border px-2.5 py-1.5 text-xs focus:outline-none focus:border-purple-500 ${
                     nightMode
                       ? "bg-slate-900 border-slate-700 text-slate-100"
                       : "bg-white border-stone-300 text-stone-900"
@@ -220,13 +222,13 @@ export default function CaseSolverLab({
               </div>
 
               <div>
-                <label className="block text-xs font-mono-dossier uppercase tracking-wider opacity-80 mb-1.5">
+                <label className="block text-[10px] sm:text-xs font-mono-dossier uppercase tracking-wider opacity-80 mb-1">
                   3. What detail broke Camera Four’s alibi?
                 </label>
                 <select
                   value={cameraFlaw}
                   onChange={(e) => setCameraFlaw(e.target.value)}
-                  className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:border-purple-500 ${
+                  className={`w-full rounded-lg border px-2.5 py-1.5 text-xs focus:outline-none focus:border-purple-500 ${
                     nightMode
                       ? "bg-slate-900 border-slate-700 text-slate-100"
                       : "bg-white border-stone-300 text-stone-900"
@@ -241,8 +243,8 @@ export default function CaseSolverLab({
             </div>
           </div>
 
-          <div className="space-y-3">
-            <div className="flex gap-2.5">
+          <div className="space-y-2">
+            <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -251,7 +253,7 @@ export default function CaseSolverLab({
                     suspenseAudio.playRevealSting();
                   }
                 }}
-                className="flex-1 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition cursor-pointer shadow-lg shadow-purple-950/50"
+                className="flex-1 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs sm:text-sm transition cursor-pointer shadow-lg shadow-purple-950/50"
               >
                 Verify My Deduction
               </button>
@@ -259,7 +261,7 @@ export default function CaseSolverLab({
                 type="button"
                 onClick={handleReset}
                 aria-label="Reset deduction console"
-                className={`px-3.5 py-3 rounded-xl border text-xs font-mono-dossier inline-flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-3 py-2 rounded-xl border text-xs font-mono-dossier inline-flex items-center gap-1 transition cursor-pointer ${
                   nightMode
                     ? "bg-slate-900 border-slate-700 hover:bg-slate-800 text-slate-200"
                     : "bg-white border-stone-300 hover:bg-stone-100 text-stone-700"

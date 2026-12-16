@@ -49,22 +49,26 @@ export default function CaseVisualizations({
   const [activeStep, setActiveStep] = useState(0);
 
   const innerContent = (
-    <>
-      <div className="flex flex-col gap-3 mb-4">
+    <div data-no-flip="true">
+      <div className="flex flex-col gap-2 mb-3">
         <div>
           <div
-            className={`font-typewriter text-xs uppercase tracking-wider mb-1 ${
+            className={`font-typewriter text-[10px] sm:text-xs uppercase tracking-wider mb-0.5 ${
               nightMode ? "text-purple-300" : "text-purple-700"
             }`}
           >
             Interactive Crime Visualizations • Ayush&apos;s Case Board
           </div>
-          <h2 className="font-cipher-tech font-bold text-2xl sm:text-3xl uppercase">
+          <h2
+            className={`font-cipher-tech font-bold uppercase ${
+              embedded ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"
+            }`}
+          >
             Visual Crime Reconstruction
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {(
             [
               ["blueprint", "Vault Cutaway"],
@@ -76,7 +80,7 @@ export default function CaseVisualizations({
               key={key}
               type="button"
               onClick={() => setActiveTab(key)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-forensic-hud font-semibold transition cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-forensic-hud font-semibold transition cursor-pointer ${
                 activeTab === key
                   ? "bg-purple-600 text-white shadow-md shadow-purple-950/40"
                   : nightMode
@@ -455,7 +459,7 @@ export default function CaseVisualizations({
             </div>
           </div>
         )}
-    </>
+    </div>
   );
 
   if (embedded) {
