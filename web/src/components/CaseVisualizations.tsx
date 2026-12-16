@@ -5,6 +5,7 @@ import { Activity, Clock, Thermometer, Watch } from "lucide-react";
 
 interface CaseVisualizationsProps {
   nightMode: boolean;
+  embedded?: boolean;
 }
 
 const TIMELINE_EVENTS = [
@@ -40,65 +41,67 @@ const TIMELINE_EVENTS = [
 
 export default function CaseVisualizations({
   nightMode,
+  embedded = false,
 }: CaseVisualizationsProps) {
   const [activeTab, setActiveTab] = useState<"blueprint" | "timeline" | "forensics">(
     "blueprint"
   );
   const [activeStep, setActiveStep] = useState(0);
 
-  return (
-    <section className="max-w-6xl mx-auto px-3 sm:px-6 my-8 sm:my-12">
-      <div
-        className={`rounded-2xl overflow-hidden border shadow-2xl p-5 sm:p-8 ${
-          nightMode
-            ? "border-purple-500/30 bg-[#0d0919]/95 text-slate-100"
-            : "border-purple-900/20 bg-[#f6f2fb] text-slate-900"
-        }`}
-      >
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-          <div>
-            <div
-              className={`font-typewriter text-xs uppercase tracking-wider mb-1 ${
-                nightMode ? "text-purple-300" : "text-purple-700"
-              }`}
-            >
-              Interactive Crime Visualizations • Ayush&apos;s Case Board
-            </div>
-            <h2 className="font-cipher-tech font-bold text-2xl sm:text-3xl uppercase">
-              Visual Crime Reconstruction
-            </h2>
+  const innerContent = (
+    <>
+      <div className="flex flex-col gap-3 mb-4">
+        <div>
+          <div
+            className={`font-typewriter text-xs uppercase tracking-wider mb-1 ${
+              nightMode ? "text-purple-300" : "text-purple-700"
+            }`}
+          >
+            Interactive Crime Visualizations • Ayush&apos;s Case Board
           </div>
-
-          <div className="flex flex-wrap gap-2">
-            {(
-              [
-                ["blueprint", "Vault Cutaway"],
-                ["timeline", "Midnight Timeline"],
-                ["forensics", "68°C & Watch Lab"],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setActiveTab(key)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-forensic-hud font-semibold transition cursor-pointer ${
-                  activeTab === key
-                    ? "bg-purple-600 text-white shadow-md shadow-purple-950/40"
-                    : nightMode
-                    ? "bg-[#160f2a] text-purple-200 border border-purple-800/60 hover:border-purple-400"
-                    : "bg-white text-purple-800 border border-purple-300 hover:border-purple-500"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <h2 className="font-cipher-tech font-bold text-2xl sm:text-3xl uppercase">
+            Visual Crime Reconstruction
+          </h2>
         </div>
 
-        {/* 1. Interactive Vault Cutaway Diagram */}
-        {activeTab === "blueprint" && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-            <div className="lg:col-span-8 rounded-xl overflow-hidden border border-purple-500/35 bg-[#080511] p-3">
+        <div className="flex flex-wrap gap-2">
+          {(
+            [
+              ["blueprint", "Vault Cutaway"],
+              ["timeline", "Midnight Timeline"],
+              ["forensics", "68°C & Watch Lab"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setActiveTab(key)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-forensic-hud font-semibold transition cursor-pointer ${
+                activeTab === key
+                  ? "bg-purple-600 text-white shadow-md shadow-purple-950/40"
+                  : nightMode
+                  ? "bg-[#160f2a] text-purple-200 border border-purple-800/60 hover:border-purple-400"
+                  : "bg-white text-purple-800 border border-purple-300 hover:border-purple-500"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* 1. Interactive Vault Cutaway Diagram */}
+      {activeTab === "blueprint" && (
+        <div
+          className={`grid grid-cols-1 ${
+            embedded ? "" : "lg:grid-cols-12"
+          } gap-4 items-center`}
+        >
+          <div
+            className={`${
+              embedded ? "" : "lg:col-span-8"
+            } rounded-xl overflow-hidden border border-purple-500/35 bg-[#080511] p-2.5`}
+          >
               <svg
                 viewBox="0 0 640 280"
                 className="w-full h-auto"
@@ -311,7 +314,7 @@ export default function CaseVisualizations({
               </svg>
             </div>
 
-            <div className="lg:col-span-4 space-y-3 text-xs leading-relaxed">
+            <div className={`${embedded ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "lg:col-span-4 space-y-3"} text-xs leading-relaxed`}>
               <div
                 className={`rounded-xl border p-3.5 ${
                   nightMode
@@ -452,6 +455,23 @@ export default function CaseVisualizations({
             </div>
           </div>
         )}
+    </>
+  );
+
+  if (embedded) {
+    return <div>{innerContent}</div>;
+  }
+
+  return (
+    <section className="max-w-6xl mx-auto px-3 sm:px-6 my-8 sm:my-12">
+      <div
+        className={`rounded-2xl overflow-hidden border shadow-2xl p-5 sm:p-8 ${
+          nightMode
+            ? "border-purple-500/30 bg-[#0d0919]/95 text-slate-100"
+            : "border-purple-900/20 bg-[#f6f2fb] text-slate-900"
+        }`}
+      >
+        {innerContent}
       </div>
     </section>
   );

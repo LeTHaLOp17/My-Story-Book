@@ -19,6 +19,7 @@ interface HandwritingSheet {
 interface HandwritingPracticePadProps {
   lessons: CraftLesson[];
   sheets: HandwritingSheet[];
+  side?: "left" | "right" | "both";
 }
 
 interface PromptItem {
@@ -32,6 +33,7 @@ interface PromptItem {
 export default function HandwritingPracticePad({
   lessons,
   sheets,
+  side = "both",
 }: HandwritingPracticePadProps) {
   const promptItems: PromptItem[] = useMemo(() => {
     const items: PromptItem[] = [];
@@ -219,84 +221,92 @@ export default function HandwritingPracticePad({
     setIsDrawing(false);
   };
 
-  return (
-    <section
-      id="workbook"
-      className="scroll-mt-28 lg:scroll-mt-20 relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-12 sm:py-20"
+  const craftSection = (
+    <div
+      className={
+        side === "both"
+          ? "bg-[#0e0a1a]/95 backdrop-blur-xl border border-purple-500/30 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 mb-8 sm:mb-10 shadow-2xl"
+          : ""
+      }
     >
-      {/* Part A: Literature Writing Craft */}
-      <div className="bg-[#0e0a1a]/95 backdrop-blur-xl border border-purple-500/30 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 mb-8 sm:mb-10 shadow-2xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
-          <div>
-            <span className="font-typewriter text-xs tracking-wider text-purple-300 uppercase">
-              Part II • Crime Writing Craft Lab
-            </span>
-            <h2 className="font-chapter-heading font-bold text-2xl sm:text-3xl md:text-4xl text-white mt-1">
-              5 Secrets of Gripping Thriller Writing
-            </h2>
-            <p className="font-novel-prose text-sm text-slate-300 mt-1">
-              Clear, easy English can still deliver Sherlock-level twists. Compare weak vs. strong craft:
-            </p>
-          </div>
-          <a
-            href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
-            download
-            className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs sm:text-sm transition shrink-0 w-full sm:w-auto shadow-lg shadow-purple-950/60"
-          >
-            <Download className="w-4 h-4" />
-            Download 15-Page PDF Workbook
-          </a>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <div>
+          <span className="font-typewriter text-xs tracking-wider text-purple-300 uppercase">
+            Part II • Crime Writing Craft Lab
+          </span>
+          <h2 className="font-chapter-heading font-bold text-2xl sm:text-3xl text-white mt-1">
+            5 Secrets of Gripping Thriller Writing
+          </h2>
+          <p className="font-novel-prose text-xs sm:text-sm text-slate-300 mt-1">
+            Clear, easy English can still deliver Sherlock-level twists. Compare weak vs. strong craft:
+          </p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {lessons.map((ls, i) => (
-            <div
-              key={i}
-              className="bg-[#150e28]/85 border border-purple-900/50 rounded-2xl p-5 flex flex-col justify-between"
-            >
-              <div>
-                <h3 className="font-semibold text-purple-300 text-base mb-3 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 shrink-0 text-fuchsia-400" />
-                  {ls.title}
-                </h3>
-                <div className="space-y-2.5 text-xs">
-                  <div className="bg-rose-950/35 border border-rose-500/25 rounded-xl p-3">
-                    <div className="font-mono-dossier text-[10px] text-rose-400 mb-1">
-                      FLAT WRITING (TELLING)
-                    </div>
-                    <p className="text-slate-300">“{ls.badExample}”</p>
-                  </div>
-                  <div className="bg-emerald-950/35 border border-emerald-500/25 rounded-xl p-3">
-                    <div className="font-mono-dossier text-[10px] text-emerald-400 mb-1">
-                      THRILLER CRAFT (SHOWING)
-                    </div>
-                    <p className="text-slate-100">“{ls.goodExample}”</p>
-                  </div>
-                </div>
-              </div>
-              <p className="mt-3 pt-3 border-t border-slate-800 text-xs text-slate-300">
-                <strong className="text-amber-200">Rule:</strong> {ls.rule}
-              </p>
-            </div>
-          ))}
-        </div>
+        <a
+          href="/Midnight_at_Meridian_Story_and_Workbook.pdf"
+          download
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition shrink-0 w-full sm:w-auto shadow-lg shadow-purple-950/60"
+        >
+          <Download className="w-3.5 h-3.5" />
+          15-Page PDF
+        </a>
       </div>
 
-      {/* Part B: Interactive Penmanship Copybook Pad */}
-      <div className="bg-[#0e0a1a]/95 backdrop-blur-xl border border-purple-500/35 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 shadow-2xl">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-          <div>
-            <span className="font-forensic-hud text-xs tracking-widest text-purple-300 uppercase flex items-center gap-1.5">
-              <PenTool className="w-3.5 h-3.5 text-fuchsia-400" />
-              Interactive Penmanship Studio
-            </span>
-            <h2 className="font-handwriting font-bold text-4xl sm:text-5xl text-purple-100 mt-1">
-              Practice Handwriting Directly On Screen
-            </h2>
-            <p className="text-sm text-slate-300 mt-1">
-              Trace the faint story line on the top track with a mouse, touch, or stylus, then write freely on the second track—or print the PDF sheets!
+      <div className={`grid grid-cols-1 ${side === "both" ? "md:grid-cols-2" : ""} gap-4`}>
+        {lessons.map((ls, i) => (
+          <div
+            key={i}
+            className="bg-[#150e28]/85 border border-purple-900/50 rounded-2xl p-4 flex flex-col justify-between"
+          >
+            <div>
+              <h3 className="font-forensic-hud font-semibold text-purple-300 text-sm sm:text-base mb-2.5 flex items-center gap-2">
+                <Sparkles className="w-4 h-4 shrink-0 text-fuchsia-400" />
+                {ls.title}
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div className="bg-rose-950/35 border border-rose-500/25 rounded-xl p-2.5">
+                  <div className="font-mono-dossier text-[10px] text-rose-400 mb-1">
+                    FLAT WRITING
+                  </div>
+                  <p className="text-slate-300">“{ls.badExample}”</p>
+                </div>
+                <div className="bg-emerald-950/35 border border-emerald-500/25 rounded-xl p-2.5">
+                  <div className="font-mono-dossier text-[10px] text-emerald-400 mb-1">
+                    THRILLER CRAFT
+                  </div>
+                  <p className="text-slate-100">“{ls.goodExample}”</p>
+                </div>
+              </div>
+            </div>
+            <p className="mt-2.5 pt-2.5 border-t border-purple-900/40 text-xs text-slate-300">
+              <strong className="text-fuchsia-200">Rule:</strong> {ls.rule}
             </p>
           </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const studioSection = (
+    <div
+      className={
+        side === "both"
+          ? "bg-[#0e0a1a]/95 backdrop-blur-xl border border-purple-500/35 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 shadow-2xl"
+          : ""
+      }
+    >
+      <div className="flex flex-col gap-4 mb-5">
+        <div>
+          <span className="font-forensic-hud text-xs tracking-widest text-purple-300 uppercase flex items-center gap-1.5">
+            <PenTool className="w-3.5 h-3.5 text-fuchsia-400" />
+            Interactive Penmanship Studio
+          </span>
+          <h2 className="font-handwriting font-bold text-3xl sm:text-4xl text-purple-100 mt-1">
+            Practice Handwriting Directly On Screen
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 mt-1">
+            Trace the faint story line on the top track with a mouse, touch, or stylus, then write freely on the second track—or print the PDF sheets!
+          </p>
+        </div>
           <div className="flex flex-wrap items-center gap-2">
             {["#0f172a", "#1d4ed8", "#991b1b"].map((col) => (
               <button
@@ -382,7 +392,10 @@ export default function HandwritingPracticePad({
           </div>
         )}
 
-        <div className="rounded-xl sm:rounded-2xl overflow-hidden border-2 border-purple-500/40 shadow-inner">
+        <div
+          data-no-swipe="true"
+          className="rounded-xl sm:rounded-2xl overflow-hidden border-2 border-purple-500/40 shadow-inner"
+        >
           <canvas
             ref={canvasRef}
             width={880}
@@ -394,7 +407,19 @@ export default function HandwritingPracticePad({
             className="w-full h-auto block touch-none cursor-crosshair"
           />
         </div>
-      </div>
+    </div>
+  );
+
+  if (side === "left") return craftSection;
+  if (side === "right") return studioSection;
+
+  return (
+    <section
+      id="workbook"
+      className="scroll-mt-28 lg:scroll-mt-20 relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-12 sm:py-20"
+    >
+      {craftSection}
+      {studioSection}
     </section>
   );
 }

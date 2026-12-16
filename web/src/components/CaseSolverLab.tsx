@@ -7,6 +7,9 @@ import { suspenseAudio } from "@/lib/suspenseAudio";
 
 interface CaseSolverLabProps {
   nightMode: boolean;
+  side?: "left" | "right" | "both";
+  cipherShift?: number;
+  onCipherShiftChange?: (next: number | ((prev: number) => number)) => void;
 }
 
 const CIPHER_WORDS = "JHQHYD GRFN IRXU";
@@ -23,8 +26,15 @@ function decodeCaesar(text: string, shift: number): string {
     .join("");
 }
 
-export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
-  const [cipherShift, setCipherShift] = useState(0);
+export default function CaseSolverLab({
+  nightMode,
+  side = "both",
+  cipherShift: controlledShift,
+  onCipherShiftChange,
+}: CaseSolverLabProps) {
+  const [internalShift, setInternalShift] = useState(0);
+  const cipherShift = controlledShift ?? internalShift;
+  const setCipherShift = onCipherShiftChange ?? setInternalShift;
   const [redDriveThief, setRedDriveThief] = useState("");
   const [stagedRobbery, setStagedRobbery] = useState("");
   const [cameraFlaw, setCameraFlaw] = useState("");
@@ -60,24 +70,18 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
     setChecked(false);
   };
 
-  return (
-    <section id="solver" className="scroll-mt-28 lg:scroll-mt-20 max-w-6xl mx-auto px-3 sm:px-6 my-10 sm:my-16">
-      {/* Open Book Two-Page Spread for Interactive Case Solving */}
-      <div
-        className={`grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border ${
-          nightMode
-            ? "border-purple-500/30 book-page-paper-dark text-slate-100"
-            : "border-purple-900/20 book-page-paper text-slate-900"
-        }`}
-      >
-        {/* LEFT PAGE: Interactive 2D Amethyst & Obsidian Cipher Wheel */}
-        <div
-          className={`p-5 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r ${
-            nightMode
-              ? "border-purple-900/50 book-spine-left-dark"
-              : "border-purple-200 book-spine-left"
-          }`}
-        >
+  const leftPage = (
+    <div
+      className={`${
+        side === "both"
+          ? `p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r ${
+              nightMode
+                ? "border-purple-900/50 book-spine-left-dark"
+                : "border-purple-200 book-spine-left"
+            }`
+          : ""
+      } flex flex-col justify-between`}
+    >
           <div>
             <div className="flex items-center justify-between text-xs font-cipher-tech font-semibold uppercase tracking-widest opacity-75 mb-3 sm:mb-4">
               <span>Interactive Appendix A</span>
@@ -123,13 +127,18 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
             </button>
           </div>
         </div>
+  );
 
-        {/* RIGHT PAGE: Deduction Console & Final Verification */}
-        <div
-          className={`p-5 sm:p-8 lg:p-10 flex flex-col justify-between ${
-            nightMode ? "book-spine-right-dark" : "book-spine-right"
-          }`}
-        >
+  const rightPage = (
+    <div
+      className={`${
+        side === "both"
+          ? `p-5 sm:p-8 lg:p-10 ${
+              nightMode ? "book-spine-right-dark" : "book-spine-right"
+            }`
+          : ""
+      } flex flex-col justify-between`}
+    >
           <div>
             <div className="flex items-center justify-between text-xs font-typewriter uppercase tracking-wider opacity-75 mb-3 sm:mb-4">
               <span>Detective’s Deduction Sheet</span>
@@ -309,6 +318,22 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
             )}
           </div>
         </div>
+  );
+
+  if (side === "left") return leftPage;
+  if (side === "right") return rightPage;
+
+  return (
+    <section id="solver" className="scroll-mt-28 lg:scroll-mt-20 max-w-6xl mx-auto px-3 sm:px-6 my-10 sm:my-16">
+      <div
+        className={`grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border ${
+          nightMode
+            ? "border-purple-500/30 book-page-paper-dark text-slate-100"
+            : "border-purple-900/20 book-page-paper text-slate-900"
+        }`}
+      >
+        {leftPage}
+        {rightPage}
       </div>
     </section>
   );

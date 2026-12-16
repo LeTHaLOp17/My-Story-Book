@@ -593,6 +593,71 @@ class SuspenseAudioEngine {
     }, 480);
   }
 
+  playPageTurn(direction: "next" | "prev" = "next"): void {
+    if (typeof window === "undefined") return;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return;
+
+    const ctx = this.ctx ?? new AudioCtx();
+    this.ctx = ctx;
+    if (ctx.state === "suspended") {
+      void ctx.resume();
+    }
+    this.ensureBuffers(ctx);
+    if (!this.pinkBuffer) return;
+
+    const t = ctx.currentTime;
+
+    // 1. Crisp finger lift on paper edge
+    const lift = ctx.createBufferSource();
+    lift.buffer = this.pinkBuffer;
+    const liftFilter = ctx.createBiquadFilter();
+    liftFilter.type = "highpass";
+    liftFilter.frequency.value = 1800;
+    const liftGain = ctx.createGain();
+    liftGain.gain.setValueAtTime(0.0001, t);
+    liftGain.gain.exponentialRampToValueAtTime(0.14, t + 0.015);
+    liftGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.065);
+    lift.connect(liftFilter).connect(liftGain).connect(ctx.destination);
+    lift.start(t, Math.random() * 1.5, 0.08);
+
+    // 2. Sweeping paper air swoosh (slightly brighter on forward flip)
+    const swoosh = ctx.createBufferSource();
+    swoosh.buffer = this.pinkBuffer;
+    const swooshFilter = ctx.createBiquadFilter();
+    swooshFilter.type = "bandpass";
+    swooshFilter.Q.value = 1.4;
+    const startFreq = direction === "next" ? 850 : 1050;
+    const peakFreq = direction === "next" ? 2600 : 2100;
+    swooshFilter.frequency.setValueAtTime(startFreq, t + 0.03);
+    swooshFilter.frequency.exponentialRampToValueAtTime(peakFreq, t + 0.19);
+    swooshFilter.frequency.exponentialRampToValueAtTime(700, t + 0.36);
+
+    const swooshGain = ctx.createGain();
+    swooshGain.gain.setValueAtTime(0.0001, t + 0.02);
+    swooshGain.gain.exponentialRampToValueAtTime(0.28, t + 0.14);
+    swooshGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+
+    swoosh.connect(swooshFilter).connect(swooshGain).connect(ctx.destination);
+    swoosh.start(t + 0.02, Math.random() * 1.2, 0.4);
+
+    // 3. Soft book-page settle thud on the opposite half
+    const settle = ctx.createOscillator();
+    const settleGain = ctx.createGain();
+    settle.type = "sine";
+    settle.frequency.setValueAtTime(95, t + 0.32);
+    settle.frequency.exponentialRampToValueAtTime(38, t + 0.42);
+    settleGain.gain.setValueAtTime(0.0001, t + 0.32);
+    settleGain.gain.exponentialRampToValueAtTime(0.08, t + 0.34);
+    settleGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.44);
+    settle.connect(settleGain).connect(ctx.destination);
+    settle.start(t + 0.32);
+    settle.stop(t + 0.46);
+  }
+
   playRevealSting(): void {
     if (!this.running || !this.ctx) return;
     const ctx = this.ctx;
