@@ -597,15 +597,15 @@ def generate_html(data: dict) -> str:
     </div>
 
     <div class="cover-hero">
-      <div class="cover-kicker">DETECTIVE THRILLER &amp; LITERATURE PRACTICE WORKBOOK</div>
+      <div class="cover-kicker">CRIME &amp; MYSTERY THRILLER NOVEL</div>
       <h1 class="cover-title">{html.escape(meta['title'])}</h1>
       <p class="cover-subtitle">{html.escape(meta['subtitle'])} — {html.escape(meta['readingLevel'])}</p>
 
       <div class="cover-diagram">
         {build_cipher_wheel_svg()}
         <div class="cover-diagram-copy">
-          <h4>THE THREE-RING CIPHER CHALLENGE</h4>
-          <p>Inside Safe Box 09, a 14-ton vault never opened, a laser grid never broke, and a detective found twelve coded letters scratched into a lead cylinder. Use the outer and inner rings—and read every clue in the story carefully—to beat Ayush Kumar Patel to the truth.</p>
+          <h4>ABOUT THE BOOK</h4>
+          <p>Beneath stormy Lake Geneva, a 14-ton titanium vault never opened and its crimson lasers never broke—yet $40 million in diamonds and a classified Red Drive vanished at 11:42 PM. Summoned into the blackout, Ahmedabad watchmaker&apos;s son Ayush Kumar Patel must confront four suspects, survive a freezing vault trap, and solve the three-ring cipher before midnight strikes twice.</p>
         </div>
       </div>
     </div>
@@ -616,8 +616,8 @@ def generate_html(data: dict) -> str:
         {html.escape(meta['protagonist'])}
       </div>
       <div>
-        <strong>INCLUDES PART II WORKBOOK</strong>
-        5 Literature Craft Rules + 6 Printable Penmanship Copybook Pages
+        <strong>SETTING &amp; EDITION</strong>
+        Meridian Sovereign Vault, Lake Geneva • 5 Action Chapters
       </div>
     </div>
   </section>

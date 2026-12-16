@@ -9,7 +9,6 @@ import {
   Download,
   Eye,
   EyeOff,
-  FileText,
   Moon,
   Sparkles,
   Sun,
@@ -457,7 +456,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/45 text-red-300 text-[10px] sm:text-[11px] font-mono-dossier mb-4 sm:mb-5">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                  CRIME &amp; MYSTERY THRILLER • WORKING TITLE
+                  CRIME &amp; MYSTERY NOVEL • CASE FILE 007-M
                 </div>
 
                 <h1 className="font-serif-display text-4xl sm:text-5xl md:text-6xl text-slate-50 leading-[1.03]">
@@ -468,24 +467,40 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 </p>
 
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed mt-5">
-                  A 14-ton titanium vault never opened. A crimson laser grid never broke.
-                  Yet <strong className="text-white">$40 million in diamonds</strong>{" "}
+                  Beneath the stormy waters of Lake Geneva, a 14-ton titanium
+                  vault never opened and its crimson laser grid never broke—yet{" "}
+                  <strong className="text-white">$40 million in diamonds</strong>{" "}
                   and a classified Red Drive vanished at{" "}
-                  <strong className="text-red-400">11:42 PM</strong> beneath
-                  Lake Geneva. Written in <strong>clear, action-packed English</strong>{" "}
-                  with forensic crime-scene plates, an interactive cipher lab, and
-                  penmanship workbook.
+                  <strong className="text-red-400">11:42 PM</strong>.
                 </p>
 
-                <div className="flex flex-wrap gap-2 mt-5">
-                  {data.meta.inspiredBy.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded bg-[#0b0f19] border border-slate-800 text-[11px] font-mono-dossier text-slate-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed mt-3.5">
+                  Summoned into the blackout is{" "}
+                  <strong className="text-white">Ayush Kumar Patel</strong>, a
+                  fearless investigator and watchmaker&apos;s son from Ahmedabad.
+                  Trapped among four suspects—Ashish Patel, Mayank Patel, Mahek
+                  Kapoor, and Dr. Ankita Verma—Ayush must survive a freezing
+                  vault trap, crack a three-ring cipher, and expose a deadly
+                  double-cross before midnight strikes twice.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5">
+                  <div className="px-3 py-2 rounded-lg bg-[#0b0f19] border border-red-500/25">
+                    <div className="font-mono-dossier text-[10px] uppercase tracking-wider text-red-400">
+                      Protagonist
+                    </div>
+                    <div className="text-xs font-semibold text-slate-100 mt-0.5">
+                      Ayush Kumar Patel
+                    </div>
+                  </div>
+                  <div className="px-3 py-2 rounded-lg bg-[#0b0f19] border border-slate-800">
+                    <div className="font-mono-dossier text-[10px] uppercase tracking-wider text-amber-400">
+                      Setting &amp; Scope
+                    </div>
+                    <div className="text-xs font-semibold text-slate-100 mt-0.5">
+                      Lake Geneva • 5 Chapters
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -495,21 +510,14 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition shadow-lg shadow-red-950/50"
                 >
                   <BookOpen className="w-4 h-4" />
-                  Open Case File
+                  Start Reading
                 </a>
                 <a
-                  href="#solver"
+                  href="#chapter-1"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-sm transition"
                 >
-                  <Compass className="w-4 h-4 text-amber-400" />
-                  Cipher Wheel
-                </a>
-                <a
-                  href="#workbook"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-sm transition"
-                >
-                  <FileText className="w-4 h-4 text-cyan-400" />
-                  Penmanship
+                  <Compass className="w-4 h-4 text-red-400" />
+                  Chapter 1
                 </a>
               </div>
             </div>
@@ -561,10 +569,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 Four Impossible Facts
               </h2>
               <p className="text-sm opacity-80 mb-5 leading-relaxed">
-                Before turning to Chapter 1, study the crime scene at{" "}
+                Before turning to Chapter 1, join{" "}
+                <strong>Ayush Kumar Patel</strong> at{" "}
                 <strong>{data.caseBrief.location}</strong> (
-                {data.caseBrief.timeOfCrime}). Every clue you need to beat the
-                investigator is hidden inside these chapters.
+                {data.caseBrief.timeOfCrime}). Every forensic clue needed to
+                solve the crime is hidden inside these chapters.
               </p>
 
               <ul className="space-y-3 text-sm leading-relaxed">
