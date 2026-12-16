@@ -79,14 +79,14 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
           }`}
         >
           <div>
-            <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-70 mb-3 sm:mb-4">
+            <div className="flex items-center justify-between text-xs font-cipher-tech font-semibold uppercase tracking-widest opacity-75 mb-3 sm:mb-4">
               <span>Interactive Appendix A</span>
               <span>Page 12</span>
             </div>
-            <h2 className="font-serif-display text-2xl sm:text-4xl mb-2">
+            <h2 className="font-cipher-tech font-bold text-3xl sm:text-4xl mb-2 uppercase">
               The Three-Ring Cipher Disc
             </h2>
-            <p className="text-sm opacity-80 leading-relaxed mb-6">
+            <p className="font-forensic-hud text-sm opacity-80 leading-relaxed mb-6">
               Rotate the inner brass ring <strong>three steps East</strong> so
               that <strong>D</strong> aligns beneath <strong>A</strong>, or click
               any letter on the brass wheel to decode Box 09’s engraving.
@@ -131,7 +131,7 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
           }`}
         >
           <div>
-            <div className="flex items-center justify-between text-[11px] font-mono-dossier uppercase tracking-widest opacity-70 mb-3 sm:mb-4">
+            <div className="flex items-center justify-between text-xs font-typewriter uppercase tracking-wider opacity-75 mb-3 sm:mb-4">
               <span>Detective’s Deduction Sheet</span>
               <span>Page 13</span>
             </div>
@@ -164,12 +164,12 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
             </div>
 
             {/* 3 Deduction Questions */}
-            <h3 className="font-serif-display text-2xl mb-4">
+            <h3 className="font-typewriter text-2xl mb-4">
               Solve the Two Colliding Crimes
             </h3>
-            <div className="space-y-3.5 mb-6">
+            <div className="space-y-3.5 mb-6 font-forensic-hud">
               <div>
-                <label className="block text-xs font-mono-dossier uppercase tracking-wider opacity-80 mb-1.5">
+                <label className="block text-xs font-typewriter uppercase tracking-wider opacity-85 mb-1.5">
                   1. Who is “Agent Rook”?
                 </label>
                 <select
@@ -292,7 +292,7 @@ export default function CaseSolverLab({ nightMode }: CaseSolverLabProps) {
                         <Radio className="w-3 h-3 animate-pulse" />
                         Post-Credits Signal • Agent Rook (Mahek)
                       </div>
-                      <p className="italic">
+                      <p className="font-epigraph italic text-sm">
                         “Kabir is free, Ankita is safe, and Malhotra is still out there. Picture abhi baaki hai, Ayush—meet me in Mumbai.”
                       </p>
                     </div>

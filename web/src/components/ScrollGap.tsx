@@ -89,14 +89,14 @@ export default function ScrollGap({
         ref={quoteRef}
         className="relative z-10 max-w-2xl w-full mx-auto text-center bg-[#0e091b]/90 backdrop-blur-md border border-purple-500/40 rounded-2xl px-5 py-6 sm:px-8 sm:py-9 shadow-[0_24px_70px_rgba(0,0,0,0.8)]"
       >
-        <div className="inline-flex items-center gap-2 font-mono-dossier text-[10px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.28em] text-purple-300 uppercase mb-3">
+        <div className="inline-flex items-center gap-2 font-typewriter text-xs sm:text-sm tracking-[0.18em] text-purple-300 uppercase mb-3">
           <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-500 animate-pulse" />
           <span>{index} • {chapterTitle}</span>
         </div>
-        <p className="font-serif-display italic text-xl sm:text-3xl md:text-4xl text-purple-50 leading-snug">
+        <p className="font-epigraph italic text-2xl sm:text-4xl md:text-[42px] text-purple-50 leading-snug">
           “{quote}”
         </p>
-        <div className="mt-5 flex items-center justify-center gap-3 text-[10px] font-mono-dossier tracking-[0.25em] text-fuchsia-300/80 uppercase">
+        <div className="mt-5 flex items-center justify-center gap-3 text-[11px] font-forensic-hud tracking-[0.22em] text-fuchsia-300/80 uppercase">
           <span className="w-8 h-[1px] bg-purple-500/50" />
           <span>Evidence Below</span>
           <span className="w-8 h-[1px] bg-purple-500/50" />

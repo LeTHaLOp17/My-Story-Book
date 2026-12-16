@@ -58,13 +58,13 @@ export default function CaseVisualizations({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
             <div
-              className={`font-mono-dossier text-[11px] uppercase tracking-widest mb-1 ${
+              className={`font-typewriter text-xs uppercase tracking-wider mb-1 ${
                 nightMode ? "text-purple-300" : "text-purple-700"
               }`}
             >
               Interactive Crime Visualizations • Ayush&apos;s Case Board
             </div>
-            <h2 className="font-serif-display text-2xl sm:text-3xl">
+            <h2 className="font-cipher-tech font-bold text-2xl sm:text-3xl uppercase">
               Visual Crime Reconstruction
             </h2>
           </div>
@@ -81,7 +81,7 @@ export default function CaseVisualizations({
                 key={key}
                 type="button"
                 onClick={() => setActiveTab(key)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono-dossier font-semibold transition cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-forensic-hud font-semibold transition cursor-pointer ${
                   activeTab === key
                     ? "bg-purple-600 text-white shadow-md shadow-purple-950/40"
                     : nightMode
@@ -373,13 +373,13 @@ export default function CaseVisualizations({
                   : "bg-white border-purple-300"
               }`}
             >
-              <div className="font-mono-dossier text-[10px] uppercase tracking-widest text-fuchsia-400 mb-1">
+              <div className="font-typewriter text-xs uppercase tracking-wider text-fuchsia-400 mb-1">
                 {TIMELINE_EVENTS[activeStep].time} • {TIMELINE_EVENTS[activeStep].tag}
               </div>
-              <h3 className="font-serif-display text-xl sm:text-2xl mb-1.5">
+              <h3 className="font-cipher-tech font-bold text-xl sm:text-2xl mb-1.5">
                 {TIMELINE_EVENTS[activeStep].title}
               </h3>
-              <p className="text-sm opacity-85 leading-relaxed">
+              <p className="font-forensic-hud text-sm opacity-85 leading-relaxed">
                 {TIMELINE_EVENTS[activeStep].detail}
               </p>
             </div>

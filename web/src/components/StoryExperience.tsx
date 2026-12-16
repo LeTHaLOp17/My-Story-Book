@@ -373,19 +373,19 @@ export default function StoryExperience({ data }: { data: StoryData }) {
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <BookOpen className="w-4 h-4 text-purple-400 shrink-0" />
-            <span className="font-serif-display text-base sm:text-lg tracking-wide text-purple-50 truncate">
+            <span className="font-cover-title font-bold text-sm sm:text-base tracking-wider text-purple-50 truncate">
               Midnight at Meridian
             </span>
-            <span className="hidden sm:inline-block shrink-0 px-2 py-0.5 rounded bg-purple-600/20 border border-purple-500/40 font-mono-dossier text-[10px] text-purple-200 uppercase">
+            <span className="hidden sm:inline-block shrink-0 px-2 py-0.5 rounded bg-purple-600/20 border border-purple-500/40 font-forensic-hud text-[10px] text-purple-200 uppercase">
               Working Title
             </span>
-            <span className="hidden md:inline-block font-mono-dossier text-[11px] text-fuchsia-300/85 border-l border-purple-900/60 pl-3 truncate">
+            <span className="hidden md:inline-block font-forensic-hud text-[11px] text-fuchsia-300/85 border-l border-purple-900/60 pl-3 truncate">
               {activeChapterLabel}
             </span>
           </div>
 
           {/* Chapter Quick Bookmark Links */}
-          <nav className="hidden lg:flex items-center gap-1 text-[11px] font-mono-dossier">
+          <nav className="hidden lg:flex items-center gap-1 text-[11px] font-forensic-hud font-medium">
             <a
               href="#brief"
               className="px-2.5 py-1 rounded-md text-slate-300 hover:text-purple-300 hover:bg-purple-950/60 transition"
@@ -534,15 +534,15 @@ export default function StoryExperience({ data }: { data: StoryData }) {
             {/* Cover Copy */}
             <div className="md:col-span-6 p-5 sm:p-8 md:p-11 flex flex-col justify-between">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-600/25 border border-purple-400/45 text-purple-200 text-[10px] sm:text-[11px] font-mono-dossier mb-4 sm:mb-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-600/25 border border-purple-400/45 text-purple-200 text-xs font-forensic-hud mb-4 sm:mb-5">
                   <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400 animate-pulse" />
                   CRIME &amp; MYSTERY NOVEL • CASE FILE 007-M
                 </div>
 
-                <h1 className="font-serif-display text-4xl sm:text-5xl md:text-6xl text-purple-50 leading-[1.03]">
+                <h1 className="font-cover-title font-bold text-3xl sm:text-4xl md:text-5xl text-purple-50 leading-[1.08]">
                   {data.meta.title}
                 </h1>
-                <p className="font-serif-display italic text-xl text-purple-300 mt-3">
+                <p className="font-epigraph italic text-2xl text-purple-300 mt-3">
                   {data.meta.subtitle}
                 </p>
 
@@ -621,7 +621,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                   className="w-full aspect-[3/4] object-cover"
                 />
                 <div className="absolute inset-0 comic-halftone pointer-events-none opacity-60" />
-                <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-purple-600 text-white font-mono-dossier text-[10px] font-bold tracking-wider -rotate-2 shadow-lg">
+                <div className="absolute top-2.5 left-2.5 px-3 py-0.5 rounded bg-purple-600 text-white font-comic-sfx text-sm tracking-wider -rotate-2 shadow-lg">
                   ISSUE #01 • GENEVA STORM
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/95 to-transparent text-center">
@@ -653,13 +653,13 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                   <div
-                    className={`font-mono-dossier text-[11px] uppercase tracking-widest mb-1 ${
+                    className={`font-typewriter text-xs uppercase tracking-wider mb-1 ${
                       nightMode ? "text-fuchsia-300" : "text-purple-700"
                     }`}
                   >
                     Story Premise • Before Midnight
                   </div>
-                  <h2 className="font-serif-display text-2xl sm:text-3xl">
+                  <h2 className="font-chapter-heading font-bold text-2xl sm:text-3xl">
                     Why Lake Geneva? Why This Vault? Why Are We Here?
                   </h2>
                 </div>
@@ -726,7 +726,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                   <span className="opacity-65">Page 01</span>
                 </div>
               </div>
-              <h2 className="font-serif-display text-2xl sm:text-4xl mb-4">
+              <h2 className="font-typewriter text-2xl sm:text-3xl mb-4">
                 Four Impossible Facts
               </h2>
               <p className="text-sm opacity-80 mb-5 leading-relaxed">
@@ -771,7 +771,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                 <span>Page 02</span>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <h2 className="font-serif-display text-2xl sm:text-4xl">
+                <h2 className="font-typewriter text-2xl sm:text-3xl">
                   Four Suspects in the Library
                 </h2>
                 <button
@@ -809,11 +809,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                     <div className="flex items-center gap-3 mb-2.5">
                       <SuspectAvatar id={s.id} name={s.name} />
                       <div className="min-w-0">
-                        <div className="font-serif-display text-xl font-bold leading-tight">
+                        <div className="font-chapter-heading text-xl font-bold leading-tight">
                           {s.name}
                         </div>
                         <div
-                          className={`font-mono-dossier text-[10px] tracking-wider uppercase mt-0.5 ${
+                          className={`font-forensic-hud text-[10px] font-semibold tracking-wider uppercase mt-0.5 ${
                             nightMode ? "text-purple-300" : "text-purple-700"
                           }`}
                         >
@@ -862,13 +862,13 @@ export default function StoryExperience({ data }: { data: StoryData }) {
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <div>
                   <div
-                    className={`font-mono-dossier text-[11px] uppercase tracking-widest mb-1 ${
+                    className={`font-typewriter text-xs uppercase tracking-wider mb-1 ${
                       nightMode ? "text-purple-300" : "text-purple-700"
                     }`}
                   >
                     Characters &amp; Backstory • Ahmedabad to Mumbai to Geneva
                   </div>
-                  <h2 className="font-serif-display text-2xl sm:text-4xl">
+                  <h2 className="font-chapter-heading font-bold text-2xl sm:text-4xl">
                     Allies, Mentors &amp; Ghosts of the Past
                   </h2>
                 </div>
@@ -890,11 +890,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                     <div className="flex items-center gap-3 mb-3">
                       <SuspectAvatar id={person.id} name={person.name} />
                       <div className="min-w-0">
-                        <div className="font-serif-display text-lg font-bold leading-tight">
+                        <div className="font-chapter-heading text-lg font-bold leading-tight">
                           {person.name}
                         </div>
                         <div
-                          className={`font-mono-dossier text-[10px] tracking-wider uppercase mt-0.5 ${
+                          className={`font-forensic-hud text-[10px] font-semibold tracking-wider uppercase mt-0.5 ${
                             nightMode ? "text-fuchsia-300" : "text-purple-700"
                           }`}
                         >
@@ -968,10 +968,10 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                           className="w-full aspect-video object-cover"
                         />
                         <div className="absolute inset-0 comic-halftone pointer-events-none opacity-55" />
-                        <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-purple-600 text-white font-mono-dossier text-[10px] font-bold tracking-wider -rotate-2 shadow-lg">
+                        <div className="absolute top-2.5 left-2.5 px-3 py-0.5 rounded bg-purple-600 text-white font-comic-sfx text-sm tracking-wider -rotate-2 shadow-lg">
                           {plate.comicSfx}
                         </div>
-                        <div className="bg-[#0d081a]/95 border-t-2 border-purple-500/60 px-3 py-2 text-[11px] font-mono-dossier text-purple-100">
+                        <div className="bg-[#0d081a]/95 border-t-2 border-purple-500/60 px-3 py-2 text-xs font-forensic-hud text-purple-100">
                           {plate.comicCaption}
                         </div>
                       </div>
@@ -1017,11 +1017,11 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                         </div>
                       </div>
 
-                      <h2 className="font-serif-display text-2xl sm:text-4xl mb-5 sm:mb-6 pb-3 border-b border-current/15">
+                      <h2 className="font-chapter-heading font-bold text-2xl sm:text-4xl mb-5 sm:mb-6 pb-3 border-b border-current/15">
                         {ch.title}
                       </h2>
 
-                      <div className="space-y-4 font-serif-display text-base sm:text-[17.5px] lg:text-[18.5px] leading-[1.7] tracking-[0.005em]">
+                      <div className="space-y-4 font-novel-prose text-[15.5px] sm:text-[17px] leading-[1.78]">
                         {ch.paragraphs.map((p, idx) => (
                           <React.Fragment key={idx}>
                             <p
@@ -1049,10 +1049,10 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                                   className="w-full aspect-video object-cover"
                                 />
                                 <div className="absolute inset-0 comic-halftone pointer-events-none opacity-45" />
-                                <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded bg-fuchsia-600 text-white font-mono-dossier text-[10px] font-bold tracking-wider rotate-1 shadow-lg">
+                                <div className="absolute top-2.5 right-2.5 px-3 py-0.5 rounded bg-fuchsia-600 text-white font-comic-sfx text-sm tracking-wider rotate-1 shadow-lg">
                                   {plate.midComicSfx}
                                 </div>
-                                <div className="bg-[#0d081a]/95 border-t-2 border-purple-500/60 px-3.5 py-2 text-[11px] font-mono-dossier text-purple-100">
+                                <div className="bg-[#0d081a]/95 border-t-2 border-purple-500/60 px-3.5 py-2 text-xs font-forensic-hud text-purple-100">
                                   {plate.midComicCaption}
                                 </div>
                               </div>
@@ -1071,7 +1071,7 @@ export default function StoryExperience({ data }: { data: StoryData }) {
                       }`}
                     >
                       <div
-                        className={`flex items-center gap-1.5 font-mono-dossier text-[10px] font-bold tracking-widest uppercase mb-2 ${
+                        className={`flex items-center gap-1.5 font-typewriter text-xs tracking-wider uppercase mb-2 ${
                           nightMode ? "text-purple-300" : "text-purple-800"
                         }`}
                       >

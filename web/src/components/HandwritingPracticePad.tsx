@@ -125,9 +125,9 @@ export default function HandwritingPracticePad({
 
       // Traceable light model text on the first track (auto-scaled so long lines never clip)
       if (idx === 0 && activeItem?.text) {
-        ctx.fillStyle = "rgba(100, 116, 139, 0.28)";
-        ctx.font = "italic 25px Georgia, serif";
-        ctx.fillText(activeItem.text, 28, yBase - 2, w - 56);
+        ctx.fillStyle = "rgba(100, 116, 139, 0.32)";
+        ctx.font = "600 31px Caveat, Georgia, serif";
+        ctx.fillText(activeItem.text, 28, yBase - 1, w - 56);
       }
     });
 
@@ -137,6 +137,13 @@ export default function HandwritingPracticePad({
 
   useEffect(() => {
     drawGuideLines();
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      void document.fonts.ready.then(() => {
+        if (historyRef.current.length === 0) {
+          drawGuideLines();
+        }
+      });
+    }
   }, [drawGuideLines]);
 
   const getCoords = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -221,13 +228,13 @@ export default function HandwritingPracticePad({
       <div className="bg-[#0e0a1a]/95 backdrop-blur-xl border border-purple-500/30 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 mb-8 sm:mb-10 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <span className="font-mono-dossier text-xs tracking-widest text-purple-300 uppercase">
+            <span className="font-typewriter text-xs tracking-wider text-purple-300 uppercase">
               Part II • Crime Writing Craft Lab
             </span>
-            <h2 className="font-serif-display text-2xl sm:text-3xl md:text-4xl text-white mt-1">
+            <h2 className="font-chapter-heading font-bold text-2xl sm:text-3xl md:text-4xl text-white mt-1">
               5 Secrets of Gripping Thriller Writing
             </h2>
-            <p className="text-sm text-slate-300 mt-1">
+            <p className="font-novel-prose text-sm text-slate-300 mt-1">
               Clear, easy English can still deliver Sherlock-level twists. Compare weak vs. strong craft:
             </p>
           </div>
@@ -279,11 +286,11 @@ export default function HandwritingPracticePad({
       <div className="bg-[#0e0a1a]/95 backdrop-blur-xl border border-purple-500/35 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-10 shadow-2xl">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
           <div>
-            <span className="font-mono-dossier text-xs tracking-widest text-purple-300 uppercase flex items-center gap-1.5">
+            <span className="font-forensic-hud text-xs tracking-widest text-purple-300 uppercase flex items-center gap-1.5">
               <PenTool className="w-3.5 h-3.5 text-fuchsia-400" />
               Interactive Penmanship Studio
             </span>
-            <h2 className="font-serif-display text-2xl sm:text-3xl text-white mt-1">
+            <h2 className="font-handwriting font-bold text-4xl sm:text-5xl text-purple-100 mt-1">
               Practice Handwriting Directly On Screen
             </h2>
             <p className="text-sm text-slate-300 mt-1">

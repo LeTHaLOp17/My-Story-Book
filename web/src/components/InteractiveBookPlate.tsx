@@ -48,9 +48,9 @@ export default function InteractiveBookPlate({
 
   return (
     <div className="flex flex-col gap-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-mono-dossier tracking-wider sm:tracking-widest uppercase opacity-80">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs font-forensic-hud tracking-wide uppercase opacity-85">
         <span>{plateNumber}</span>
-        <span className="inline-flex items-center gap-1 text-purple-400">
+        <span className="inline-flex items-center gap-1 text-purple-400 font-medium">
           <Search className="w-3 h-3 shrink-0" />
           Tap 1, 2, 3 to inspect clues
         </span>
@@ -107,13 +107,13 @@ export default function InteractiveBookPlate({
           <div className="absolute bottom-2.5 left-2.5 right-2.5 z-30 rounded-xl bg-[#0e091d]/92 backdrop-blur-md border border-purple-400/50 p-3 shadow-2xl text-slate-100">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 font-mono-dossier text-[10px] font-bold tracking-wider uppercase text-purple-300">
+                <div className="flex items-center gap-1.5 font-cipher-tech text-xs font-bold tracking-wider uppercase text-purple-300">
                   <MapPin className="w-3 h-3 text-fuchsia-400 shrink-0" />
                   <span>
                     Clue #{activeIdx + 1} of {hotspots.length} • {activeSpot.label}
                   </span>
                 </div>
-                <p className="text-xs text-slate-100 leading-relaxed mt-1">
+                <p className="font-forensic-hud text-xs text-slate-100 leading-relaxed mt-1">
                   {activeSpot.note}
                 </p>
               </div>
@@ -128,7 +128,7 @@ export default function InteractiveBookPlate({
             </div>
           </div>
         ) : (
-          <div className="absolute bottom-3 left-3 right-3 text-xs font-serif-display italic text-purple-100 drop-shadow">
+          <div className="absolute bottom-3 left-3 right-3 text-sm font-epigraph italic text-purple-100 drop-shadow">
             {caption}
           </div>
         )}
@@ -151,7 +151,7 @@ export default function InteractiveBookPlate({
                   key={spot.id}
                   type="button"
                   onClick={() => selectPin(spot.id)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-mono-dossier text-[11px] font-semibold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-forensic-hud text-[11px] font-semibold transition cursor-pointer ${
                     isActive
                       ? "bg-purple-600 text-white shadow-sm"
                       : nightMode
@@ -199,9 +199,9 @@ export default function InteractiveBookPlate({
         </div>
 
         {activeSpot ? (
-          <div className="text-xs leading-relaxed">
+          <div className="text-xs leading-relaxed font-forensic-hud">
             <span
-              className={`font-mono-dossier text-[10px] font-bold uppercase tracking-wider mr-1.5 ${
+              className={`font-typewriter text-[11px] uppercase tracking-wider mr-1.5 ${
                 nightMode ? "text-fuchsia-300" : "text-purple-700"
               }`}
             >

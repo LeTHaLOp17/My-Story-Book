@@ -23,7 +23,46 @@ body {
 }
 
 .font-serif-display {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-cover-title {
+  font-family: var(--font-cinzel), Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+.font-epigraph {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-comic-sfx {
+  font-family: var(--font-bangers), Impact, sans-serif;
+  letter-spacing: 0.09em;
+}
+
+.font-chapter-heading {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-novel-prose {
+  font-family: var(--font-lora), Georgia, serif;
+}
+
+.font-typewriter {
+  font-family: var(--font-typewriter), "Courier New", monospace;
+}
+
+.font-forensic-hud {
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+}
+
+.font-cipher-tech {
+  font-family: var(--font-rajdhani), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-handwriting {
+  font-family: var(--font-caveat), cursive;
 }
 
 .font-mono-dossier {
