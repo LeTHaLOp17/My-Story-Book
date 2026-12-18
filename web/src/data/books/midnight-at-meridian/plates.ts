@@ -4,11 +4,11 @@ export const MIDNIGHT_CHAPTER_PLATES: Record<number, ChapterPlateConfig> = {
   1: {
     imageSrc: "/images/plate-vault.jpg",
     comicSrc: "/images/comic-ch1-storm.jpg",
-    comicSfx: "KRAAK-BOOM!",
+    comicSfx: "00:08 CET • MERIDIAN PIER",
     comicCaption:
-      "12:08 AM • Courier murder, speedboat storm crossing & 68°C espresso forensics",
+      "12:08 AM • Courier murder, harbour storm crossing & 68°C espresso forensics",
     midComicSrc: "/images/comic-ch1-watch.jpg",
-    midComicSfx: "68°C & GLASS!",
+    midComicSfx: "00:18 CET • BOX 09",
     midComicCaption:
       "Ayush & Prerna test the cracked Swiss watch, thermometer & cloudy cut glass",
     sceneId: "chapter-1",
@@ -41,11 +41,11 @@ export const MIDNIGHT_CHAPTER_PLATES: Record<number, ChapterPlateConfig> = {
   2: {
     imageSrc: "/images/plate-library.jpg",
     comicSrc: "/images/comic-ch2-library.jpg",
-    comicSfx: "SNIPER FIRE!",
+    comicSfx: "23:42 CET • OAK LIBRARY",
     comicCaption:
-      "11:42 PM • Sniper glass ambush & Zoom 400% exposing the dry courtyard fountain",
+      "11:42 PM • Sniper ambush through terrace glass & courtyard fountain discrepancy",
     midComicSrc: "/images/comic-ch2-dust.jpg",
-    midComicSfx: "GYPSUM DUST!",
+    midComicSfx: "FORENSIC TRACE",
     midComicCaption:
       "Ayush traps Chief Mayank Patel with white ceiling powder in his boot tread",
     sceneId: "chapter-2",
@@ -79,11 +79,11 @@ export const MIDNIGHT_CHAPTER_PLATES: Record<number, ChapterPlateConfig> = {
   3: {
     imageSrc: "/images/plate-shaft.jpg",
     comicSrc: "/images/comic-ch3-cryo.jpg",
-    comicSfx: "45s PURGE!",
+    comicSfx: "SUB-LEVEL • NITROGEN SHAFT",
     comicCaption:
-      "CRYO TRAP • Blast doors lock Ayush & Prerna inside as nitrogen freezes the hall",
+      "Blast doors seal the corridor as liquid nitrogen floods the granite chamber",
     midComicSrc: "/images/comic-ch3-cipher.jpg",
-    midComicSfx: "D → A UNLOCKED!",
+    midComicSfx: "CIPHER ALIGNED • D → A",
     midComicCaption:
       "Side by side in frost, Ayush cracks GENEVA DOCK FOUR before oxygen runs out",
     sceneId: "chapter-3",
@@ -117,11 +117,11 @@ export const MIDNIGHT_CHAPTER_PLATES: Record<number, ChapterPlateConfig> = {
   4: {
     imageSrc: "/images/plate-dock.jpg",
     comicSrc: "/images/comic-ch4-dock.jpg",
-    comicSfx: "PIER SHOOTOUT!",
+    comicSfx: "00:38 CET • DOCK FOUR",
     comicCaption:
-      "12:38 AM • Prerna blinds gunmen with boat floodlights as Ayush clears Dock Four",
+      "12:38 AM • Halogen searchlights across black swells at Geneva Dock Four",
     midComicSrc: "/images/comic-ch4-capsule.jpg",
-    midComicSfx: "CHIMERA DRIVE!",
+    midComicSfx: "PROJECT CHIMERA",
     midComicCaption:
       "Inside the waterproof capsule: the crimson Red Drive & Mahek's warning note",
     sceneId: "chapter-4",
@@ -148,11 +148,11 @@ export const MIDNIGHT_CHAPTER_PLATES: Record<number, ChapterPlateConfig> = {
   5: {
     imageSrc: "/images/plate-evidence.jpg",
     comicSrc: "/images/comic-ch5-reveal.jpg",
-    comicSfx: "CASE CLOSED!",
+    comicSfx: "01:15 CET • RECKONING",
     comicCaption:
-      "1:15 AM • Vijay Kumar's Caliber 440 breakthrough & Prerna's cipher throw drop Ashish",
+      "1:15 AM • The Caliber 440 breakthrough breaks Ashish Patel's alibi",
     midComicSrc: "/images/comic-ch5-jasmine.jpg",
-    midComicSfx: "PICTURE ABHI BAAKI HAI!",
+    midComicSfx: "DAWN • LAKE GENEVA",
     midComicCaption:
       "Cruiser three stands empty with a white jasmine flower—next flight: Mumbai at noon",
     sceneId: "chapter-5",

@@ -292,8 +292,8 @@ body {
   animation: coffeeRipple 2.4s ease-out infinite;
 }
 
-/* FPP Gaming Room floating book inspection & PC fan animations */
-@keyframes fppBookFloat {
+/* Bookshelf floating book inspection animation */
+@keyframes shelfBookFloat {
   0%,
   100% {
     transform: translateY(0px) rotateY(-8deg) rotateX(2deg);
@@ -303,21 +303,8 @@ body {
   }
 }
 
-@keyframes pcFanSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-fpp-book-float {
-  animation: fppBookFloat 3.6s ease-in-out infinite;
-}
-
-.animate-pc-fan {
-  animation: pcFanSpin 1.8s linear infinite;
+.animate-shelf-book-float {
+  animation: shelfBookFloat 3.6s ease-in-out infinite;
 }
 
 /* Subtle thin scrollbar inside individual open book pages */

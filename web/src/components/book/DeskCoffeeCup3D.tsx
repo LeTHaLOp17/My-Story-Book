@@ -19,7 +19,7 @@ export default function DeskCoffeeCup3D({ nightMode }: DeskCoffeeCup3DProps) {
   return (
     <div
       data-no-flip="true"
-      className="fixed bottom-2 right-2 sm:bottom-4 sm:right-5 z-10 select-none flex flex-col items-end pointer-events-none"
+      className="fixed bottom-3 right-3 xl:bottom-5 xl:right-5 z-10 select-none hidden xl:flex flex-col items-end pointer-events-none"
     >
       {/* Forensic Exhibit Pill */}
       {showTag && (

@@ -86,7 +86,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Reading Studio & Bookshelf — Interactive 3D Novels",
   description:
-    "Explore a first-person gaming and reading studio bookshelf, inspect hardcover thrillers, and read them on your wooden coffee desk.",
+    "Browse the library bookshelf, inspect hardcover thrillers, and read them on your wooden coffee desk.",
 };
 
 export default function RootLayout({

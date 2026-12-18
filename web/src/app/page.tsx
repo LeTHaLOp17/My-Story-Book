@@ -1,6 +1,6 @@
-import FppGamingRoom from "@/components/room/FppGamingRoom";
+import BookshelfView from "@/components/shelf/BookshelfView";
 import { BOOK_CATALOG } from "@/data/books";
 
 export default function HomePage() {
-  return <FppGamingRoom books={BOOK_CATALOG} />;
+  return <BookshelfView books={BOOK_CATALOG} />;
 }
